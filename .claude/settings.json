@@ -17,11 +17,18 @@
         "source": "github",
         "repo": "epoko77-ai/im-not-ai"
       }
+    },
+    "ui-ux-pro-max-skill": {
+      "source": {
+        "source": "github",
+        "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
+      }
     }
   },
   "enabledPlugins": {
     "mattpocock-skills@mattpocock": true,
     "ponytail@ponytail": true,
-    "humanize-korean@im-not-ai": true
+    "humanize-korean@im-not-ai": true,
+    "ui-ux-pro-max@ui-ux-pro-max-skill": true
   }
 }
