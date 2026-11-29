@@ -5250,6 +5250,14 @@ body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:12px!impo
   body.app.ingame .policy .pgrip.drag::after{opacity:1;background:#1d4ed8;height:6px}
   body.app.ingame .policy .pgrip:focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px;border-radius:8px}
 }
+
+/* 일당·등급 드롭다운은 내용 폭만큼만, 이름 칸과 돋보기는 나란히(돋보기가 둘째 줄로 떨어지지 않음) */
+body.app.ingame .slide.list .cov:not(.wide)>.sel{width:auto!important;min-width:96px!important;max-width:158px!important;padding:0 8px!important;font-size:13px!important}
+body.app.ingame .slide.list .cov:not(.wide)>.sel>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important;letter-spacing:-.2px}
+body.app.ingame .slide.list .cov:not(.wide) .nm{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;white-space:normal!important}
+body.app.ingame .slide.list .cov:not(.wide) .nm .covName{display:block!important;flex:0 1 auto!important;min-width:0!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important}
+body.app.ingame .slide.list .cov:not(.wide) .nm .tg{flex:none!important;margin:0!important}
+body.app.ingame .slide.list .cov:not(.wide) .nm .info{flex:none!important;margin:0!important}
 </style>
 </body>
 </html>
