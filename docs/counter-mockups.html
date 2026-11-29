@@ -1,0 +1,155 @@
+<title>대면심사 창구 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 창구 시안 세 가지를 폰 프레임으로 나란히. 인물은 사용자가 고른 1·2번 이미지를 사용 */
+:root{--bg:#efe6d2;--fg:#2b2218;--sub:#6b5a3e;--line:#cdbd97;--card:#fbf4e2;--f-ui:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#efe6d2;--sub:#b5a583;--line:#3b3224;--card:#272017;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1812;--fg:#efe6d2;--sub:#b5a583;--line:#3b3224;--card:#272017;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:26px}
+h1{font-size:24px;margin:0 0 6px;text-wrap:balance}
+.lead{margin:0;color:var(--sub);max-width:64ch}
+.row{display:flex;flex-wrap:wrap;gap:26px;align-items:flex-start}
+.col{display:grid;gap:8px;width:308px;max-width:100%}
+.cap{margin:0;font-weight:800;font-size:15px}
+.sub{margin:0;color:var(--sub);font-size:13px}
+.pts{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.pts li{font-size:12px;padding:1px 8px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--sub)}
+.ph{position:relative;width:308px;max-width:100%;height:640px;border-radius:26px;border:6px solid #15171d;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.25);display:flex;flex-direction:column}
+.ph *{min-width:0}
+.px{image-rendering:pixelated}
+.say{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 10px;font-size:12.5px;line-height:1.45;font-weight:700}
+
+/* ===== 시안 A: 레퍼런스 톤 그대로(어두운 올리브·갈색), 창구 구조를 단순화 ===== */
+.pa{background:#2a2118;color:#e8e6df}
+.pa .hud{display:flex;justify-content:space-between;padding:7px 12px;font-size:11.5px;font-weight:700;background:#1b1510;color:#c9c2ad}
+.pa .win{position:relative;height:238px;overflow:hidden;background:repeating-linear-gradient(0deg,#3a2c26 0 6px,#241a16 6px 9px)}
+.pa .win img{position:absolute;left:50%;top:0;height:300px;transform:translateX(-50%)}
+.pa .say{background:#0d0a08e8;border:2px solid #7b8458;color:#efe9d4}
+.pa .ledge{height:34px;background:linear-gradient(#8a9264,#707a4e);border-top:3px solid #a3ab7a;border-bottom:4px solid #4d5535;position:relative}
+.pa .ledge::before{content:"";position:absolute;left:50%;top:12px;width:120px;height:5px;background:#15110d;transform:translateX(-50%)}
+.pa .desk{flex:1;position:relative;background:repeating-linear-gradient(90deg,#5a4326 0 3px,#533d22 3px 8px);padding:12px;display:grid;grid-template-columns:1fr 92px;gap:8px;align-content:start}
+.pa .docs{position:relative;height:196px}
+.pa .doc{position:absolute;background:#e8e6df;color:#1d1a17;border:1px solid #8a8678;box-shadow:2px 3px 0 rgba(0,0,0,.4);padding:6px 7px;font-size:11px;font-weight:800;line-height:1.3}
+.pa .doc i{display:block;height:4px;background:#9a978b;margin-top:4px}.pa .doc i:nth-child(3){width:70%}.pa .doc i:nth-child(4){width:50%}
+.pa .doc.c{left:2px;top:6px;width:128px;height:128px;transform:rotate(-3deg);font-size:13px}
+.pa .doc.r{left:104px;top:0;width:70px;height:92px;transform:rotate(4deg)}
+.pa .doc.d{left:60px;top:96px;width:112px;height:94px;transform:rotate(1.5deg)}
+.pa .stamps{display:grid;gap:26px;align-content:start;justify-items:center;padding-top:18px}
+.pa .st{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:800;letter-spacing:.04em}
+.pa .st b{display:block;width:56px;height:60px;border-radius:10px 10px 6px 6px;position:relative}
+.pa .st b::before{content:"";position:absolute;left:14px;top:-16px;width:28px;height:24px;border-radius:12px 12px 4px 4px;background:inherit;filter:brightness(1.15)}
+.pa .st.g b{background:#3d8a4a;box-shadow:inset 0 -8px 0 #2a6a36,0 3px 0 #15110d}.pa .st.g{color:#7fd08b}
+.pa .st.r b{background:#a33a2e;box-shadow:inset 0 -8px 0 #7a2b22,0 3px 0 #15110d}.pa .st.r{color:#e48a7e}
+.pa .ins{position:absolute;right:10px;top:-56px;padding:5px 10px;background:#3a3427;border:2px solid #7b8458;font-size:12px;font-weight:800;color:#efe9d4}
+.pa .foot{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:8px}
+.pa .foot span{flex:1;text-align:center;padding:9px 4px;font-size:12.5px;font-weight:800;border:2px solid #7b8458;background:#3a3427}
+
+/* ===== 시안 B: 현재 게임 색감(크라프트·크림·도장 붉은색) + 서류를 크게 ===== */
+.pb{background:#cdb893;color:#2b2218}
+.pb .hud{display:flex;justify-content:space-between;padding:7px 12px;font-size:11.5px;font-weight:700;background:#f7efd9;border-bottom:1px solid #b09a6f}
+.pb .win{position:relative;height:150px;overflow:hidden;background:#3a2c26;border-bottom:5px solid #8a7447}
+.pb .win img{position:absolute;left:50%;top:-34px;height:270px;transform:translateX(-50%)}
+.pb .say{background:#fffdf7;border:2px solid #2b2218;color:#2b2218;box-shadow:0 2px 0 #2b2218;bottom:6px;font-size:11.5px;padding:5px 9px}
+.pb .body{flex:1;padding:10px 12px;display:grid;gap:8px;align-content:start}
+.pb .tabs{display:flex;gap:5px;font-size:11.5px;font-weight:700}.pb .tabs span{padding:3px 9px;border:1px solid #b09a6f;border-radius:6px 6px 0 0;background:#e6d6b0}.pb .tabs .on{background:#fbf4e2}
+.pb .sheet{background:#fbf4e2;border:1px solid #b09a6f;box-shadow:2px 3px 0 rgba(0,0,0,.18);padding:8px 10px;font-size:11.5px}
+.pb .sheet h4{margin:0 0 4px;text-align:center;font:700 13px "Nanum Myeongjo",serif;letter-spacing:.3em}
+.pb table{width:100%;border-collapse:collapse;font-family:"Nanum Myeongjo",serif}.pb td,.pb th{border:1px solid #cdbd97;padding:2px 5px;text-align:left}.pb th{background:#efe6d0;width:28%}
+.pb .hl{background:#ffe48a;outline:2px solid #b3261e;outline-offset:1px}
+.pb .cov{display:flex;justify-content:space-between;align-items:center;background:#fffaf0;border:1px solid #cdbd97;padding:6px 9px;font-size:12.5px;font-weight:700}
+.pb .seg{display:flex;border:1px solid #2b2218;border-radius:5px;overflow:hidden;font-size:11.5px}.pb .seg span{padding:3px 9px}.pb .seg .on{background:#2b2218;color:#fbf4e2}
+.pb .stampbar{display:flex;gap:8px;padding:0 12px 12px}
+.pb .sb{flex:1;display:grid;place-items:center;min-height:50px;border-radius:8px;font-weight:800;font-size:14px;position:relative}
+.pb .sb.g{background:#fbf4e2;border:2px solid #4f7a3a;color:#3f6a2c}.pb .sb.r{background:#7a2b22;color:#fbf4e2;box-shadow:0 2px 0 #4a1812}
+.pb .sb small{display:block;font-size:10px;font-weight:600;opacity:.85}
+
+/* ===== 시안 C: 창구 + 펼친 서류 한 장을 책상 위에 크게(서류 탭은 책상 왼쪽 폴더 탭) ===== */
+.pc{background:#241a16;color:#e8e6df}
+.pc .hud{display:flex;justify-content:space-between;padding:7px 12px;font-size:11.5px;font-weight:700;background:#150f0c;color:#c9c2ad}
+.pc .win{position:relative;height:176px;overflow:hidden;background:repeating-linear-gradient(0deg,#3a2c26 0 6px,#241a16 6px 9px)}
+.pc .win img{position:absolute;left:50%;top:-4px;height:260px;transform:translateX(-50%)}
+.pc .say{background:#0d0a08e8;border:2px solid #8a9264;color:#efe9d4;font-size:12px;padding:6px 9px}
+.pc .ledge{height:26px;background:linear-gradient(#8a9264,#707a4e);border-top:3px solid #a3ab7a;border-bottom:4px solid #4d5535;position:relative}
+.pc .ledge span{position:absolute;right:8px;top:2px;font-size:11px;font-weight:800;padding:1px 9px;background:#3a3427;border:2px solid #4d5535;color:#efe9d4}
+.pc .desk{flex:1;position:relative;background:repeating-linear-gradient(90deg,#5a4326 0 3px,#533d22 3px 8px);padding:10px 10px 10px 34px}
+.pc .ft{position:absolute;left:0;top:10px;width:30px;display:grid;gap:5px}
+.pc .ft span{writing-mode:vertical-rl;text-align:center;padding:8px 0;font-size:11px;font-weight:800;background:#cfc9b4;color:#2b2218;border-radius:6px 0 0 6px;border:1px solid #8a8678}
+.pc .ft .on{background:#f1eedf;transform:translateX(3px)}
+.pc .big{background:#f1eedf;color:#1d1a17;border:1px solid #8a8678;box-shadow:3px 4px 0 rgba(0,0,0,.45);padding:9px 11px;font-size:12px;position:relative}
+.pc .big h4{margin:0 0 5px;text-align:center;font:800 13px var(--f-ui);letter-spacing:.2em}
+.pc .big table{width:100%;border-collapse:collapse;font-size:11.5px}.pc .big td,.pc .big th{border:1px solid #bdb8a6;padding:2px 5px;text-align:left}.pc .big th{background:#e3dfcc;width:28%}
+.pc .hl{background:#ffe48a;outline:2px solid #b3261e;outline-offset:1px}
+.pc .lens{position:absolute;right:-8px;bottom:-24px;width:58px;height:58px;border-radius:50%;border:5px solid #1d1a17;background:rgba(255,255,255,.3);box-shadow:inset 0 0 0 3px #fff}
+.pc .lens::after{content:"";position:absolute;right:-18px;bottom:-12px;width:28px;height:7px;background:#1d1a17;transform:rotate(45deg);border-radius:3px}
+.pc .covs{margin-top:34px;display:grid;gap:6px}
+.pc .cv{display:flex;justify-content:space-between;align-items:center;background:#e8e6df;color:#1d1a17;padding:5px 9px;font-size:12px;font-weight:800;border:1px solid #8a8678}
+.pc .sg{display:flex;border:1px solid #1d1a17;font-size:11px}.pc .sg span{padding:2px 8px}.pc .sg .on{background:#1d1a17;color:#e8e6df}
+.pc .stp{position:absolute;right:10px;bottom:10px;display:flex;gap:10px;align-items:flex-end}
+.pc .stp div{display:grid;justify-items:center;gap:2px;font-size:10.5px;font-weight:800}
+.pc .stp b{display:block;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 -6px 0 rgba(0,0,0,.28),0 3px 0 #15110d}
+.pc .stp .g b{background:#3d8a4a}.pc .stp .r b{background:#a33a2e}
+.pc .stp .g{color:#7fd08b}.pc .stp .r{color:#e48a7e}
+@media (max-width:420px){.ph{width:100%}.col{width:100%}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>대면심사 창구 시안 세 가지</h1>
+  <p class="lead">고르신 1번(기사)과 2번(스님) 인물을 쓰고, 두 번째 이미지의 창구 구조를 모바일 세로 화면에 맞게 줄였습니다. 위에서 고객이 말을 걸고, 아래 책상에서 서류를 보고, 도장으로 결정합니다. 실제 동작하는 화면이 아니라 방향을 비교하는 그림입니다.</p>
+</header>
+
+<div class="row">
+  <div class="col"><p class="cap">A. 창구 그대로 (레퍼런스 톤)</p>
+  <div class="ph pa">
+    <div class="hud"><span>09:12</span><span>대기 ● ● ●</span><span>3일차</span></div>
+    <div class="win"><img class="px" src="img/knight.png" alt="고객: 기사"><div class="say">입원비 청구하러 왔소. 서류는 여기 있소.</div></div>
+    <div class="ledge"></div>
+    <div class="desk">
+      <div class="docs">
+        <div class="doc c">보험 청구서<i></i><i></i><i></i><i></i></div>
+        <div class="doc r">진료비<br>영수증<i></i><i></i></div>
+        <div class="doc d">진단서<i></i><i></i><i></i></div>
+      </div>
+      <div class="stamps">
+        <div class="st g"><b></b>지급</div>
+        <div class="st r"><b></b>부지급</div>
+      </div>
+      <div class="foot"><span>서류 대조</span><span>심사</span></div>
+    </div>
+  </div>
+  <p class="sub">두 번째 이미지에 가장 가깝습니다. 어두운 톤과 도장 두 개로 "창구에서 일한다"는 느낌이 가장 강합니다.</p>
+  <ul class="pts"><li>레퍼런스 충실</li><li>도장 두 개</li><li>서류는 쌓여 있음</li></ul></div>
+
+  <div class="col"><p class="cap">B. 서류 우선 (현재 게임 색감)</p>
+  <div class="ph pb">
+    <div class="hud"><span>09:14</span><span>대기 ● ●</span><span>3일차</span></div>
+    <div class="win"><img class="px" src="img/monk.png" alt="고객: 스님"><div class="say">나무관세음보살… 청구서를 가져왔습니다.</div></div>
+    <div class="body">
+      <div class="tabs"><span>청구서</span><span>증권</span><span class="on">진단서</span></div>
+      <div class="sheet"><h4>진단서</h4><table><tr><th>환자</th><td>김서연</td></tr><tr><th>진단일</th><td class="hl">2025.02.20</td></tr><tr><th>입원</th><td>3일</td></tr></table></div>
+      <div class="cov"><span>질병입원일당</span><div class="seg"><span>부지급</span><span class="on">지급</span></div></div>
+      <div class="cov"><span>질병수술비</span><div class="seg"><span class="on">부지급</span><span>지급</span></div></div>
+    </div>
+    <div class="stampbar"><div class="sb g">지급 도장</div><div class="sb r">부지급 도장</div></div>
+  </div>
+  <p class="sub">지금 게임 화면과 가장 비슷합니다. 서류를 크게 보고 담보를 고르는 흐름이 그대로라 구현이 쉽습니다.</p>
+  <ul class="pts"><li>구현 부담 작음</li><li>서류가 잘 보임</li><li>창구 느낌은 약함</li></ul></div>
+
+  <div class="col"><p class="cap">C. 창구 + 펼친 서류 (절충)</p>
+  <div class="ph pc">
+    <div class="hud"><span>09:16</span><span>대기 ● ● ●</span><span>3일차</span></div>
+    <div class="win"><img class="px" src="img/knight.png" alt="고객: 기사"><div class="say">진단서 좀 봐 주시오.</div></div>
+    <div class="ledge"><span>심사</span></div>
+    <div class="desk">
+      <div class="ft"><span>청구서</span><span>증권</span><span class="on">진단서</span></div>
+      <div class="big"><h4>진단서</h4><table><tr><th>환자</th><td>김서연</td></tr><tr><th>상병</th><td>K35.8</td></tr><tr><th>진단일</th><td class="hl">2025.02.20</td></tr></table><div class="lens"></div></div>
+      <div class="covs"><div class="cv"><span>질병입원일당</span><div class="sg"><span>부지급</span><span class="on">지급</span></div></div><div class="cv"><span>질병수술비</span><div class="sg"><span class="on">부지급</span><span>지급</span></div></div></div>
+      <div class="stp"><div class="g"><b></b>지급</div><div class="r"><b></b>부지급</div></div>
+    </div>
+  </div>
+  <p class="sub">창구의 어두운 분위기에 서류 한 장을 크게 펴 보는 방식입니다. 서류 탭은 책상 왼쪽 폴더 탭으로 둡니다.</p>
+  <ul class="pts"><li>분위기와 가독성의 균형</li><li>폴더 탭으로 서류 전환</li><li>도장은 하단 모서리</li></ul></div>
+</div>
+</div>
