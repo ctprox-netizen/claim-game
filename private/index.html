@@ -1345,6 +1345,22 @@ const emx=t=>String(t).replace(/🐹\uFE0F?(?= 햄스터 터널)/,()=>uiIc('tunn
 const pxObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const p=m.target.parentNode;if(p&&p.nodeType===1&&p.closest&&!p.closest('svg'))pxText(p)}else for(const n of m.addedNodes){if(n.nodeType===3){const p=n.parentNode;if(p&&p.nodeType===1&&!p.closest('svg'))pxText(p)}else if(n.nodeType===1&&n.nodeName.toLowerCase()!=='svg')pxText(n)}}});
 pxObs.observe(document.body,{childList:true,subtree:true,characterData:true});pxText(document.body);
 (()=>{const vv=window.visualViewport;if(!vv)return;const set=()=>{const r=document.documentElement.style;r.setProperty('--kb',Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+'px');r.setProperty('--vvh',Math.round(vv.height)+'px')};vv.addEventListener('resize',set);vv.addEventListener('scroll',set);set()})();
+(()=>{const KEY='claimFootPad',root=document.documentElement,MINLIST=120;
+  const get=()=>{const v=parseFloat(root.style.getPropertyValue('--footpad'));return Number.isFinite(v)?v:90};
+  const set=v=>root.style.setProperty('--footpad',Math.round(v)+'px');
+  const save=()=>{try{localStorage.setItem(KEY,String(get()))}catch(e){}};
+  try{const v=parseFloat(localStorage.getItem(KEY));if(Number.isFinite(v))set(Math.max(0,Math.min(500,v)))}catch(e){}
+  /* 위쪽 한계: 담보 목록이 최소 MINLIST px 는 남도록 */
+  const lim=()=>{const sl=document.getElementById('slides');return sl?Math.max(0,get()+sl.clientHeight-MINLIST):get()};
+  let d=null;
+  document.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.pgrip');if(!g||(e.button!==undefined&&e.button>0))return;e.preventDefault();d={id:e.pointerId,y:e.clientY,pad:get(),max:lim(),g};g.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(x){}});
+  document.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id)return;set(Math.max(0,Math.min(d.max,d.pad-(e.clientY-d.y))))});
+  const end=e=>{if(!d||e.pointerId!==d.id)return;d.g.classList.remove('drag');save();d=null};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+  document.addEventListener('keydown',e=>{const g=e.target.closest&&e.target.closest('.pgrip');if(!g||(e.key!=='ArrowUp'&&e.key!=='ArrowDown'))return;e.preventDefault();set(Math.max(0,Math.min(lim(),get()+(e.key==='ArrowUp'?16:-16))));save()});
+  /* 화면 크기가 바뀌면(회전 등) 목록이 너무 작아지지 않게 다시 맞춘다 */
+  addEventListener('resize',()=>{if(document.getElementById('slides')&&get()>lim())set(lim())});
+})();
 const TODAY=new Date(2026,10,19),DAY=864e5;let TOTAL=8;
 const LV=[
  {n:'매우 쉬움',d:'함정 없는 청구 · 서류 누락 없음',arr:320,sla:240,total:5,pre:0,ex:0,red:.06,miss:0,rx:0,rider:0,enr:.92,trap:0,tag:0,time:0,mul:.6},
@@ -2053,7 +2069,7 @@ function policyHTML(c,res){
     return`<section class="slide list"><div class="gh">담보별 판단 <small>${c.covs.filter(k=>k!=='pay').length}개 · 각 담보를 확인해 주세요</small></div><details class="caseedi" id="caseEdiPanel" ${caseEdiOpen?'open':''}><summary>🧰 심사 도구 <small>수술·처치 EDI 코드 검색</small></summary><div class="caseedibody"><input id="caseEdiq" class="dexq" type="search" value="${ediEsc(caseEdiQuery)}" placeholder="수가코드·수술명 검색 (예: Q3013, 치핵절제술)" autocomplete="off" aria-label="심사 중 EDI 코드 검색"><p class="dexn" id="caseEdin" aria-live="polite">EDI 코드 목록을 불러오는 중…</p><div class="edil" id="caseEdil"></div><p class="dexsrc">심평원 공개자료 기반 선별 데이터 · 전체 수가마스터 아님 · EDI 코드만으로 약관상 수술 해당 여부를 확정하지 않습니다.</p></div></details>${RW.join('')}${em.length?`<p class="nog">가입 담보가 없는 청구 항목: <b>${em.join(', ')}</b>${res&&st.notice?' (미가입)':''}</p>`:''}</section>`})()}
   </div>
   <div class="pfoot">
-<div class="snav"><button id="sp" aria-label="이전 항목">‹ 이전</button><span id="sn"></span><button id="snx" aria-label="다음 항목">다음 ›</button></div>
+<div class="pgrip" id="pgrip" role="separator" aria-orientation="horizontal" aria-label="심사창 높이 조절 (위아래로 끌기, 방향키 가능)" title="끌어서 위아래 조절" tabindex="0"></div><div class="snav"><button id="sp" aria-label="이전 항목">‹ 이전</button><span id="sn"></span><button id="snx" aria-label="다음 항목">다음 ›</button></div>
   <div class="total"><span>${res?'내 결정 / 정답 지급액':'결정 지급액 합계'}</span><b id="sumV">${f(sum)}원${res?` / ${f(ans)}원`:''}</b></div>
   <div class="bottomActions" aria-label="하단 심사 도구">
     <button type="button" class="bottomDoc" id="dvb">${uiIc('folder')} 서류보기</button>
@@ -5223,6 +5239,17 @@ body.app.ingame .slide.list .cov.wide:has(>.silin) .silv{width:112px!important;f
 body.app.ingame .slide.list .cov.wide:has(>.silin) .silin>span{font-size:13px!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin) .nm .info{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;aspect-ratio:1/1!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:12px!important;white-space:nowrap!important;letter-spacing:-.3px}
+
+/* ===== 심사창 높이 조절: 합계 위 구분선을 끌어 하단 영역(합계+버튼)의 위치를 조절 ===== */
+.pgrip{display:none}
+@media(max-width:700px){
+  body.app.ingame .policy .pfoot{position:relative!important;padding-bottom:var(--footpad,90px)!important}
+  body.app.ingame .policy .pgrip{display:block;position:absolute;left:0;right:0;top:-15px;height:32px;z-index:6;cursor:row-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  body.app.ingame .policy .pgrip::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:5px;margin:-2px 0 0 -23px;border-radius:3px;background:#1d1a17;opacity:.5;transition:opacity .12s,background .12s,height .12s}
+  body.app.ingame .policy .pgrip:hover::after,body.app.ingame .policy .pgrip:focus-visible::after{opacity:.85}
+  body.app.ingame .policy .pgrip.drag::after{opacity:1;background:#1d4ed8;height:6px}
+  body.app.ingame .policy .pgrip:focus-visible{outline:3px solid #1d4ed8;outline-offset:-3px;border-radius:8px}
+}
 </style>
 </body>
 </html>
