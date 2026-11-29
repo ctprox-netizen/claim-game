@@ -2561,7 +2561,7 @@ function firstTurn(c){
   const o=[[good,1],[why+' 우선 고객님께서 이의를 제기하셨으므로 기존 자료를 다시 확인하겠습니다. 다만 추가 자료가 없으면 현재 심사 결과를 유지할 수 있습니다.',0],[why+' 해당 담보의 지급 요건을 다시 확인할 수 있도록 진료기록을 보내 주시면 재검토하겠습니다. 서류가 접수되면 결과가 변경될 수 있는지 확인해 드리겠습니다.',0]].sort(()=>Math.random()-.5);
   return{q:Q[CR]||Q.cond,o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]),p:-1,pt:Math.round(15*LV[st.lv].mul)};
 }
-/* 오판정 금액: 줘야 하는데 안 준 금액(미지급) / 주지 말아야 하는데 준 금액(과지급) */
+/* 오판정 금액: 줘야 하는데 안 준 금액(과소지급) / 주지 말아야 하는데 준 금액(과대지급) */
 const later=()=>!(st.tut||st.sty);
 function corAmt(c,i){const k=c.covs[i],a=c.ans[i];return k==='sil'?a.amt:isDay(k)?aDays(c,i)*COV[k].amt:val(k,c,a.d)}
 function errCalc(c,right,items){const pI=c.covs.indexOf('pay'),rows=[];let over=0,under=0;
@@ -2601,7 +2601,7 @@ function end(){const scnDay=!!st.scnRun;stopT();callReset();st.scr='end';st.msgs
   best=bests[mk()]||null;const isBest=dn>0&&!scnDay&&(!best||st.score>best.score);
   if(isBest&&!st.chR&&!st.vs&&!st.sty&&!st.scnRun){best={score:st.score};bests[mk()]=best;try{localStorage.setItem('claimBest2',JSON.stringify(bests))}catch(e){}}
   const G=dayEnd(acc,un,dn);
-  const msg=acc>=95?'민원 0건 예상, 완벽한 심사였습니다.':acc>=80?'꼼꼼한 심사였어요. 놓친 담보 사유만 다시 보세요.':acc>=60?'지침을 한 번 더 펼쳐보고 내일 다시 도전!':'과지급·미지급이 많았어요. 심사 지침부터 확인해 보세요.';
+  const msg=acc>=95?'민원 0건 예상, 완벽한 심사였습니다.':acc>=80?'꼼꼼한 심사였어요. 놓친 담보 사유만 다시 보세요.':acc>=60?'지침을 한 번 더 펼쳐보고 내일 다시 도전!':'과대지급·과소지급이 많았어요. 심사 지침부터 확인해 보세요.';
   document.getElementById('barI').style.width='100%';
   document.getElementById('best').textContent=best?best.score:'-';
   const VS=st.vs&&st.ai?(()=>{const A=st.ai,L=AIL[A.lv],w=st.score>A.score?1:st.score<A.score?-1:0;if(w>0){CR.vsW=(CR.vsW||0)+1;unlock('vsWin1');if(A.lv===2)unlock('vsAce')}else if(w<0)CR.vsL=(CR.vsL||0)+1;saveCR();return`<div class="vsr ${w>0?'win':w<0?'lose':''}"><b>${w>0?'🏆 승리!':w<0?'😵 패배':'🤝 무승부'}</b><span>🧑 나 <b>${st.score}</b>점 · ${dn}건 · 정확도 ${st.totalCov?Math.round(st.ok/st.totalCov*100):0}%</span><span>${L.ic} ${L.n} <b>${A.score}</b>점 · ${A.n}건 · 정확도 ${A.tot?Math.round(A.ok/A.tot*100):0}%</span><small>AI 대결 전적 ${CR.vsW||0}승 ${CR.vsL||0}패</small></div>`})():'';
@@ -4533,7 +4533,7 @@ function scnHub(){storyPrep();if(!scnHub.keep)rmPopX();document.body.classList.r
    <div class="hbft"><button class="wzb" id="hbRule" aria-expanded="false">ⓘ 규칙</button><button class="wzb" id="scnRst">${st.rstArm?'한 번 더 누르면 초기화':'처음부터 다시'}</button></div></div><div class="hbd" id="hbrd" hidden></div></section>`;pxText(app);scnRoomMount(S);scnDexDraw();hubFit();if(!st.hdexKeep)window.scrollTo({top:0});st.hdexKeep=0}
 function hubFit(){const cv=document.querySelector('.hubc #scrc');if(!cv)return;cv.style.height='';const cur=cv.offsetHeight,ex=innerHeight-document.documentElement.scrollHeight,w=cv.parentElement.clientWidth-6,mx=Math.min(300,w*164/200);cv.style.height=Math.round(innerWidth>=1000?mx:Math.max(130,Math.min(mx,cur+ex-4)))+'px';cv.style.width='auto'}
 addEventListener('resize',()=>{if(document.querySelector('.hubc'))hubFit()});
-function scnRuleHTML(S){const RK=S.rank&&S.day>10;return`<p class="scrule">정확하게 처리한 건마다 <b>${RK?'3,000':'2,500'}원</b>, 기본급 <b>12,000원</b>${RK?' + 선임 수당 <b>3,000원</b>':''}${S.quitD&&S.day>S.quitD?' + 인력 공백 수당 <b>2,000원</b>':''}. 오심은 하루 3건까지 경고, 넘기면 건당 감봉 — <b>1~10일차 3,000원 · 11~15일차 5,000원 · 16~20일차 7,000원</b> (오늘 ${f(scnPenU(S.day))}원). 월세는 매일 <b>${f(scnRent(S))}원</b>, 3일 밀리면 쫓겨나요.${scnDif(S).pen>1?' <b>빡빡 난이도라 감봉이 2배</b>예요.':''}</p><p class="scrule">📋 <b>10일차 승진 심사</b>: 그때까지 정확도 85% 이상이면 선임 (수당 +3,000원 · 건당 +500원 · 감봉 +1,000원). 👑 <b>7·17일차 보스 건</b>: 완벽 처리 +10,000원. 🌙 <b>19일차</b>: 미처리 0건이면 +5,000원. 📨 실수는 며칠 뒤 <b>후일담</b>으로 돌아와요 (과지급 환수·민원·놓친 사기 −2,000~3,000원, 잡은 사기 검거 +3,000원).</p><p class="gmd">방 안 물건을 눌러 보세요: 📅 달력 · 🚪 우편함 · 🖥 상점 · 🛏 침대 · 🪟 창문 · 🧊 냉장고 · 가구 ${SHOP.filter(x=>(S.furn||{})[x[0]]).length}/${SHOP.length}개</p>`}
+function scnRuleHTML(S){const RK=S.rank&&S.day>10;return`<p class="scrule">정확하게 처리한 건마다 <b>${RK?'3,000':'2,500'}원</b>, 기본급 <b>12,000원</b>${RK?' + 선임 수당 <b>3,000원</b>':''}${S.quitD&&S.day>S.quitD?' + 인력 공백 수당 <b>2,000원</b>':''}. 오심은 하루 3건까지 경고, 넘기면 건당 감봉 — <b>1~10일차 3,000원 · 11~15일차 5,000원 · 16~20일차 7,000원</b> (오늘 ${f(scnPenU(S.day))}원). 월세는 매일 <b>${f(scnRent(S))}원</b>, 3일 밀리면 쫓겨나요.${scnDif(S).pen>1?' <b>빡빡 난이도라 감봉이 2배</b>예요.':''}</p><p class="scrule">📋 <b>10일차 승진 심사</b>: 그때까지 정확도 85% 이상이면 선임 (수당 +3,000원 · 건당 +500원 · 감봉 +1,000원). 👑 <b>7·17일차 보스 건</b>: 완벽 처리 +10,000원. 🌙 <b>19일차</b>: 미처리 0건이면 +5,000원. 📨 실수는 며칠 뒤 <b>후일담</b>으로 돌아와요 (과대지급 환수·민원·놓친 사기 −2,000~3,000원, 잡은 사기 검거 +3,000원).</p><p class="gmd">방 안 물건을 눌러 보세요: 📅 달력 · 🚪 우편함 · 🖥 상점 · 🛏 침대 · 🪟 창문 · 🧊 냉장고 · 가구 ${SHOP.filter(x=>(S.furn||{})[x[0]]).length}/${SHOP.length}개</p>`}
 function hamDexDraw(cv,i,t){const o=PXG(cv),W=cv.width,H=cv.height,A=(W/2-HOX)/HKK,B=(H*.74-HOY)/(HKK/2);o.g.clearRect(0,0,W,H);for(let x=-9;x<=9;x++)for(let y=-2;y<=2;y++)if((x/9.5)**2+(y/2.4)**2<=1)o.p(W/2+x,H*.74+y+1,'rgba(40,30,20,.16)');ham3D(o,(A+B)/2,(B-A)/2,0,t*.6,'sit',t,1.05,cv.dataset.lk?Object.assign({},HMORPH[i],{b:'#8c8273',w:'#8c8273',e:'#8c8273',pk:'#8c8273',s:'#8c8273',pat:'plain'}):HMORPH[i])}
 function scnDexDraw(){clearInterval(IT.dexT);const cs=[...document.querySelectorAll('canvas[data-idx],canvas[data-dex],canvas[data-spx]')];if(cs.length){let t=0;const dr=()=>{t+=.12;cs.forEach(c=>{if(!document.body.contains(c))return;if(c.dataset.spx)spDexDraw(c,c.dataset.spx,t,!!c.dataset.lk);else if(c.dataset.idx!=null)isoDexDraw(c,+c.dataset.idx,t+ +c.dataset.idx,!!c.dataset.lk);else hamDexDraw(c,+c.dataset.dex,t+ +c.dataset.dex*.7)});if(!cs.some(c=>document.body.contains(c)))clearInterval(IT.dexT)};dr();IT.dexT=setInterval(dr,120)}}
 /* ===== PC 편의: 단축키 · 증권 나란히 · 담보 설명 펼침 · 접수 레일 ===== */
@@ -4604,8 +4604,8 @@ function scnEvFix(S){if(!S.evp){const E=scnEvPlan(S.busy||[]);S.evp=E.P;S.evn=E.
   if(S.quitD==null){const b=Math.max((S.day||1)+1,4);S.quitD=b<=14?b+Math.floor(Math.random()*3):0;if(S.quitD===7||S.quitD===17)S.quitD++;S.quitN=pick(SN)+pick(GN);S.jrD=S.quitD?S.quitD+2:0;if(S.jrD===7||S.jrD===17)S.jrD++;S.jrN=pick(SN)+pick(GN)}return S}
 const scnEv=S=>(S.evp||{})[S.day]||null;
 function evMsg(o){const m=Object.assign({t:'ev',at:st.gm,read:false},o);st.msgAll.push(m);st.mq=[m];st.msgN++;sfx('ding');msgCard();clearTimeout(st.mcT);st.mcT=setTimeout(()=>{st.mq=[];msgCard()},8000);if(st.scr==='inbox')inbox(true)}
-function evAft(a){const T={over:['준법감시팀','💸 과지급 환수 요청',`며칠 전 <b>${a.who}</b> 고객님 건이 정답보다 <b>${f(a.diff)}원 많이</b> 지급됐어요. 환수 안내가 나갔고 고객님이 많이 당황하셨대요.<br>이번 건은 <b>2,000원 감봉</b>이에요.`,'💸 과지급 환수 (후일담)',-2000],
-    under:['고객센터','📞 "보험금이 덜 나왔어요" 민원',`<b>${a.who}</b> 고객님이 보험금이 <b>${f(a.diff)}원 덜</b> 나왔다고 민원을 넣으셨어요. 추가 지급으로 마무리했지만 처리 지연 민원이라 <b>2,000원 감봉</b>이에요.`,'📞 미지급 민원 (후일담)',-2000],
+function evAft(a){const T={over:['준법감시팀','💸 과대지급 환수 요청',`며칠 전 <b>${a.who}</b> 고객님 건이 정답보다 <b>${f(a.diff)}원 많이</b> 지급됐어요. 환수 안내가 나갔고 고객님이 많이 당황하셨대요.<br>이번 건은 <b>2,000원 감봉</b>이에요.`,'💸 과대지급 환수 (후일담)',-2000],
+    under:['고객센터','📞 "보험금이 덜 나왔어요" 민원',`<b>${a.who}</b> 고객님이 보험금이 <b>${f(a.diff)}원 덜</b> 나왔다고 민원을 넣으셨어요. 추가 지급으로 마무리했지만 처리 지연 민원이라 <b>2,000원 감봉</b>이에요.`,'📞 과소지급 민원 (후일담)',-2000],
     fmiss:['SIU(보험사기조사팀)','🚨 놓친 사기 건 적발',`지난번 <b>${a.who}</b> 고객 건, 서류 위조였어요. 다른 건을 조사하다가 저희가 찾아냈어요. 이미 지급된 돈은 환수 중이에요.<br>다음엔 서류끼리 꼭 대조해 주세요. <b>3,000원 감봉</b>이에요.`,'🚨 놓친 사기 건 (후일담)',-3000],
     fcat:['관할 경찰서 수사과','👮 수사 협조 감사',`안녕하세요, 수사과입니다. 조사 의뢰해 주신 <b>${a.who}</b> 건이 계기가 돼서 <b>보험사기 일당</b>을 검거했습니다. 협조에 깊이 감사드립니다.<br>회사에서도 <b>포상금 3,000원</b>이 나왔어요!`,'👮 사기 검거 포상 (후일담)',3000]}[a.k];
   if(!T)return;evMsg({kind:'aft',from:T[0],title:T[1],text:T[2],lb:T[3],amt:T[4]})}
