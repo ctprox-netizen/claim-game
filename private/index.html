@@ -4862,7 +4862,7 @@ function f2fFinish(){const cur=F2F.cur;if(!cur||cur.done)return;const cl=cur.cla
   if(cur.ci<cur.claims.length-1){const P=F2FP[cur.who];document.querySelectorAll('.f2doc').forEach((e,i)=>f2fT(()=>e.classList.add('sweep'),i*90));
     f2fT(()=>{cur.ci++;f2fLoad(P.more(cur.claims[cur.ci].n))},1200);return}
   cur.done=true;const right=cur.rows.filter(x=>x.ok).length,tier=right===cur.rows.length?'perfect':right===0?'bad':'part',P=F2FP[cur.who],paid=cur.rows.filter(x=>x.mine===2).length,ptier=paid===cur.rows.length?'perfect':paid===0?'bad':'part',R=P.react[ptier];
-  F2F.res.push({who:cur.who,name:cur.name,rows:cur.rows,tier,ptier,after:P.after[tier]});
+  F2F.res.push({who:cur.who,name:cur.name,rows:cur.rows,tier,ptier,after:P.after[ptier]});
   const rl=R[Math.floor(Math.random()*R.length)];f2fSay(rl);const s=document.getElementById('f2say');
   f2fT(()=>{s.hidden=true;f2fWalk('out')},2200);
   f2fT(()=>document.getElementById('f2w')?.classList.remove('open'),2200+P.gait.d*1000+100);
