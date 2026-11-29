@@ -1,14 +1,27 @@
 {
   "extraKnownMarketplaces": {
     "mattpocock": {
-      "source": { "source": "github", "repo": "mattpocock/skills" }
+      "source": {
+        "source": "github",
+        "repo": "mattpocock/skills"
+      }
     },
     "ponytail": {
-      "source": { "source": "github", "repo": "DietrichGebert/ponytail" }
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "im-not-ai": {
+      "source": {
+        "source": "github",
+        "repo": "epoko77-ai/im-not-ai"
+      }
     }
   },
   "enabledPlugins": {
     "mattpocock-skills@mattpocock": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "humanize-korean@im-not-ai": true
   }
 }
