@@ -5354,6 +5354,30 @@ if(CR.nb!=null)st.newbie=!!CR.nb;if(CR.last){st.lv=CR.last.lv;st.pick=CR.last.pi
     height:15px!important;
   }
 }
+
+/* 하단 심사 버튼: 심사완료는 주 버튼(크고 파랑), 서류보기·심사도구는 보조 도구 버튼(아이콘 위·글자 아래).
+   모두 같은 굵은 테두리 + 눌리는 그림자. 버튼 이동 모드(floatMoveMode)와 떼어낸 버튼(bottomDetached)은 기존 스타일 유지. */
+body.app.ingame:not(.floatMoveMode) .bottomActions{gap:8px!important;margin:14px 0 6px!important;align-items:flex-end!important}
+body.app.ingame:not(.floatMoveMode) .bottomActions button:not(.bottomDetached){
+  flex:1 1 0!important;min-height:56px!important;padding:6px 4px!important;
+  flex-direction:column!important;gap:3px!important;
+  border:2px solid #1d1a17!important;border-radius:12px!important;
+  background:#fff!important;color:#1d1a17!important;
+  font:800 13px/1.15 'Noto Sans KR',sans-serif!important;
+  box-shadow:0 3px 0 #1d1a17!important;
+  transition:transform .08s,box-shadow .08s!important;
+}
+body.app.ingame:not(.floatMoveMode) .bottomActions button:not(.bottomDetached) .pxi{width:1.55em!important;height:1.55em!important;margin:0!important;vertical-align:baseline!important}
+body.app.ingame:not(.floatMoveMode) .bottomActions .bottomFinish:not(.bottomDetached){
+  flex:1.7 1 0!important;min-height:60px!important;flex-direction:row!important;
+  background:#1d4ed8!important;color:#fff!important;border-color:#1d1a17!important;
+  font-size:17px!important;letter-spacing:.02em;box-shadow:0 4px 0 #1d1a17!important;
+}
+body.app.ingame:not(.floatMoveMode) .bottomActions button:not(.bottomDetached):active{transform:translateY(2px)!important;box-shadow:0 1px 0 #1d1a17!important}
+@media(max-width:380px){
+  body.app.ingame:not(.floatMoveMode) .bottomActions button:not(.bottomDetached){font-size:12px!important;padding:6px 2px!important}
+  body.app.ingame:not(.floatMoveMode) .bottomActions .bottomFinish:not(.bottomDetached){font-size:15px!important}
+}
 </style>
 </body>
 </html>
