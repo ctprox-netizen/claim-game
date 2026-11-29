@@ -4843,7 +4843,7 @@ function f2fLoad(line){const cur=F2F.cur,cl=cur.claims[cur.ci];cur.ready=false;
   document.getElementById('f2hd').textContent=`창구 ${F2F.n+1} / ${F2F.total}`+(cur.claims.length>1?` · 청구 ${cur.ci+1}/${cur.claims.length}`:'');
   f2fSay(line);f2fIdleSchedule();
   const V=['v1','v2','v3'];let vi=Math.floor(Math.random()*3);
-  document.getElementById('f2docs').innerHTML=cl.docs.map((d,i)=>`<div class="f2doc ${V[(vi+i)%3]}" role="button" tabindex="0" data-f2="doc" data-i="${i}" data-t="${d.t}" aria-label="${d.t}"><div class="f2in">${f2fHtml(d)}</div></div>`).join('');
+  document.getElementById('f2docs').innerHTML=cl.docs.map((d,i)=>`<div class="f2doc rolled ${V[(vi+i)%3]}" role="button" tabindex="0" data-f2="doc" data-i="${i}" data-t="${d.t}" aria-label="${d.t}"><div class="f2in">${f2fHtml(d)}</div></div>`).join('');
   document.querySelectorAll('.f2stamp').forEach(b=>{b.disabled=false;b.style.left='';b.style.top='';b.style.right='';b.style.bottom=''});f2fSync();
   f2fT(()=>f2fSpill(),700)}
 function f2fSpill(){const box=document.getElementById('f2docs');if(!box)return;sfx('paper');const W=box.clientWidth,H=box.clientHeight*.6,els=[...box.children],N=els.length,cols=N>=5?3:2,cw=(W-16)/cols;
@@ -4864,9 +4864,9 @@ function f2fFinish(){const cur=F2F.cur;if(!cur||cur.done)return;const cl=cur.cla
   cur.done=true;const right=cur.rows.filter(x=>x.ok).length,tier=right===cur.rows.length?'perfect':right===0?'bad':'part',P=F2FP[cur.who],paid=cur.rows.filter(x=>x.mine===2).length,ptier=paid===cur.rows.length?'perfect':paid===0?'bad':'part',R=P.react[ptier];
   F2F.res.push({who:cur.who,name:cur.name,rows:cur.rows,tier,ptier,after:P.after[ptier]});
   const rl=R[Math.floor(Math.random()*R.length)];f2fSay(rl);const s=document.getElementById('f2say');
-  f2fT(()=>{s.hidden=true;f2fWalk('out')},2200);
-  f2fT(()=>document.getElementById('f2w')?.classList.remove('open'),2200+P.gait.d*1000+100);
-  f2fT(()=>{F2F.n++;if(F2F.n>=F2F.total)f2fResult();else f2fNext()},2200+P.gait.d*1000+1000)}
+  const hold=Math.max(2200,rl.length*110+900);
+  f2fT(()=>{s.hidden=true;document.getElementById('f2c')?.classList.add('gone');document.querySelector('.f2cw')?.classList.add('gone');sfx('paper');document.getElementById('f2w')?.classList.remove('open')},hold);
+  f2fT(()=>{F2F.n++;if(F2F.n>=F2F.total)f2fResult();else f2fNext()},hold+1400)}
 function f2fResult(){f2fClear();const all=F2F.res.reduce((a,r)=>a+r.rows.length,0),ok=F2F.res.reduce((a,r)=>a+r.rows.filter(x=>x.ok).length,0);
   app.innerHTML=`<section class="f2f f2res"><div class="f2h"><span></span><span>오늘의 심사 결과</span><span class="f2b">BETA</span></div><div class="f2rb">
    <div class="f2sum"><div><small>정답</small><b>${ok} / ${all}</b></div><div><small>오답</small><b>${all-ok}건</b></div></div>
@@ -4881,7 +4881,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='exit'){if(!F2F.exitArm){F2F.exitArm=1;b.textContent='한 번 더 누르면 나가요';f2fT(()=>{F2F.exitArm=0;if(b.isConnected)b.textContent='← 나가기'},2500);return}f2fExit();return}
   if(a==='exit2'){f2fExit();return}if(a==='again'){f2fStart();return}
   if(!cur)return;
-  if(a==='doc'){if(!cur.ready||Date.now()-(F2F.noClick||0)<350||e.target.closest('.f2lens'))return;f2fToggleDoc(b);return}
+  if(a==='doc'){if(!cur.ready||Date.now()-(F2F.noClick||0)<350||e.target.closest('.f2lens'))return;if(b.classList.contains('rolled')){f2fUnroll(b);return}f2fToggleDoc(b);return}
   if(a==='rule'){f2fRule();return}
   if(!cur.ready||cur.done)return;
   if(a==='stamp')return;
@@ -4890,6 +4890,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 
 /* 서류 확대: 팝업 대신 책상 위에서 서류가 커지며 펼쳐지고, 한 번 더 누르면 원래 크기로 */
+function f2fUnroll(el){sfx('paper');const box=document.getElementById('f2docs');el.classList.remove('rolled');el.classList.add('unrolling');setTimeout(()=>el.classList.remove('unrolling'),500);
+  requestAnimationFrame(()=>{const T=parseFloat(el.style.top)||0,H=box.clientHeight,h=el.offsetHeight;if(T+h>H-6)el.style.top=Math.max(4,H-h-6)+'px'})}
 function f2fToggleDoc(el){const box=document.getElementById('f2docs');if(!box)return;sfx('paper');
   if(el.classList.contains('big')){el.classList.remove('big');return}
   document.querySelectorAll('.f2doc.big').forEach(x=>x.classList.remove('big'));
@@ -4913,12 +4915,12 @@ function f2fStampAt(v,x,y,docEl){const cur=F2F.cur,cl=cur.claims[cur.ci],big=doc
   if(D.moved){F2F.noClick=Date.now();return}
   if(D.k!=='stamp')return;
   const el=D.el,r=el.getBoundingClientRect(),all=[...document.querySelectorAll('.f2stamp')];all.forEach(x=>x.style.pointerEvents='none');
-  let dc=null,hx=0,hy=0;for(const [px,py] of [[r.left+r.width/2,r.top+r.height/2],[r.left+r.width/2,r.top+r.height*.72]]){const t=document.elementFromPoint(px,py),d=t&&t.closest&&t.closest('.f2doc');if(d&&d.dataset.t==='청구서'){dc=d;hx=px;hy=py;break}}
+  let dc=null,hx=0,hy=0;for(const [px,py] of [[r.left+r.width/2,r.top+r.height/2],[r.left+r.width/2,r.top+r.height*.72]]){const t=document.elementFromPoint(px,py),d=t&&t.closest&&t.closest('.f2doc');if(d&&d.dataset.t==='청구서'&&!d.classList.contains('rolled')){dc=d;hx=px;hy=py;break}}
   all.forEach(x=>x.style.pointerEvents='');if(dc){f2fStampAt(D.v,hx,hy,dc);el.classList.remove('press');void el.offsetWidth;el.classList.add('press')}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  /* 키보드: 도장 버튼에서 Enter·Space → 청구서 가운데에 찍기 */
  document.addEventListener('keydown',e=>{if(st.scr!=='f2f'||!F2F.cur||!F2F.cur.ready||F2F.cur.done)return;const sb=e.target.closest&&e.target.closest('.f2stamp');if(!sb||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
-  const dc=document.querySelector('.f2doc[data-t="청구서"]');if(!dc)return;dc.style.zIndex=(F2F.z=(F2F.z||10)+1);const b=dc.getBoundingClientRect();f2fStampAt(+sb.dataset.v,b.left+b.width/2,b.top+b.height/2,dc)})})();
+  const dc=document.querySelector('.f2doc[data-t="청구서"]');if(!dc||dc.classList.contains('rolled'))return;dc.style.zIndex=(F2F.z=(F2F.z||10)+1);const b=dc.getBoundingClientRect();f2fStampAt(+sb.dataset.v,b.left+b.width/2,b.top+b.height/2,dc)})})();
 
 /* 살아있는 인물: 걸어서 입장·퇴장, 눈 깜빡임, 말할 때 입 움직임, 심사 중 20~30초마다 혼잣말 */
 const F2FFACE={"p1": {"w": 399, "h": 521, "eyes": [[145, 168, 37, 16], [218, 168, 35, 16]], "gap": [183, 235, 33, 8], "jaw": [169, 241, 61, 22], "skin": "#b7b19f"}, "p2": {"w": 360, "h": 499, "eyes": [[120, 146, 43, 26], [200, 146, 43, 26]], "gap": [171, 219, 21, 8], "jaw": [157, 226, 49, 22], "skin": "#d5c2af"}, "p3": {"w": 390, "h": 490, "eyes": [[136, 126, 39, 22], [213, 126, 38, 22]], "gap": [177, 206, 34, 8], "jaw": [163, 213, 62, 22], "skin": "#b5b09e"}, "p4": {"w": 374, "h": 513, "eyes": [[129, 165, 39, 26], [201, 165, 38, 26]], "gap": [175, 240, 20, 8], "jaw": [161, 246, 48, 22], "skin": "#b6b19f"}, "p5": {"w": 378, "h": 487, "eyes": [[127, 144, 37, 26], [201, 144, 37, 26]], "gap": [174, 215, 18, 8], "jaw": [160, 222, 46, 22], "skin": "#b6b19f"}, "p6": {"w": 386, "h": 509, "eyes": [[135, 183, 36, 17], [199, 183, 38, 17]], "gap": [175, 249, 25, 8], "jaw": [161, 256, 53, 22], "skin": "#b8b3a0"}, "p7": {"w": 385, "h": 513, "eyes": [[134, 161, 37, 23], [205, 161, 38, 23]], "gap": [176, 232, 26, 8], "jaw": [162, 239, 54, 22], "skin": "#b6b19f"}, "p8": {"w": 360, "h": 493, "eyes": [[118, 148, 37, 22], [191, 148, 41, 22]], "gap": [166, 213, 15, 8], "jaw": [152, 219, 43, 22], "skin": "#cbbdac"}, "p9": {"w": 392, "h": 504, "eyes": [[147, 146, 30, 17], [222, 146, 30, 17]], "gap": [183, 218, 36, 8], "jaw": [169, 225, 64, 22], "skin": "#b6b09e"}, "p10": {"w": 367, "h": 507, "eyes": [], "gap": [178, 209, 27, 8], "jaw": [164, 217, 55, 22], "skin": "#b5af9d"}};
@@ -5719,6 +5721,19 @@ body.f2fm #app{flex:1;min-height:0;display:flex;justify-content:center;padding:0
 .f2stamp{z-index:400!important}.f2stamp.drag{z-index:420!important}
 .f2ok{z-index:450}
 .f2doc.big .f2lens{width:26px;height:26px}
+
+/* 말린 서류: 이름만 보이고 한 번 누르면 펼쳐짐 */
+.f2doc.rolled{min-height:0;clip-path:none!important;border-radius:12px;box-shadow:inset 0 5px 0 rgba(255,255,255,.4),inset 0 -7px 0 rgba(0,0,0,.2),0 3px 0 rgba(0,0,0,.35)!important;filter:none!important}
+.f2doc.rolled .f2in{padding:9px 10px 11px!important}
+.f2doc.rolled .f2in>:not(b:first-child){display:none}
+.f2doc.rolled .f2in>b{margin:0;border:0;padding:0;text-align:center}
+.f2doc.rolled::after{content:"눌러서 펼치기";display:block;text-align:center;font-size:9.5px;font-weight:700;color:#6b5a3e;margin:-6px 0 7px}
+.f2doc.v3.rolled{box-shadow:inset 0 5px 0 #5a5648,inset 0 -7px 0 rgba(0,0,0,.2),0 3px 0 rgba(0,0,0,.35)!important}
+.f2doc.unrolling{animation:f2unr .35s ease-out}
+@keyframes f2unr{from{transform:translate(0,0) rotate(var(--r,0deg)) scaleY(.6)}to{transform:translate(0,0) rotate(var(--r,0deg)) scaleY(1)}}
+.f2doc.big{filter:none!important;will-change:auto}
+.f2doc.big .f2in{font-weight:600;letter-spacing:0;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
+.f2doc.big .f2in em{font-weight:800}
 </style>
 </body>
 </html>
