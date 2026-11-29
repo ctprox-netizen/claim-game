@@ -5407,12 +5407,12 @@ body.noscore .stats .stat:has(#score),body.noscore .stats .stat:has(#best){displ
 @media(prefers-reduced-motion:reduce){.qi.qnew,.prs[data-l="2"] .prsb i{animation:none}}
 
 /* ===== 게임풍 HUD·허브: 남색 배경 + 어두운 HUD 바 + 금색 강조 ===== */
-body.app,body.startm{--desk:#171b45;background:#171b45 radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px) 0 0/14px 14px;color:var(--ink)}
-body.app header,body.startm header{background:#0e1236;border:2px solid #000;border-radius:12px;box-shadow:0 3px 0 #000,inset 0 0 0 1px #3a42a0;margin:6px 8px 4px;width:auto;max-width:none;color:#fff}
-body.app header h1,body.startm header h1,body.app header small{color:#fff}
-body.app .stat b{color:#ffd23f}
-body.app .stat span{color:#aab2ff}
-body.app header .home,body.startm header .home{background:#ffd23f;color:#1d1a17;border:2px solid #1d1a17;box-shadow:0 3px 0 #1d1a17}
+body.app,body.startm,body.endm{--desk:#171b45;background:#171b45 radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px) 0 0/14px 14px;color:var(--ink)}
+body.app header,body.startm header,body.endm header{background:#0e1236;border:2px solid #000;border-radius:12px;box-shadow:0 3px 0 #000,inset 0 0 0 1px #3a42a0;margin:6px 8px 4px;width:auto;max-width:none;color:#fff}
+body.app header h1,body.startm header h1,body.endm header h1,body.app header small,body.endm header small{color:#fff}
+body.app .stat b,body.endm .stat b{color:#ffd23f}
+body.app .stat span,body.endm .stat span{color:#aab2ff}
+body.app header .home,body.startm header .home,body.endm header .home{background:#ffd23f;color:#1d1a17;border:2px solid #1d1a17;box-shadow:0 3px 0 #1d1a17}
 body.app header .home:active{transform:translateY(2px);box-shadow:0 1px 0 #1d1a17}
 body.app .bar{background:#0b0e2a;border:2px solid #000;height:10px;border-radius:6px}
 .bar i{background-color:var(--blue);background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.32) 6px 8px)}
@@ -5444,6 +5444,25 @@ body.app .cbar{color:#fff}
 body.app .cbar .cid{color:#fff}
 body.app .cbar .clk2{color:#ffd23f}
 body.app .cbar .clk2 .pdt i{box-shadow:0 0 0 1px #000}
+
+/* ===== 업무 종료 화면 게임풍 ===== */
+body.endm .bar{background:#0b0e2a;border:2px solid #000;height:10px;border-radius:6px}
+body.endm .bar i{background-color:#facc15}
+.paper.end>h2{margin:0 0 10px;padding:8px 12px;text-align:center;background:#141a45;color:#ffd23f!important;border:2px solid #000;border-radius:10px;box-shadow:0 3px 0 #000,inset 0 0 0 1px #3a42a0;font:400 22px "Black Han Sans","Noto Sans KR",sans-serif;letter-spacing:.04em}
+.paper.end .grd{width:96px;height:96px;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;border-width:6px;background:radial-gradient(circle at 35% 30%,#fff,#fff7d6 60%,#ffe7a1);box-shadow:0 5px 0 #000,0 0 0 3px #fff inset}
+.paper.end .grd.gS,.paper.end .grd.gA{box-shadow:0 5px 0 #0d2a80,0 0 0 3px #fff inset}
+.errb{border-color:#000;box-shadow:0 4px 0 #000}
+.errb h3{margin:-12px -12px 10px;padding:7px 12px;background:#141a45;color:#ffd23f;border-radius:6px 6px 0 0;border-bottom:2px solid #000;font-size:16px;text-align:center}
+.errs>div{border-color:#000;box-shadow:0 2px 0 #000}
+.errl>li{border-color:#d4cbb9}
+.paper.end .xpb{height:14px;border:2px solid #000;background:#0b0e2a;border-radius:4px}
+.paper.end .xpb i{background-color:#22c55e;background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.3) 6px 8px)}
+.paper.end .go,.paper.end .begin{background:linear-gradient(#ffe07a,#ffc21a 55%,#f5a800);color:#1d1a17;border:3px solid #000;border-radius:12px;box-shadow:0 5px 0 #000;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.paper.end .go:active,.paper.end .begin:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.paper.end .go.ghost{background:#fff;color:#1d1a17;border:2px solid #000;box-shadow:0 3px 0 #000;text-shadow:none}
+.paper.end .go.ghost:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.paper.end .vsr{border-color:#000;box-shadow:0 4px 0 #000}
+.paper.end .vsr.win{background:linear-gradient(#e8f0ff,#fff)}
 </style>
 </body>
 </html>
