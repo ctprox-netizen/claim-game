@@ -2483,7 +2483,7 @@ function callChoiceText(s){
   if(/이의신청/.test(t)) return '심사 사유 안내 · 이의신청 절차 안내';
   if(/지급/.test(t)&&/약관/.test(t)) return '약관상 지급 기준과 처리 결과 안내';
   const first=t.split(/[.!?。]/)[0].trim();
-  return first.length>30?first.slice(0,29)+'…':first||'답변 내용을 확인해 주세요';
+  return first||'답변 내용을 확인해 주세요';
 }
 const ringEl=document.getElementById('ring'),callM=document.getElementById('callm');
 function ringCheck(){if(st.ring||st.inCall||document.visibilityState==='hidden')return;const it=st.queue.find(x=>x.c.call&&x.c.call.state==='pending'&&st.gm>=x.c.call.at);if(it)ring(it)}
@@ -5341,6 +5341,12 @@ body.app .bottomActions #dvb,body.app .bottomActions #toolToggle{background:#f7e
 .pv3>div{background:#fffaf0;border:1px solid #cdbd97;border-radius:8px;padding:6px 8px;font-size:12px;color:#6b5a3e}
 .pv3 b{display:block;font-size:15px;color:#2b2218;font-variant-numeric:tabular-nums}
 .pv3 b.up{color:#3f6a2c}.pv3 b.dn{color:#a3281f}
+
+/* 통화 답변: 줄 수 제한 없이 끝까지 보이게 */
+.ns,.ns .ntxt{white-space:normal!important}
+.ns .ntxt{flex:1 1 0!important;min-width:0}
+.ns .ntxt{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible}
+.ns{overflow:visible}
 </style>
 </body>
 </html>
