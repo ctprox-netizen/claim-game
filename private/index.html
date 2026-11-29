@@ -1809,7 +1809,7 @@ function genOnce(forceSurgery=false){
   const L=LV[st.lv],tricky=x=>!!(x.trap||x.depth===1||x.rx!==undefined);
   const pool0=L.trap===0?SC.filter(x=>!x.trap):L.trap>=2&&Math.random()<(L.trap===3?.6:.4)?SC.filter(tricky):SC,pool=forceSurgery?SC.filter(x=>x.surg&&SURG_EDI[x.surg]&&(x.surgP??1)===1&&!x.wound&&!x.apx&&!x.hemo):pool0;
   const s=pickW(pool,x=>(x.w??1)*(SW[st.lv][SKEY(x)]??1)),r=Math.random();
-  const off=r<L.pre?-R(10,60):r<L.pre+L.ex?R(5,89):r<L.pre+L.ex+L.red?R(90,364):Math.random()<.5?R(365,1800):R(1800,7000);
+  const off=st.forceOff!=null?st.forceOff:r<L.pre?-R(10,60):r<L.pre+L.ex?R(5,89):r<L.pre+L.ex+L.red?R(90,364):Math.random()<.5?R(365,1800):R(1800,7000);
   const inc=addD(TODAY,-(off<0?-off+R(3,30):R(4,40))),con=addD(inc,-off);
   const days=s.hosp&&!(s.hosp[0]===0&&Math.random()<[.75,.7,.5,.45,.45][st.lv])?R(...s.hosp):0,surg=s.surg&&Math.random()<((s.wound||s.apx||s.hemo)&&st.lv<2?1:(s.surgP??1))?s.surg:null;
   const surgCodeOptions=surg&&SURG_EDI[surg]?(SURG_EDI[surg].codes||[]).filter(code=>code!=='ADC03'):[],surgCode=surgCodeOptions.length?surgCodeOptions[Math.floor(Math.random()*surgCodeOptions.length)]:null;
@@ -2326,7 +2326,8 @@ const clock=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
 function stopT(){if(st.tid&&st.last){const now=Date.now();st.gm=Math.min(540,st.gm+GM*(now-st.last)/1000);st.last=now}clearInterval(st.tid);st.tid=null;st.last=null}
 const DAY_SEC=900,VOL=[{n:'적음',k:6},{n:'보통',k:10},{n:'많음',k:16},{n:'매우 많음',k:22},{n:'폭주',k:30}],GM=540/DAY_SEC,hm=m=>{const t=540+Math.floor(m);return`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`};
 function arrive(){st.regPick=null;
-  let c=seeded(()=>{let c=gen();if(st.scnRun&&st.scnRule&&Math.random()<.45)for(let t=0;t<120;t++){if(st.scnRule==='ktas3'?c.covs.includes('er')&&c.er===3:c.covs.includes('burn')&&c.burn==='표재성 2도'&&c.s.grp==='burn')break;c=gen()}c.fraud=null;c.nd=0;c.ndY=0;c.big=null;return c});if(st.scnRun&&st.wBoss&&st.queue.length===1){st.wBoss=0;c=seeded(bossClaim)}st.regPick=null;
+  const _n=st.queue.length;st.forceOff=(st.scnRun&&!st.tut&&scnS().day<=2&&(_n===0||_n===2))?(_n===0?R(15,80):-R(10,60)):null;
+  let c;try{c=seeded(()=>{let c=gen();if(st.forceOff>0)for(let t=0;t<400&&!c.covs.some(k=>COV[k].dx===1);t++)c=gen();if(st.scnRun&&st.scnRule&&Math.random()<.45)for(let t=0;t<120;t++){if(st.scnRule==='ktas3'?c.covs.includes('er')&&c.er===3:c.covs.includes('burn')&&c.burn==='표재성 2도'&&c.s.grp==='burn')break;c=gen()}c.fraud=null;c.nd=0;c.ndY=0;c.big=null;return c})}finally{st.forceOff=null}if(st.scnRun&&st.wBoss&&st.queue.length===1){st.wBoss=0;c=seeded(bossClaim)}st.regPick=null;
   const it={id:c.regno,c,at:st.gm,done:false};st.queue.push(it);
   if(st.scr==='game'){toast(`📥 새 접수 ${it.id} · ${c.who}`)}return it}
 function bossClaim(){const lv=st.lv;st.lv=3;let b=null;for(let i=0;i<14;i++){const c=gen(),n=c.covs.filter(k=>k!=='pay').length;if(!b||n>b.n)b={c,n}}const c=b.c;st.lv=lv;c.fraud=null;c.nd=0;c.ndY=0;c.big=null;c.boss=1;return c}
@@ -2346,7 +2347,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('focus',()=>{if(st.tid)tick()});
 function hud(){const q=st.queue,dn=q.filter(x=>x.done&&x.by!=='ai').length;
   const set=(id,v)=>{const e=document.getElementById(id);if(e.textContent!==String(v))e.textContent=v};
-  set('prog',`${dn} / ${q.length}`);set('score',st.score+(st.g&&st.g.combo>=2?' 🔥'+st.g.combo:''));set('best',best?best.score:'-');
+  set('prog',`${dn} / ${q.length}`);set('score',st.score+(st.g&&st.g.combo>=2?' 🔥'+st.g.combo:''));document.body.classList.toggle('noscore',!(st.chR||st.vs));set('best',best?best.score:'-');
   const bw=Math.floor(st.gm/540*200)/2+'%',bi=document.getElementById('barI');if(bi.style.width!==bw)bi.style.width=bw;
   const k=document.getElementById('clk2');if(k){const w=q.filter(x=>!x.done).length,v=`<i class="clki">🕘 </i>${hm(st.gm)} · 대기 <b>${w}</b>건`;if(k.innerHTML!==v)k.innerHTML=v}}
 function inbox(keep){st.scr='inbox';document.body.classList.add('app');document.body.classList.remove('ingame','startm','endm','subm');if(!keep){closeDoc(false);closeInfo(false)}
@@ -2578,7 +2579,7 @@ function submit(){
   if(c.xfr)st.score+=isBig(c)?Math.round(25*mul):-15;else if(isBig(c)&&!c.flag&&!c.inv)st.score-=20;
   const fxl=afterSubmit(it,c,right,items,mul);
   it.done=true;it.right=right;it.items=items;it.pts=Math.round(right*10*mul)+(st.score-s0);
-  st.done=true;c.resetSx=1;render(true);stampFX(right===items,it.pts,fxl);hud();
+  st.done=true;c.resetSx=1;render(true);stampFX(right===items,custReact(c,right===items,sumPick(c)>0),fxl,c.who);hud();
 }
 function end(){const scnDay=!!st.scnRun;stopT();callReset();st.scr='end';st.msgs=null;st.mq=[];{const e=document.getElementById('msgc');if(e)e.hidden=true}document.body.classList.remove('app','startm','ingame','subm');document.body.classList.add('endm');
   const un=st.queue.filter(x=>!x.done&&!x.ai).length,dn=st.queue.filter(x=>x.done&&x.by!=='ai').length;st.score-=un*15;
@@ -2895,12 +2896,20 @@ function sfx(k){if(!CR.snd)return;try{AC=AC||new(window.AudioContext||window.web
   else if(k==='fan'){[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.11,.28,'triangle',.18));tone(1047,t+.44,.5,'triangle',.15)}
   else if(k==='coin'){tone(1319,t,.08);tone(1760,t+.07,.22)}}catch(e){}}
 /* 도장 연출 */
-function stampFX(ok,pts,lines){const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.fxo').forEach(x=>x.remove());
-  const d=document.createElement('div');d.className='fxo';d.setAttribute('aria-hidden','true');
-  d.innerHTML=`<div class="fxs ${ok?'ok':'ng'}">${ok?'완벽 승인':'심사 완료'}</div><div class="fxp">${pts>=0?'+':''}${pts}점</div>${lines.map(l=>`<div class="fxl">${l}</div>`).join('')}`;
+function custReact(c,ok,paid){const A={pp:['감사합니다. 빨리 처리해 주셨네요!','지급 확인했어요. 정말 감사합니다.','이렇게 빨리 받을 줄은 몰랐어요.'],
+  pn:['아쉽지만 사유는 이해했습니다.','그렇군요. 약관을 다시 확인해 볼게요.','알겠습니다. 안내 감사합니다.'],
+  wp:['금액이 이상한데요? 다시 확인해 주세요.','이 금액이 맞게 나온 건가요?','팀장님께 문의해 보겠습니다.'],
+  wn:['왜 지급이 안 되나요? 항의하겠습니다.','분명 대상인 줄 알았는데요…','민원 접수하겠습니다.']};
+  const k=ok?(paid?'pp':'pn'):(paid?'wp':'wn'),a=A[k];return a[Math.floor(Math.random()*a.length)]}
+/* 판정 연출: 도장 + 고객 반응 말풍선 (점수 숫자는 보여주지 않음) */
+function stampFX(ok,react,lines,who){const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.fxo,.fxdim').forEach(x=>x.remove());
+  const dm=document.createElement('div');dm.className='fxdim';dm.setAttribute('aria-hidden','true');document.body.appendChild(dm);
+  const d=document.createElement('div');d.className='fxo '+(ok?'ok':'ng');d.setAttribute('aria-hidden','true');
+  const chips=lines.map(l=>String(l).replace(/\s*[+-]\d+\s*$/,'')).filter(Boolean);
+  d.innerHTML=`<div class="fxs ${ok?'ok':'ng'}">${ok?'완벽 승인':'재확인 필요'}</div>${ok&&!RMo?'<div class="fxsp"><i></i><i></i><i></i><i></i><i></i><i></i></div>':''}<div class="fxc"><span class="fxw">${uiIc('person')}${who||'고객'}님</span><span class="fxt">${react||''}</span></div>${chips.map(l=>`<div class="fxl">${l}</div>`).join('')}`;
   document.body.appendChild(d);sfx(ok?'stamp':'bad');if(ok&&lines.length)setTimeout(()=>sfx('ding'),200);
   if(!RMo){app.classList.add(ok?'shk':'shk2');setTimeout(()=>app.classList.remove('shk','shk2'),450)}
-  setTimeout(()=>d.classList.add('out'),1300);setTimeout(()=>d.remove(),1800)}
+  setTimeout(()=>{d.classList.add('out');dm.classList.add('out')},1900);setTimeout(()=>{d.remove();dm.remove()},2400)}
 /* 미션 */
 const MPOOL=[{id:'perfect',t:'완벽 처리 {n}건',n:[3,5,7]},{id:'combo',t:'한 근무에서 {n}연속 정확',n:[3,5],max:1},{id:'callOk',t:'고객 전화 {n}통 응대 성공',n:[1,2]},
   {id:'silOk',t:'실손 {n}건 정확 계산 (실손 포함 모드)',n:[2,3]},{id:'exOk',t:'면책기간 내 진단 {n}건 정확히 부지급',n:[1,2]},{id:'gradeA',t:'하루 정산 A등급 이상 {n}회',n:[1]},{id:'speed',t:'⚡신속 보너스 {n}회 받기',n:[3,5]},
@@ -3146,7 +3155,7 @@ function lesBeats0(K){const [c1,c2,c3,c4,c5]=K.cs,{inG,dn,D,docEl,nav,openDocs,c
   return[
   {when:()=>st.scr==='inbox',steps:()=>[
     {sel:'.mrow',t:'자, 여기가 <b>내 일정</b> 화면이에요. 고객이 낸 청구 건이 접수되면 아래 <b>처리 대기</b>에 쌓여요.',btn:'네'},
-    {sel:'header .stats',t:'위에 숫자는 <b>처리한 건수</b>랑 <b>점수</b>예요. 정확하게 심사할수록 점수가 올라가요. 오늘은 시계 신경 쓰지 말고 천천히 해요.',btn:'네'},
+    {sel:'header .stats',t:'위에 숫자는 <b>처리한 건수</b>예요. 정확하게 심사할수록 고객 반응이 좋아져요. 오늘은 시계 신경 쓰지 말고 천천히 해요.',btn:'네'},
     {sel:'.qi:not(.dn)',t:'오늘은 제가 골라 둔 쉬운 건 <b>세 개</b>만 같이 해 볼 거예요. 첫 번째 건, 한번 눌러서 열어 볼래요?',done:inG(c1)}]},
   {when:inG(c1),steps:()=>[
     {sel:'.cbar',t:'이게 <b>심사 화면</b>이에요. 맨 위에는 <b>접수번호</b>랑 지금 시각이 있어요.',btn:'네'},
@@ -5303,6 +5312,29 @@ body.app.ingame .bottomActions #dvb:active,body.app.ingame .bottomActions #toolT
 
 /* ===== 글꼴 규칙: 제목=Black Han Sans, 본문·버튼=Noto Sans KR, 서류=명조. 숫자는 같은 폭 ===== */
 body{font-variant-numeric:tabular-nums}
+
+/* ===== 판정 연출(게임풍): 어두운 배경 위에 도장, 고객 반응 말풍선, 반짝이 ===== */
+.fxo{top:38%}
+.fxdim{position:fixed;inset:0;z-index:84;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,rgba(22,28,78,.55),rgba(10,12,36,.72));animation:fxDim .25s both}
+.fxdim.out{opacity:0;transition:opacity .4s}
+@keyframes fxDim{from{opacity:0}to{opacity:1}}
+.fxs{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400;font-size:38px;background:#fffdf7;border-width:5px}
+.fxs.ok{color:#1d4ed8;box-shadow:0 0 0 3px #fff,0 6px 0 #0d2a80}
+.fxs.ng{color:#d97706;box-shadow:0 0 0 3px #fff,0 6px 0 #8a4a00}
+.fxc{display:flex;flex-direction:column;gap:2px;max-width:min(300px,86vw);padding:8px 12px 9px;background:#fffdf7;border:3px solid #1d1a17;border-radius:6px;box-shadow:0 4px 0 #1d1a17;animation:fpUp .4s .35s both}
+.fxw{display:flex;align-items:center;font-size:11.5px;font-weight:800;color:#5b544a}
+.fxw .pxi{margin-right:.3em}
+.fxt{font-size:15px;font-weight:800;line-height:1.35;color:#1d1a17}
+.fxo.ng .fxc{border-color:#8a4a00;box-shadow:0 4px 0 #8a4a00}
+.fxl{background:#fff3c4;color:#5a3b00;border:2px solid #1d1a17;border-radius:4px;box-shadow:0 2px 0 #1d1a17}
+.fxsp{position:absolute;left:50%;top:0;width:0;height:0}
+.fxsp i{position:absolute;width:10px;height:10px;background:#ffd23f;box-shadow:0 0 0 2px #1d1a17;transform:rotate(45deg);animation:spk .9s ease-out both}
+.fxsp i:nth-child(1){--x:-140px;--y:-34px}.fxsp i:nth-child(2){--x:130px;--y:-40px;animation-delay:.05s}.fxsp i:nth-child(3){--x:-96px;--y:34px;animation-delay:.1s}
+.fxsp i:nth-child(4){--x:100px;--y:36px;animation-delay:.12s}.fxsp i:nth-child(5){--x:-30px;--y:-70px;animation-delay:.08s}.fxsp i:nth-child(6){--x:40px;--y:-66px;animation-delay:.14s}
+@keyframes spk{0%{transform:translate(0,0) rotate(45deg) scale(.2);opacity:0}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(225deg) scale(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fxdim,.fxc,.fxsp i{animation:none}}
+/* 점수 HUD는 경쟁 모드(챌린지·AI 대결)에서만 */
+body.noscore .stats .stat:has(#score),body.noscore .stats .stat:has(#best){display:none}
 </style>
 </body>
 </html>
