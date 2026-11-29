@@ -2371,7 +2371,7 @@ function dots(w,n=8){return`<span class="pdt">${'<i></i>'.repeat(Math.min(w,n))}
 function pressUpd(){const q=st.queue,w=q.filter(x=>!x.done&&!x.ai);const I=document.getElementById('prsI'),D=document.getElementById('prsD'),P=document.getElementById('prs');
   if(P){P.dataset.l=prsLvl();if(I)I.style.width=Math.max(0,100-st.gm/540*100)+'%';if(D)D.innerHTML=w.length?`대기 ${dots(w.length,12)}`:'대기 없음'}
   q.forEach((it,i)=>{if(it.done)return;const b=document.querySelector(`.qi[data-q="${i}"]`);if(!b)return;const m=Math.max(0,Math.floor(st.gm-it.at)),l=m>=WAIT2?2:m>=WAIT1?1:0;b.dataset.w=l;const t=b.querySelector('.qt');if(t){const v=`접수 ${hm(it.at)}${m>=15?` · ${m>=60?Math.floor(m/60)+'시간 ':''}${m%60?m%60+'분 ':''}대기`.replace('  ',' '):''}`;if(t.textContent!==v)t.textContent=v}});
-  const lt=w.filter(it=>st.gm-it.at>=WAIT2).length;if(lt&&st.gm-(st.lateWarn||-999)>=60&&!st.tut){st.lateWarn=st.gm;toast(`⏰ 고객 ${lt}분이 오래 기다리고 있어요`)}}
+  const lt=w.filter(it=>st.gm-it.at>=360).length;if(lt&&st.gm-(st.lateWarn||-999)>=60&&!st.tut){st.lateWarn=st.gm;toast(`⏰ 6시간 넘게 기다리는 고객 ${lt}분이 있어요`)}}
 function inboxTick(){const q=st.queue,B=document.getElementById('clkB');if(!B)return;
   B.textContent=hm(st.gm);document.getElementById('ibm').innerHTML=ibmTxt();pressUpd();
   if(q.length>st.shown){const L=document.getElementById('qlw'),e=document.getElementById('qe');e&&e.remove();
@@ -4534,7 +4534,7 @@ function scnHub(){storyPrep();if(!scnHub.keep)rmPopX();document.body.classList.r
   const fold=S.day<=2&&!S.pend&&!S.esc&&S.sick!==S.day;
   if(S.day===3&&!S.pend&&!st.rmMsg){st.rmMsg=1;setTimeout(()=>toast('🐹 3일차부터 햄스터 방이 열렸어요. 컨디션과 햄스터도 돌봐 주세요'),700)}
   app.innerHTML=`<section class="paper end start wz scn hubc">
-   <div class="hbtop"><h2 class="wzh">${uiIc('doc')} ${S.day}일차 <small>/ ${SCN_DAYS}</small></h2><span class="hbm">${S.rank?'👔 선임 · ':''}${scnDif(S).n} · <b>${f(S.money)}원</b>${S.arr?` · <b class="scw">⚠ 월세 ${S.arr}일 밀림</b>`:''}</span></div>
+   <div class="hbtop"><h2 class="wzh">${uiIc('doc')} ${S.day}일차 <small>/ ${SCN_DAYS}</small></h2><span class="hbm">${S.rank?'👔 선임 · ':''}${scnDif(S).n} · <b>${uiIc('coin')}${f(S.money)}원</b>${S.arr?` · <b class="scw">⚠ 월세 ${S.arr}일 밀림</b>`:''}</span></div>
    ${fold?`<button class="wzb roomtg" id="roomTg" aria-expanded="false">${uiIc('home')} 방 보기 <small>3일차부터 열려요</small></button>`:''}<div class="hbroom"${fold?' hidden':''}>${scnRoom(S)}
    <div class="hbcond" title=""방 안 물건을 눌러 보세요 (달력·우편함·PC·침대·창문·냉장고)"><b>${uiIc('batt')} ${c}</b><div class="cbar2" role="progressbar" aria-valuenow="${c}" aria-valuemin="0" aria-valuemax="100" aria-label="컨디션"><i style="width:${c}%" class="${c<45?'low':''}"></i></div><span>${condLab(c)} · ${WXN[S.wx||'sun']}</span></div>
    <div class="hbchips" id="hbchips">${chip(`${uiIc('ham')} ${H.gone?'본가':`${H.n}마리`}${hamW?' '+uiIc('warn'):''}`,hamW)}${chip(`${uiIc('bug')} ${isoTotal(I)}마리${isoW?' '+uiIc('warn'):''}`,isoW)}${p?chip(`${D.ic} ${spOn(S)?'능력 ✨':'능력 꺼짐'}${petW?' ⚠':''}`,petW):''}</div><div class="hbd" id="hbpd" hidden></div></div>
@@ -5387,9 +5387,9 @@ body.noscore .stats .stat:has(#score),body.noscore .stats .stat:has(#best){displ
 .hbroom[hidden]{display:none!important}
 .prs{margin:6px 0 10px}
 .prsb{height:10px;border:2px solid #1d1a17;border-radius:6px;background:#f2efe9;overflow:hidden}
-.prsb i{display:block;height:100%;background:#16a34a;transition:width .6s,background .4s}
-.prs[data-l="1"] .prsb i{background:#f59e0b}
-.prs[data-l="2"] .prsb i{background:#dc2626;animation:prsP 1s infinite alternate}
+.prsb i{display:block;height:100%;background-color:#16a34a;transition:width .6s,background-color .4s}
+.prs[data-l="1"] .prsb i{background-color:#f59e0b}
+.prs[data-l="2"] .prsb i{background-color:#dc2626;animation:prsP 1s infinite alternate}
 @keyframes prsP{to{opacity:.55}}
 .prsd{margin-top:5px;font-size:12px;font-weight:800;color:#5b544a;display:flex;align-items:center;gap:6px}
 .pdt{display:inline-flex;align-items:center;gap:3px}
@@ -5397,14 +5397,53 @@ body.noscore .stats .stat:has(#score),body.noscore .stats .stat:has(#best){displ
 .pdt b{font-size:11px;line-height:1}
 .clk2 .pdt{margin-left:3px;vertical-align:middle}
 .clk2 .pdt i{width:6px;height:6px;box-shadow:0 0 0 1px #1d1a17}
-.bar i[data-l="1"]{background:#f59e0b}
-.bar i[data-l="2"]{background:#dc2626}
+.bar i[data-l="1"]{background-color:#f59e0b}
+.bar i[data-l="2"]{background-color:#dc2626}
 .qi[data-w="1"]{border-color:#e08a00;box-shadow:inset 4px 0 0 #e08a00}
 .qi[data-w="2"]{border-color:#dc2626;box-shadow:inset 4px 0 0 #dc2626;background:#fff5f5}
 .qi[data-w="2"] .qt{color:#b91c1c;font-weight:800}
 .qi.qnew{animation:qnw .55s}
 @keyframes qnw{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.qi.qnew,.prs[data-l="2"] .prsb i{animation:none}}
+
+/* ===== 게임풍 HUD·허브: 남색 배경 + 어두운 HUD 바 + 금색 강조 ===== */
+body.app,body.startm{--desk:#171b45;background:#171b45 radial-gradient(rgba(255,255,255,.07) 1.4px,transparent 1.6px) 0 0/14px 14px;color:var(--ink)}
+body.app header,body.startm header{background:#0e1236;border:2px solid #000;border-radius:12px;box-shadow:0 3px 0 #000,inset 0 0 0 1px #3a42a0;margin:6px 8px 4px;width:auto;max-width:none;color:#fff}
+body.app header h1,body.startm header h1,body.app header small{color:#fff}
+body.app .stat b{color:#ffd23f}
+body.app .stat span{color:#aab2ff}
+body.app header .home,body.startm header .home{background:#ffd23f;color:#1d1a17;border:2px solid #1d1a17;box-shadow:0 3px 0 #1d1a17}
+body.app header .home:active{transform:translateY(2px);box-shadow:0 1px 0 #1d1a17}
+body.app .bar{background:#0b0e2a;border:2px solid #000;height:10px;border-radius:6px}
+.bar i{background-color:var(--blue);background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.32) 6px 8px)}
+body.app .bar i{background-color:#38bdf8}
+body.app .bar i[data-l="1"]{background-color:#f59e0b}
+body.app .bar i[data-l="2"]{background-color:#dc2626}
+/* 허브 상단 정보줄 */
+.hubc .hbtop{background:#141a45;color:#fff;border:2px solid #000;border-radius:10px;padding:6px 10px;box-shadow:0 3px 0 #000,inset 0 0 0 1px #3a42a0;align-items:center}
+.hubc .hbtop h2.wzh{color:#fff;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:400}
+.hubc .hbtop h2.wzh small{color:#aab2ff}
+.hubc .hbtop .pxi{color:#ffd23f}
+.hubc .hbm{color:#cfd3ff}
+.hubc .hbm b{color:#ffd23f;display:inline-flex;align-items:center;font-size:1.05em}
+.hubc .hbm .pxi{margin-right:.2em}
+.hubc .scroom{box-shadow:inset 0 0 0 2px #ffd23f;border-color:#000;border-width:2px}
+.hubc .hbcond{border:2px solid #000;background:#fffdf7;box-shadow:0 2px 0 #000}
+.hubc .cbar2{height:14px;border:2px solid #000;background:#0b0e2a}
+.hubc .cbar2 i{background-color:#22c55e;background-image:repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.3) 6px 8px)}
+.hubc .cbar2 i.low{background-color:#ef4444}
+.hubc .hbc{border:2px solid #000;box-shadow:0 3px 0 #000}
+.hubc .hbc:active{transform:translateY(2px);box-shadow:0 1px 0 #000}
+.hubc .hbc.w{background:#fff1f1;border-color:#b91c1c;box-shadow:0 3px 0 #7f1d1d}
+.hubc .begin{background:linear-gradient(#ffe07a,#ffc21a 55%,#f5a800);color:#1d1a17;border:3px solid #000;border-radius:12px;box-shadow:0 5px 0 #000;text-shadow:0 1px 0 rgba(255,255,255,.45)}
+.hubc .begin:active{transform:translateY(3px);box-shadow:0 2px 0 #000}
+.hubc .begin small{opacity:.8;font-weight:700}
+.hubc .roomtg{border:2px solid #000;box-shadow:0 3px 0 #000;background:#fff}
+
+body.app .cbar{color:#fff}
+body.app .cbar .cid{color:#fff}
+body.app .cbar .clk2{color:#ffd23f}
+body.app .cbar .clk2 .pdt i{box-shadow:0 0 0 1px #000}
 </style>
 </body>
 </html>
