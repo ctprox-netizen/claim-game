@@ -62,6 +62,18 @@
     transform:translateX(-12px)!important;
   }
 }
+
+/* 픽셀 아이콘: 이모지 대신 12x12 도트 SVG (윤곽선은 글자색을 따라가서 다크모드도 자연스럽다) */
+.pxi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.18em;image-rendering:pixelated;flex:none}
+.wzh .pxi{width:1.05em;height:1.05em;margin-right:.3em;vertical-align:-.12em}
+
+/* 담보별 판정 도장: 직접 고른 담보 카드 모서리에 찍힌다(기본값 상태에서는 나타나지 않음) */
+.cov[data-st]:not([data-st=""]){position:relative}
+.cov[data-st]:not([data-st=""])::after{content:attr(data-st);position:absolute;right:8px;top:-10px;padding:1px 9px 2px;font:400 14px/1.35 "Black Han Sans","Noto Sans KR",sans-serif;letter-spacing:.06em;color:var(--blue);border:2px solid var(--blue);border-radius:6px;background:#fffdf7d9;transform:rotate(-6deg);opacity:.92;pointer-events:none}
+.cov[data-st="부지급"]:not([data-st=""])::after{color:#3a3633;border-color:#3a3633}
+.cov.pop[data-st]:not([data-st=""])::after{animation:stp .28s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes stp{from{transform:rotate(-6deg) scale(2.2);opacity:0}60%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.cov.pop[data-st]::after{animation:none}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nanum+Myeongjo:wght@800&display=swap" rel="stylesheet">
 <style>
@@ -1424,6 +1436,9 @@ body.app.ingame.floatMoveMode button.bottomDetached.dragging{
 </div>
 <script>
 {
+const UIPX={"folder": ".............kkkk.......kaaaak......kaaaakkkkkk.kwwwwwwwwwwkkaaaaaaaaaakkaaaaaaaaaakkaaaaaaaaaakkaaaaaaaaaakkaaaaaaaaaak.kkkkkkkkkk.............", "toolbox": "...............kkkkkk......k....k......k....k...kkkkkkkkkkkkkaaaaaaaaaakkaaaakkaaaakkaaaakkaaaakkaaaaaaaaaakkaaaaaaaaaakkkkkkkkkkkkk............", "phone": "...............kkkkkk......kbbbbk......kbbbbk......kbbbbk......kbbbbk......kbbbbk......kkkkkk......kkwwkk......kkkkkk...........................", "mail": "........................kkkkkkkkkkkkkwkwwwwwwkwkkwwkwwwwkwwkkwwwkwwkwwwkkwwwwkkwwwwkkwwwwwwwwwwkkwwwwwwwwwwkkkkkkkkkkkkk........................", "doc": "..............kkkkkkk.....kwwwwwkk....kwwwwwkwk...kwkkkwkkk...kwwwwwwwk...kwkkkkkwk...kwwwwwwwk...kwkkkkwwk...kwwwwwwwk...kkkkkkkkk.............", "cap": ".................kk........kkbbkk....kkbbbbbbkk.kbbbbbbbbbbk.kkbbbbbbkk....kkkkkk......kbbbbk......kbbbbk......kkkkkk...........................", "flask": "...............kkkkkk.......kwwk........kwwk........kwwk.......kwwwwk.....kwbbbbwk...kwbbbbbbwk..kbbbbbbbbk..kbbbbbbbbk...kkkkkkkk..............", "search": "..............kkkk.......kwwwwk.....kwwbbwwk....kwbwwwwk....kwbwwwwk....kwwwwwwk.....kwwwwkk......kkkk.kk...........kk...........kk...........kk"};
+const UIPXC={k:'currentColor',a:'#e08a00',b:'#1d4ed8',w:'#fffdf7',r:'#c0392b',y:'#f2c14e',g:'#2f8f4e'};
+const uiIc=n=>{const d=UIPX[n];if(!d)return'';let r='';for(let y=0;y<12;y++){for(let x=0;x<12;){const c=d[y*12+x];if(c==='.'){x++;continue}let e=x;while(e<12&&d[y*12+e]===c)e++;r+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${UIPXC[c]}"/>`;x=e}}return`<svg class="pxi" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`};
 const TODAY=new Date(2026,10,19),DAY=864e5;let TOTAL=8;
 const LV=[
  {n:'매우 쉬움',d:'함정 없는 청구 · 서류 누락 없음',arr:320,sla:240,total:5,pre:0,ex:0,red:.06,miss:0,rx:0,rider:0,enr:.92,trap:0,tag:0,time:0,mul:.6},
@@ -2126,7 +2141,7 @@ function policyHTML(c,res){
   ${(()=>{const RW=c.covs.map((k,i)=>{const gh='',lk=k==='pay'&&!payShown(c,res);if(k==='pay')return '';if(lk&&res)return '';if(k==='sil')return gh+silRow(i);const C=COV[k],L=C.carG?CGL:C.grade?GRL:C.opts||['부지급','','지급'];
     const dn=dGet(c,i),ctl=isDay(k)?`<button class="sel selb dayb" data-dp="${i}" aria-haspopup="dialog" aria-label="${C.n} 보상 ${dUnit(k)}수: ${dn?dn+dUnit(k):'부지급'}" ${res?'disabled':''}><span>${dn?`<b>${dn}${dUnit(k)}</b> · ${won(dn*C.amt)}`:'부지급 (0'+dUnit(k)+')'}</span><i aria-hidden="true">▾</i></button>`:C.grade||C.carG?`<button class="sel selb" data-gp="${i}" aria-haspopup="listbox" aria-label="${C.n} 결정: ${L[c.pick[i]]}" ${res?'disabled':''}><span>${L[c.pick[i]]}</span><i aria-hidden="true">▾</i></button>`
       :`<div class="seg" role="group" aria-label="${C.n} 결정">${L.map((t,v)=>t?`<button data-i="${i}" data-v="${v}" aria-pressed="${c.pick[i]===v}" ${res?'disabled':''}>${t}</button>`:'').join('')}</div>`;
-    return gh+`<div class="cov${k==='pay'?' wide':''}${lk?' locked':''}" data-cov="${k}" data-cg="${c.gi[i]}" style="background:${['#f3f7fb','#f5f7f1','#fbf5ef','#f5f2fa'][Math.abs(c.gi[i])%4]};border-color:${['#d9e5ef','#dfe8d5','#eee0d2','#e5dced'][Math.abs(c.gi[i])%4]}" ${lk?'aria-disabled="true"':''}><div><div class="nm"><span class="covName">${C.n}</span>${tag(k)}${lk?mag(k).replace('<button ','<button disabled tabindex="-1" '):mag(k)}</div></div>${lk?ctl.replace(/<button /g,'<button disabled tabindex="-1" '):ctl}
+    return gh+`<div class="cov${k==='pay'?' wide':''}${lk?' locked':''}${c.pop===i?' pop':''}" data-cov="${k}" data-st="${(c.tch&&c.tch[i]&&!res&&!lk&&!isDay(k)&&!C.grade&&!C.carG&&['부지급','지급'].includes(L[c.pick[i]]))?L[c.pick[i]]:''}" data-cg="${c.gi[i]}" style="background:${['#f3f7fb','#f5f7f1','#fbf5ef','#f5f2fa'][Math.abs(c.gi[i])%4]};border-color:${['#d9e5ef','#dfe8d5','#eee0d2','#e5dced'][Math.abs(c.gi[i])%4]}" ${lk?'aria-disabled="true"':''}><div><div class="nm"><span class="covName">${C.n}</span>${tag(k)}${lk?mag(k).replace('<button ','<button disabled tabindex="-1" '):mag(k)}</div></div>${lk?ctl.replace(/<button /g,'<button disabled tabindex="-1" '):ctl}
     ${res&&(c.flag||c.inv||c.nd||c.xfr||isBig(c))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
   </div>`});const em=c.groups.filter((g,j)=>g[0]!=='지급처'&&!c.covs.some((k,i)=>c.gi[i]===j)).map(g=>g[0]);
     return`<section class="slide list"><div class="gh">담보별 판단 <small>${c.covs.filter(k=>k!=='pay').length}개 · 각 담보를 확인해 주세요</small></div><details class="caseedi" id="caseEdiPanel" ${caseEdiOpen?'open':''}><summary>🧰 심사 도구 <small>수술·처치 EDI 코드 검색</small></summary><div class="caseedibody"><input id="caseEdiq" class="dexq" type="search" value="${ediEsc(caseEdiQuery)}" placeholder="수가코드·수술명 검색 (예: Q3013, 치핵절제술)" autocomplete="off" aria-label="심사 중 EDI 코드 검색"><p class="dexn" id="caseEdin" aria-live="polite">EDI 코드 목록을 불러오는 중…</p><div class="edil" id="caseEdil"></div><p class="dexsrc">심평원 공개자료 기반 선별 데이터 · 전체 수가마스터 아님 · EDI 코드만으로 약관상 수술 해당 여부를 확정하지 않습니다.</p></div></details>${RW.join('')}${em.length?`<p class="nog">가입 담보가 없는 청구 항목: <b>${em.join(', ')}</b>${res&&st.notice?' (미가입)':''}</p>`:''}</section>`})()}
@@ -2135,9 +2150,9 @@ function policyHTML(c,res){
 <div class="snav"><button id="sp" aria-label="이전 항목">‹ 이전</button><span id="sn"></span><button id="snx" aria-label="다음 항목">다음 ›</button></div>
   <div class="total"><span>${res?'내 결정 / 정답 지급액':'결정 지급액 합계'}</span><b id="sumV">${f(sum)}원${res?` / ${f(ans)}원`:''}</b></div>
   <div class="bottomActions" aria-label="하단 심사 도구">
-    <button type="button" class="bottomDoc" id="bottomDvb">📂 서류보기</button>
+    <button type="button" class="bottomDoc" id="bottomDvb">${uiIc('folder')} 서류보기</button>
     <button type="button" class="bottomFinish" id="bottomGo">${res?'일정창으로 돌아가기':'심사완료'}</button>
-    <button type="button" class="bottomTool" id="bottomToolToggle">🧰 심사도구</button>
+    <button type="button" class="bottomTool" id="bottomToolToggle">${uiIc('toolbox')} 심사도구</button>
   </div>
   ${st.tut?'':res?(c.inv&&c.nd?`<p class="rqn frd">🔎 <b>현장조사 의뢰 적중!</b> ${c.ndW}</p>`:c.inv?'<p class="rqn bad">⚠ 계약 후 치료 이력인데 현장조사 의뢰 — 지급 지연 민원 (−15점)</p>':c.nd?`<p class="rqn bad">🔎 <b>고지의무 위반 의심 건을 놓쳤어요</b> (−20점) · ${c.ndW}</p>`:'')+(c.flag&&c.fraud?`<p class="rqn frd">🚩 <b>사기 적발!</b> ${c.fraudW||''}</p>`:c.flag?'<p class="rqn bad">⚠ 정상 청구를 조사 의뢰했어요 — 고객 민원 (−20점)</p>':c.fraud?`<p class="rqn bad">🚨 <b>보험사기를 놓쳤어요</b> (−30점) · ${c.fraudW||''}</p>`:'')+(c.xfr&&isBig(c)?`<p class="rqn frd">🏢 <b>표준부서 이관 적중!</b> ${bigTxt(c)} — 모든 담보 지급액 합계가 200만원을 넘으면 간편심사 대상이 아니에요.</p>`:c.xfr?'<p class="rqn bad">⚠ 간편심사로 처리할 건을 이관했어요 — 처리 지연 (−15점)</p>':isBig(c)?`<p class="rqn bad">🏢 <b>이관 대상을 직접 심사했어요</b> (−20점) · ${bigTxt(c)} — 합계 200만원 초과 건은 표준부서로 이관해요.</p>`:'')
     :`<div class="xfw"><button class="flag xfb" id="xfer" aria-expanded="${!!st.xfo}" aria-pressed="${!!(c.flag||c.inv||c.xfr)}"><span>${c.flag?'🚩 사기 조사 의뢰함':c.inv?'🔎 현장조사 의뢰함':c.xfr?'🏢 표준부서 이관함':'📤 의뢰 · 이관'}</span><i aria-hidden="true">${st.xfo?'▴':'▾'}</i></button>${st.xfo?`<div class="xfp" role="menu">
@@ -2468,7 +2483,7 @@ function render(res){if(!inf.hidden)closeInfo(false);closeCalc();closeGp(false);
   tiles();hud();paneInit(c);
   const D=0;if(D){const s0=document.getElementById('slides'),its=items(),ds=document.createElement('div');ds.className='slide dslide';ds.setAttribute('aria-label','청구 서류');
     const ms=its.filter(e=>e.classList.contains('missing')).map(e=>e.dataset.t);
-    ds.innerHTML=`<div class="dsh">📂 청구 서류 <small>위·아래 탭으로 넘기기 · 한 번 더 밀면 일정창</small></div>${avail().map(j=>`<section class="dsec" data-j="${j}"><div class="dst">${its[j].dataset.t}</div>${its[j].outerHTML}</section>`).join('')}${ms.length?`<p class="dmiss">미제출: <b>${ms.join(', ')}</b></p>`:''}<p class="dend">— 서류 끝 · 왼쪽으로 밀어 심사표로 —</p>`;
+    ds.innerHTML=`<div class="dsh">${uiIc('folder')} 청구 서류 <small>위·아래 탭으로 넘기기 · 한 번 더 밀면 일정창</small></div>${avail().map(j=>`<section class="dsec" data-j="${j}"><div class="dst">${its[j].dataset.t}</div>${its[j].outerHTML}</section>`).join('')}${ms.length?`<p class="dmiss">미제출: <b>${ms.join(', ')}</b></p>`:''}<p class="dend">— 서류 끝 · 왼쪽으로 밀어 심사표로 —</p>`;
     s0.prepend(ds);let tm;ds.addEventListener('scroll',()=>{clearTimeout(tm);tm=setTimeout(()=>dsCur(ds),80)},{passive:true});
     let tp=null;ds.addEventListener('pointerdown',e=>{tp=e.isPrimary?{x:e.clientX,y:e.clientY,t:Date.now(),st:ds.scrollTop}:null});ds.addEventListener('pointercancel',()=>{tp=null});
     ds.addEventListener('pointerup',e=>{const s=tp;tp=null;if(!s||st.tut&&false)return;if(Date.now()-s.t>300||Math.hypot(e.clientX-s.x,e.clientY-s.y)>10||Math.abs(ds.scrollTop-s.st)>4)return;
@@ -2517,7 +2532,7 @@ function inbox(keep){st.scr='inbox';document.querySelectorAll('.bottomDetached')
   st.rowHTML=row;st.shown=q.length;
   app.innerHTML=`<section class="paper inbox"><div class="ibh"><h2>내 일정</h2><div class="clk" id="clkB">${hm(st.gm)}</div></div>
    <p class="ibm" id="ibm">${ibmTxt()}</p>${vsHTML()}
-   ${!st.tut?`<div class="mrow"><button class="mbox" id="cbox">📞 통화기록 <span>${cboxTxt()}</span></button><button class="mbox" id="mbox">📩 쪽지함 <span>${(st.msgAll||[]).length?mboxTxt():'0통'}</span></button></div>`:''}
+   ${!st.tut?`<div class="mrow"><button class="mbox" id="cbox">${uiIc('phone')} 통화기록 <span>${cboxTxt()}</span></button><button class="mbox" id="mbox">${uiIc('mail')} 쪽지함 <span>${(st.msgAll||[]).length?mboxTxt():'0통'}</span></button></div>`:''}
    <div class="qscroll"><h3 class="qh">처리 대기</h3><div class="ql" id="qlw">${wait.length?wait.map(row).join(''):(()=>{const rem=(LS&&LS.time)?LS.arr.length:st.sched.length;return`<div class="qe" id="qe">${rem&&!st.tut?`<p>대기 중인 접수 건이 없어요.</p><button class="pull" id="pull">📥 다음 접수 미리 받기 <small>오늘 남은 ${rem}건</small></button>`:'대기 중인 접수 건이 없어요. 오늘 접수는 여기까지예요.'}</div>`})()}</div>
    ${done.length?`<h3 class="qh">처리 완료</h3><div class="ql">${done.slice().reverse().map(row).join('')}</div>`:''}</div>
    <button class="go ghost" id="quit">업무 종료하기</button></section>`;
@@ -2769,7 +2784,7 @@ app.addEventListener('click',e=>{
   if(b.dataset.calc!==undefined){if(!calc.hidden&&cFrom===b){closeCalc();return}openCalc(+b.dataset.calc,b);return}
   if(b.dataset.info!==undefined){if(!inf.hidden&&infFrom===b){closeInfo();return}closeInfo(false);openInfo(b.dataset.info,b);return}
   if(b.dataset.f!==undefined){if(b.classList.contains('miss'))return;if(!ov.hidden&&cur===+b.dataset.f){userCloseDoc();return}openDoc(+b.dataset.f);return}
-  if(b.dataset.i!==undefined&&!st.done){st.c.pick[+b.dataset.i]=+b.dataset.v;render(false);document.querySelector(`[data-i="${b.dataset.i}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true});return}
+  if(b.dataset.i!==undefined&&!st.done){st.c.pick[+b.dataset.i]=+b.dataset.v;(st.c.tch=st.c.tch||{})[+b.dataset.i]=1;st.c.pop=+b.dataset.i;render(false);st.c.pop=-1;document.querySelector(`[data-i="${b.dataset.i}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true});return}
   if(b.dataset.z!==undefined&&!st.done){st.c.pick[+b.dataset.z]=0;render(false);return}
   if(b.dataset.frp!==undefined&&!st.done){if(!gpop.hidden&&gpFrom===b){closeGp();return}openFr(b);return}
   if(b.dataset.dp!==undefined&&!st.done){if(!gpop.hidden&&gpFrom===b){closeGp();return}openDp(+b.dataset.dp,b);return}
@@ -2875,7 +2890,7 @@ function tutStart(){const c=tutPrep();st.tut=true;st.callAll=true;st.notice=true
    {sel:'#ov',allowClose:true,t:`서류를 <b>짧게 톡</b> 터치하면 닫혀요.`,done:()=>ov.hidden}]),
    {sel:row(t1),t:`${DESKQ()?'오른쪽':'아래'} 심사표에는 <b>가입한 담보만</b> 나와요. 이 건은 <b>${N(t1)}</b>, <b>${N(t0)}</b> 두 개예요.<br>${N(t1)} 옆 <b>🔍</b>를 눌러 지급기준을 보세요.`,done:()=>!inf.hidden},
    {sel:'#inf',t:`담보마다 <b>지급 조건</b>이 있어요. 이 조건과 서류 내용을 대조하는 게 심사의 핵심이에요.`,btn:'확인'},
-   {sel:'#toolToggle',t:`🧰 <b>심사도구</b>예요. 수술·처치가 적힌 서류를 볼 때 EDI 코드와 수술명을 검색해 확인할 수 있어요. 버튼을 눌러 도구를 열어 보세요.`,done:()=>!!document.getElementById('caseEdiPanel')?.open},
+   {sel:'#toolToggle',t:`${uiIc('toolbox')} <b>심사도구</b>예요. 수술·처치가 적힌 서류를 볼 때 EDI 코드와 수술명을 검색해 확인할 수 있어요. 버튼을 눌러 도구를 열어 보세요.`,done:()=>!!document.getElementById('caseEdiPanel')?.open},
    {sel:'#toolToggle',t:`검색창에 수술명이나 EDI 코드를 입력해 관련 항목을 찾을 수 있어요. 다만 <b>코드 검색만으로 약관상 수술 해당 여부가 확정되는 것은 아니므로</b> 수술기록과 지급기준도 함께 확인해야 해요. 이제 심사도구 버튼을 다시 눌러 닫아 보세요.`,done:()=>!document.getElementById('caseEdiPanel')?.open},
    {sel:()=>!gpop.hidden?gpop:row(t1)(),t:`<b>${N(t1)}</b>: ${c.ans[t1].w}<br>→ 조건을 충족하니 ${isDay(c.covs[t1])?`<b>[▾]</b>를 누르고 위아래로 굴려서 <b>${aDays(c,t1)}${dUnit(c.covs[t1])}</b>을 눌러요.`:'<b>[지급]</b>을 눌러요.'}`,done:()=>gpop.hidden&&decOk(c,t1)},
    {sel:()=>!gpop.hidden?gpop:row(t0)(),t:`<b>${N(t0)}</b>: ${c.ans[t0].w}<br>→ 조건에 안 맞으니 <b>부지급</b>이 맞아요. ${c.pick[t0]===0?'기본값이 부지급이라 그대로 두면 돼요.':isDay(c.covs[t0])?'[▾]를 눌러 <b>0일</b>로 굴려요.':'[부지급]을 눌러요.'}`,done:()=>decOk(c,t0),btn:'알겠어요'},
@@ -2893,7 +2908,7 @@ function tutEnd(go){clearInterval(tsTimer);tsTimer=null;coach.hidden=true;tspot.
   if(go){st.lv=0;st.pick=false;st.newbie=!!CR.nb;st.vol=0}else if(st._keep)Object.assign(st,st._keep);start()}
 function tutNext(){const s=TS[tsI];s&&s.after&&s.after();tsI++;while(TS[tsI]&&TS[tsI].skip&&TS[tsI].skip())tsI++;tutRender()}
 function tutRender(){const s=TS[tsI];if(!s)return tutEnd(true);
-  coach.innerHTML=`<div class="chd"><span>🎓 튜토리얼 ${tsI+1}/${TS.length}</span><button id="chx">종료 ✕</button></div><div class="chb">${s.t}</div>${s.btn?`<button class="chn" id="chn">${s.btn} ›</button>`:(s.sw?'<div class="chw">👉 표시된 곳을 손가락으로 밀어 보세요</div>':'<div class="chw">👆 표시된 곳을 눌러 보세요</div>')}`;tutPlace()}
+  coach.innerHTML=`<div class="chd"><span>${uiIc('cap')} 튜토리얼 ${tsI+1}/${TS.length}</span><button id="chx">종료 ✕</button></div><div class="chb">${s.t}</div>${s.btn?`<button class="chn" id="chn">${s.btn} ›</button>`:(s.sw?'<div class="chw">👉 표시된 곳을 손가락으로 밀어 보세요</div>':'<div class="chw">👆 표시된 곳을 눌러 보세요</div>')}`;tutPlace()}
 const tspot=document.getElementById('tspot'),tsp=tspot.querySelector('.tsp'),tbk=[...tspot.querySelectorAll('.tbk')];
 ['click','pointerdown','pointerup','mousedown','touchstart','touchend','wheel'].forEach(ev=>tbk.forEach(b=>b.addEventListener(ev,e=>{e.stopPropagation();if(e.cancelable)e.preventDefault()},{passive:false})));
 function tutSpot(el){tspot.hidden=false;const vw=innerWidth,vh=innerHeight,P=6;let x0=0,y0=0,x1=0,y1=0;
@@ -2934,7 +2949,7 @@ function start(){document.body.classList.remove('ingame','scene','endm','subm');
    <button class="begin scnbtn" id="scnbeg">시나리오 모드<small>${CR.scn&&!CR.scn.end?`${CR.scn.day}일차 · 잔고 ${f(CR.scn.money)}원`:'출근해서 번 돈으로 햄스터·콩벌레와 20일 버티기'}</small></button>
    <button class="begin stbtn" id="stbeg">튜토리얼 모드<small>신입 심사자의 성장기 · ${Object.keys(storyDone()).length}/${STORY.length}장 클리어</small></button>
    <button class="begin sbbtn" id="sbbeg">샌드박스 모드<small>난이도 · 실손 · 접수량 · AI 대결을 직접 골라요${vsRec}</small></button><p class="mobnote">Optimized for mobile · 모바일 세로 화면 기준으로 제작</p><p class="fictnote">이 게임은 가상의 보험금 심사 시뮬레이션으로, 등장하는 인물·기관·상품·심사 기준은 모두 게임용 가상 설정이며 실제 보험사 및 약관·실무와는 무관합니다.</p><p class="bldline"><span class="bld" id="bld">build 252 · 2026.11.27</span></p></section>`;
-  else app.innerHTML=`<section class="paper end start wz"><h2 class="wzh">🧪 샌드박스 모드</h2><p class="wzp">조건을 고르고 아래 버튼을 누르세요.</p>
+  else app.innerHTML=`<section class="paper end start wz"><h2 class="wzh">${uiIc('flask')} 샌드박스 모드</h2><p class="wzp">조건을 고르고 아래 버튼을 누르세요.</p>
    <h3 class="wzs">진행 방식</h3>
    <div class="lvs two" role="group" aria-label="진행 방식"><button data-vsm="0" aria-pressed="${!st.vs}">👤 혼자 심사 <small>최고 기록 도전</small></button><button data-vsm="1" aria-pressed="${!!st.vs}">🤖 AI 대결 <small>${CR.vsW||CR.vsL?`전적 ${CR.vsW||0}승 ${CR.vsL||0}패`:'AI 동료와 점수 대결'}</small></button></div>
    ${st.vs?`<p class="lvd">AI 동료가 대기 중인 건을 먼저 가져가요. 내가 연 건은 AI가 못 가져가요.</p><h3 class="wzs">AI 상대</h3><div class="lvs ai3" role="group" aria-label="AI 상대">${AIL.map((a,j)=>`<button data-ail="${j}" aria-pressed="${(st.aiLv??1)===j}">${a.ic} ${a.n} <small>정확도 ${Math.round(a.acc*100)}% · ${['느림','보통','빠름'][j]}</small></button>`).join('')}</div>`:''}
@@ -4658,7 +4673,7 @@ function scnHub(){storyPrep();if(!scnHub.keep)rmPopX();document.body.classList.r
     hamW=!H.gone&&(H.hu||H.di>=3||H.sick),isoW=I.dry,petW=p&&(p.hu||(p.k==='hog'&&p.ign));
   const act=items.filter(x=>x.act);
   app.innerHTML=`<section class="paper end start wz scn hubc">
-   <div class="hbtop"><h2 class="wzh">📜 ${S.day}일차 <small>/ ${SCN_DAYS}</small></h2><span class="hbm">${S.rank?'👔 선임 · ':''}${scnDif(S).n} · <b>${f(S.money)}원</b>${S.arr?` · <b class="scw">⚠ 월세 ${S.arr}일 밀림</b>`:''}</span></div>
+   <div class="hbtop"><h2 class="wzh">${uiIc('doc')} ${S.day}일차 <small>/ ${SCN_DAYS}</small></h2><span class="hbm">${S.rank?'👔 선임 · ':''}${scnDif(S).n} · <b>${f(S.money)}원</b>${S.arr?` · <b class="scw">⚠ 월세 ${S.arr}일 밀림</b>`:''}</span></div>
    ${scnRoom(S)}
    <div class="hbcond" title="방 안 물건을 눌러 보세요 (달력·우편함·PC·침대·창문·냉장고)"><b>🔋 ${c}</b><div class="cbar2" role="progressbar" aria-valuenow="${c}" aria-valuemin="0" aria-valuemax="100" aria-label="컨디션"><i style="width:${c}%" class="${c<45?'low':''}"></i></div><span>${condLab(c)} · ${WXN[S.wx||'sun']}</span></div>
    <div class="hbchips" id="hbchips">${chip(`🐹 ${H.gone?'본가':`${H.n}마리`}${hamW?' ⚠':''}`,hamW)}${chip(`🪲 ${isoTotal(I)}마리${isoW?' ⚠':''}`,isoW)}${p?chip(`${D.ic} ${spOn(S)?'능력 ✨':'능력 꺼짐'}${petW?' ⚠':''}`,petW):''}</div><div class="hbd" id="hbpd" hidden></div>
@@ -4997,7 +5012,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 function scnEnding(){const S=scnS(),H=scnHamAgg(S),I=S.iso;if(!S.endR){if(S.end==='farm'||S.end==='family')S.end='done';scnEndCalc(S)}const R=S.endR,C=ENDC.find(x=>x[0]===R.c),Hh=ENDH.find(x=>x[0]===R.h),Ii=ENDI.find(x=>x[0]===R.i),A=hamAlive(S);
   const hl=Hh?[Hh[1],endFill(Hh[2],S)]:A.length?['🐹 함께한 햄스터',`${A.map(h=>h.nm).join(', ')}${jo(A[A.length-1].nm,'과','와')} 함께 20일을 보냈어요.`]:['🏡 본가의 햄스터','햄스터들은 본가에서 잘 지내고 있어요.'];
   const il=Ii?[Ii[1],endFill(Ii[2],S)]:['🪲 콩벌레 선반',`콩벌레 ${isoTotal(I)}마리가 선반에서 꼬물꼬물 지내요.`];
-  app.innerHTML=`<section class="paper end start wz scn"><h2 class="wzh">📜 엔딩</h2>
+  app.innerHTML=`<section class="paper end start wz scn"><h2 class="wzh">${uiIc('doc')} 엔딩</h2>
    <div class="endc"><small>🏢 직장</small><b>${C[1]}</b><p>${endFill(C[2],S)}</p></div>
    <div class="endc"><small>🐹 햄스터 후일담</small><b>${hl[0]}</b><p>${hl[1]}</p></div>
    <div class="endc"><small>🪲 콩벌레 후일담</small><b>${il[0]}</b><p>${il[1]}</p></div>
@@ -5008,7 +5023,7 @@ function scnEnding(){const S=scnS(),H=scnHamAgg(S),I=S.iso;if(!S.endR){if(S.end=
   st.shareD={mode:`🏠 시나리오 · ${scnDif(S).n}`,title:C[1],big:`남은 돈 ${f(S.money)}원`,lines:[`${S.day}일 버팀 · 심사 정확도 ${R.acc}%${S.rank?' · 👔 선임':''}`,hl[0],il[0],`사기 적발 ${(S.st||{}).fr||0}건 · 콩벌레 ${isoTotal(I)}마리`]};
   app.querySelectorAll('.endc').forEach((e,k)=>{e.style.animationDelay=(k*.5)+'s'})}
 function scnReset(){if(!st.rstArm){st.rstArm=1;scnS().end?scnEnding():scnHub();return}st.rstArm=0;CR.scn=null;saveCR();scnPick()}
-function scnPick(){storyPrep();document.body.classList.remove('scene');st.scr='start';app.innerHTML=`<section class="paper end start wz scn"><h2 class="wzh">📜 시나리오 모드</h2><p class="wzp">20일 동안 출근해서 번 돈으로 월세를 내고 햄스터·콩벌레를 돌봐요.<br><b>난이도를 골라 주세요.</b></p><div class="wzl">${SCD.map((x,i)=>`<button class="wzo" data-scd="${i}" aria-pressed="${i===(st.scdSel==null?1:st.scdSel)}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div><button class="begin" id="scdGo">📜 ${SCD[st.scdSel==null?1:st.scdSel].n} 난이도로 시작하기</button></section>`;window.scrollTo({top:0})}
+function scnPick(){storyPrep();document.body.classList.remove('scene');st.scr='start';app.innerHTML=`<section class="paper end start wz scn"><h2 class="wzh">${uiIc('doc')} 시나리오 모드</h2><p class="wzp">20일 동안 출근해서 번 돈으로 월세를 내고 햄스터·콩벌레를 돌봐요.<br><b>난이도를 골라 주세요.</b></p><div class="wzl">${SCD.map((x,i)=>`<button class="wzo" data-scd="${i}" aria-pressed="${i===(st.scdSel==null?1:st.scdSel)}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div><button class="begin" id="scdGo">📜 ${SCD[st.scdSel==null?1:st.scdSel].n} 난이도로 시작하기</button></section>`;window.scrollTo({top:0})}
 
 const GRK={S:4,A:3,B:2,C:1,D:0};
 function storyDone(){const D=CR.story||(CR.story={});if(CR.stv!==3){let o=D;if(CR.stv!==2){const n={};Object.keys(o).forEach(k=>{n[+k>=5?+k+2:k]=o[k]});o=n}const M={4:8,5:9,6:10,7:4,8:5,9:6,10:7},n={};Object.keys(o).forEach(k=>{n[M[k]||k]=o[k]});CR.story=n;CR.stv=3;saveCR()}return CR.story}
@@ -5017,7 +5032,7 @@ function storyCheck(g,acc,dn,gr){const R=[];if(g.dn)R.push([`${g.dn}건 이상 �
 function storyPrep(){if(st.scr!=='start'&&st.scr!=='scene'){start()}document.body.classList.remove('ingame','app','endm');document.body.classList.add('startm','subm')}
 const STORY_OPEN=false;/* true로 바꾸면 모든 장 열림(테스트용) */
 function storyMap(){storyPrep();document.body.classList.remove('scene');st.scr='start';const D=storyDone(),n=Object.keys(D).length,T=CR.stTried||{},skipOn=CR.stSkip!==false,anyTried=Object.keys(T).length>0||n>0;
-  app.innerHTML=`<section class="paper end start wz"><h2 class="wzh">🎓 튜토리얼 모드</h2><p class="wzp">신입 심사자의 성장기 · ${n}/${STORY.length}장 클리어</p>
+  app.innerHTML=`<section class="paper end start wz"><h2 class="wzh">${uiIc('cap')} 튜토리얼 모드</h2><p class="wzp">신입 심사자의 성장기 · ${n}/${STORY.length}장 클리어</p>
   ${anyTried?`<button class="tutbtn" id="stSkipTog" aria-pressed="${skipOn}">${skipOn?'⚡ 해 본 장은 사수 설명 건너뛰고 바로 도전: 켜짐':'📖 해 본 장도 사수 설명부터 다시 보기'}</button>`:''}
   <div class="stl">${STORY.map((c,i)=>{const op=STORY_OPEN||i===0||D[i];const dn=D[i+1],tried=T[i]||dn;return`<button class="sto ${dn?'dn':''}" data-sto="${i}" ${op?'':'disabled aria-disabled="true"'}><span class="stn">${i+1}장</span><span class="stb"><b>${op?c.t:'🔒 잠김'}</b><small>${op?c.d:'이전 장을 클리어하면 열려요'}</small>${op?`<em>목표: ${storyGoalTxt(c.goal)} · ${LV[c.lv].n}${c.pick?' · 실손':''} · ${i<3||c.simple?'간편 서류':'실제 양식'}${tried&&skipOn?' · ⚡ 바로 도전':''}</em>`:''}</span><span class="stg">${dn?`<i class="g${dn}">${dn}</i>`:op?'▶':''}</span></button>`}).join('')}</div>
   </section>`;window.scrollTo({top:0})}
