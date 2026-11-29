@@ -55,7 +55,6 @@
  body.app .dpop{top:50%!important;bottom:auto!important;left:8px!important;right:8px!important;transform:translateY(-50%)!important;max-height:82dvh}
  body.app .dpop .dsl{max-height:64dvh!important}
 }
-.xfw{display:none!important}
 
 /* 픽셀 아이콘: 이모지 대신 12x12 도트 SVG (윤곽선은 글자색을 따라가서 다크모드도 자연스럽다) */
 .pxi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.18em;image-rendering:pixelated;flex:none}
@@ -343,11 +342,10 @@ main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;p
 }
 .req{display:block;width:100%;margin-top:8px;min-height:44px;border:2px dashed #7a2b22;background:#fff;color:#7a2b22;border-radius:8px;font-weight:800;font-size:15px;padding:6px 10px}
 .req small{display:block;font-weight:600;font-size:12px;color:#5a5048}
-.rqn{margin:8px 0 0;padding:8px 10px;border-radius:6px;background:#e8eefc;font-size:13.5px;font-weight:700}.rqn.bad{background:#fff1d6}
 .go.nextp{background:#7a2b22}
 .go:disabled{background:#cfc8bd;color:#5a5048;cursor:default}
 .qs.wait{background:#fff1d6;color:#1d1a17}
-@media(max-width:700px){body.app .req{min-height:40px;margin-top:6px;font-size:14px}body.app .rqn{font-size:12px;margin-top:4px;padding:5px 8px}}
+@media(max-width:700px){body.app .req{min-height:40px;margin-top:6px;font-size:14px}}
 .ring{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:80;width:min(460px,calc(100vw - 16px));background:#1d1a17;color:#fff;border-radius:16px;box-shadow:0 14px 34px -10px #000c;overflow:hidden;animation:rgin .25s ease-out}
 .ring[hidden]{display:none}@keyframes rgin{from{opacity:0;margin-top:-30px}}
 .rg{display:flex;align-items:center;gap:10px;padding:10px 12px}.rgi{font-size:26px;animation:shake .5s infinite}
@@ -512,14 +510,9 @@ table.sil th{background:#f3efe7}
 .wzs{margin:16px 0 6px;font:800 16px "Noto Sans KR",sans-serif;text-align:left}.wz .lvd{margin:6px 0 0;text-align:left}.wz .begin{margin-top:18px}
 .wzo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;text-align:left;min-height:60px;padding:10px 14px;border:2px solid #1d1a17;border-radius:12px;background:#fff;color:#1d1a17;font:inherit;cursor:pointer}.wzo b{font:800 19px/1.2 "Noto Sans KR",sans-serif}.wzo span{grid-column:1;font-size:13.5px;color:#5a5048;line-height:1.35}.wzo em{grid-column:2;grid-row:1/3;font-style:normal;font-size:12.5px;font-weight:700;color:#7a2b22;white-space:nowrap}.wzo[aria-pressed=true]{border-color:#7a2b22;box-shadow:inset 0 0 0 2px #7a2b22;background:#7a2b220d}.wzo[aria-pressed=true] b::after{content:' ✓';color:#7a2b22}.wzo:active{transform:scale(.99)}
 .wzb{margin-top:6px;min-height:44px;padding:0 16px;border:2px solid #1d1a17;border-radius:10px;background:transparent;font:700 15px "Noto Sans KR",sans-serif;color:#1d1a17;cursor:pointer}.wzd{display:flex;gap:6px;justify-content:center}.wzd i{width:28px;height:6px;border-radius:3px;background:#d9d0c2}.wzd i.on{background:#7a2b22}.wzd i.dn{background:#1d1a17}.pbtns button{min-height:34px;overflow:hidden;text-overflow:ellipsis;padding:0 2px!important;letter-spacing:-.3px;border:2px solid #1d1a17;border-radius:8px;background:#fff;font:700 13px inherit;font-family:inherit;cursor:pointer;color:#1d1a17;padding:0 4px;white-space:nowrap}
-.pbtns .chbtn{background:#7a2b22;border-color:#7a2b22;color:#fff}.pbtns .tutb2{background:#fff3d6}
-.xfw{position:relative}.xfb{display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:800}.xfb span{overflow:hidden;text-overflow:ellipsis}.xfb i{font-style:normal;font-size:12px}.xfp{margin-top:4px;padding:6px;border:2px solid #7a2b22;border-radius:10px;background:#f4f7ff;display:flex;flex-direction:column;gap:5px}.xfo{display:block;width:100%;text-align:left;padding:7px 10px;border:2px solid #1d1a17;border-radius:8px;background:#fff;color:#1d1a17;font:inherit;font-size:14px;cursor:pointer}.xfo b{display:block}.xfo small{display:block;font-size:12px;color:#5d564e;margin-top:1px}.xfo[aria-checked="true"]{border-color:#7a2b22;background:#7a2b22;color:#fff}.xfo[aria-checked="true"] small{color:#e6ecff}.xfo.xfc{text-align:center;font-weight:700;border-style:dashed}
-.flag{width:100%;margin-top:6px;min-height:36px;border:2px dashed #1d1a17;border-radius:8px;background:#fff;color:#1d1a17;font:600 13.5px inherit;font-family:inherit;cursor:pointer}.lbn2{display:flex;gap:6px;align-items:center;margin:4px 0 8px}.lbn2 label{flex:1;min-width:0;display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;white-space:nowrap}.lbn2 .tutbtn{width:auto;flex:none;margin:0;padding:7px 12px}.lbn2 input{flex:1;min-width:0;border:2px solid #1d1a17;border-radius:8px;padding:6px 8px;font:inherit;font-size:15px}.lbtab{margin-bottom:6px}.lbtab button[aria-pressed=true]{background:#1d1a17;color:#fff}.lbl{list-style:none;margin:0 0 8px;padding:0;border:2px solid #1d1a17;border-radius:10px;overflow:hidden}.lbl li{display:flex;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid #e4dccd;font-size:14.5px}.lbl li:first-child{border-top:0}.lbl li.me{background:#7a2b2212;font-weight:800}.lbr{width:26px;text-align:center}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbl small{color:#5a5048;border:1.5px solid #5a5048;border-radius:6px;padding:0 5px}#lbIn{width:100%;box-sizing:border-box;border:2px solid #1d1a17;border-radius:8px;padding:8px;font:inherit;font-size:14px;resize:vertical}
+.pbtns .chbtn{background:#7a2b22;border-color:#7a2b22;color:#fff}.pbtns .tutb2{background:#fff3d6}.lbn2{display:flex;gap:6px;align-items:center;margin:4px 0 8px}.lbn2 label{flex:1;min-width:0;display:flex;gap:6px;align-items:center;font-size:13.5px;font-weight:700;white-space:nowrap}.lbn2 .tutbtn{width:auto;flex:none;margin:0;padding:7px 12px}.lbn2 input{flex:1;min-width:0;border:2px solid #1d1a17;border-radius:8px;padding:6px 8px;font:inherit;font-size:15px}.lbtab{margin-bottom:6px}.lbtab button[aria-pressed=true]{background:#1d1a17;color:#fff}.lbl{list-style:none;margin:0 0 8px;padding:0;border:2px solid #1d1a17;border-radius:10px;overflow:hidden}.lbl li{display:flex;gap:8px;align-items:center;padding:7px 10px;border-top:1px solid #e4dccd;font-size:14.5px}.lbl li:first-child{border-top:0}.lbl li.me{background:#7a2b2212;font-weight:800}.lbr{width:26px;text-align:center}.lbn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lbl small{color:#5a5048;border:1.5px solid #5a5048;border-radius:6px;padding:0 5px}#lbIn{width:100%;box-sizing:border-box;border:2px solid #1d1a17;border-radius:8px;padding:8px;font:inherit;font-size:14px;resize:vertical}
 .cgh{margin:5px 0 0;padding:1px 0 1px 8px;border-left:4px solid #e08a00;font-size:12px;font-weight:800;color:#5a5048;letter-spacing:.02em}.cgh:first-of-type{margin-top:2px}
 .wnote{margin:10px 0;border:2px solid #1d1a17;border-radius:10px;background:#fffdf7;padding:8px 10px;text-align:left;font-size:13.5px}.wnote.ok{border-style:dashed}.wnote summary{font-weight:800;cursor:pointer;font-size:14.5px}.wn{border-top:1.5px dashed #c9bfae;margin-top:8px;padding-top:6px}.wnh{margin:0 0 4px;font-weight:800}.wnh small{font-weight:500;color:#5a5048}.wni{margin:4px 0 6px;line-height:1.45}.wni s{color:#5a5048}.wni b{color:#1d1a17}.wni small{color:#5a5048}
-.flag:has(+ .flag.inv),.flag.inv{width:calc(50% - 3px);display:inline-block;vertical-align:top}.flag.inv{margin-left:6px;color:#7a2b22}.flag.inv[aria-pressed="true"]{background:#7a2b22;color:#fff;border-style:solid}
-.flag[aria-pressed="true"]{border-style:solid;background:#e08a00;color:#1d1a17;font-weight:800}
-.rqn.frd{background:#e8eefc;border-left:4px solid #7a2b22}
 .frst{text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}.frh{font-family:"Gaegu","Comic Sans MS",cursive;font-size:1.1em;transform:rotate(-3deg);display:inline-block}.frn{font-size:11px;color:#5a5048}
 .regb{font-size:11.5px;color:#7a2b22;white-space:nowrap}
 .fxo{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%);z-index:85;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .4s,transform .4s}
@@ -557,7 +550,7 @@ table.sil th{background:#f3efe7}
 .qe p{margin:0 0 10px}.pull{width:100%;min-height:46px;border:2px solid #7a2b22;border-radius:10px;background:#fff;color:#7a2b22;font:800 15px inherit;font-family:inherit;cursor:pointer}.pull small{display:block;font-weight:600;font-size:11.5px;color:#5a5048}.pull:active{background:#e8eefc}
 body.app .dslide{position:relative;background:#fffdf7;border-radius:8px}.dsh{position:sticky;top:0;z-index:2;background:#1d1a17;color:#fff;font-weight:800;font-size:13.5px;padding:7px 10px;border-radius:8px 8px 0 0}.dsh small{font-weight:500;font-size:11px;opacity:.85;margin-left:4px}
 .dsec{padding:6px 2px 10px;border-bottom:3px double #1d1a17}.dst{font-weight:800;font-size:13px;color:#7a2b22;margin:4px 4px 6px}.dsec .doc{margin:0}.dmiss{margin:10px 6px;font-size:13px;color:#e08a00}.dend{text-align:center;font-size:12px;color:#6b625a;margin:12px 0 16px}
-body.app .policy.ondocs .total,body.app .policy.ondocs .flag,body.app .policy.ondocs .rqn,body.app .policy.ondocs .gorow,body.app .policy.ondocs .phead,body.app .policy.ondocs .stamp{display:none}
+body.app .policy.ondocs .total,body.app .policy.ondocs .gorow,body.app .policy.ondocs .phead,body.app .policy.ondocs .stamp{display:none}
 .ccw{position:relative;min-width:0}.ccw .ccase{position:static;left:auto;right:auto;bottom:auto;margin:6px 0;max-height:min(38dvh,300px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;z-index:auto;box-shadow:0 3px 12px -5px #0005}
 .pfoot .gorow .go,.pfoot .gorow .back2{margin-top:0}.pfoot .gorow{margin:2px 0 6px}
 .stw{display:flex;justify-content:center;padding:18px 0 12px}.stw .go{width:auto;min-width:72%;margin:0 auto;padding:0 22px;background:#7a2b22;border-color:#7a2b22;color:#fff}
@@ -741,7 +734,6 @@ body.app .snav{display:none!important}
 body.app .total{padding:2px 1px 0;gap:8px;margin-top:14px!important}
 body.app .total span{font-size:11.5px;color:#62574c}
 body.app .total b{font-size:20px}
-body.app .xfw{margin-top:6px}
 body.app .go{margin-top:7px;min-height:44px;font-size:16px;border-radius:9px}
 body.app .stw{padding:8px 0 2px}
 }
@@ -2052,7 +2044,7 @@ function policyHTML(c,res){
   const rres=i=>st.notice&&c.ans[i].r?` · 사유: <b>${RS[c.ans[i].r]}</b>`:'';
   const silRow=(i)=>{const a=c.ans[i],ok=okP(c,i);return`<div class="cov wide" data-cg="${c.gi[i]}"><div><div class="nm"><span class="covName">실손의료비</span>${tag('sil')}${mag('sil')}${res?'':`<button class="info calcb" data-calc="${i}" aria-label="계산기 열기">${CALCI}</button>`}</div><div class="am">영수증 기준 지급액 입력</div></div>
     <div class="silin"><button class="silv calcb" data-calc="${i}" aria-label="실손의료비 지급액 입력 (현재 ${f(c.pick[i]||0)}원)" ${res?'disabled':''}>${c.pick[i]?f(c.pick[i]):'<span class="ph">눌러서 입력</span>'}</button><span>원</span></div>
-    ${res&&(c.flag||c.inv||c.xfr||(!later()&&(c.nd||isBig(c))))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res&&later()?'':res?`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${a.amt?f(a.amt)+'원 지급':'부지급'}</b> · ${a.w}</span></div>`:''}</div>`};
+    ${res&&later()?'':res?`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${a.amt?f(a.amt)+'원 지급':'부지급'}</b> · ${a.w}</span></div>`:''}</div>`};
   return `<aside class="paper policy" aria-label="보험금 심사표">
   ${res?`<div class="stamp">심사완료</div>`:''}
   <div class="phead"><h2>보험금 심사표${c.boss?' <span class="bossb">👑 보스</span>':''}</h2>
@@ -2064,7 +2056,7 @@ function policyHTML(c,res){
     const dn=dGet(c,i),ctl=isDay(k)?`<button class="sel selb dayb" data-dp="${i}" aria-haspopup="dialog" aria-label="${C.n} 보상 ${dUnit(k)}수: ${dn?dn+dUnit(k):'부지급'}" ${res?'disabled':''}><span>${dn?`<b>${dn}${dUnit(k)}</b>`:'부지급'}</span><i aria-hidden="true">▾</i></button>`:C.grade||C.carG?`<button class="sel selb" data-gp="${i}" aria-haspopup="listbox" aria-label="${C.n} 결정: ${L[c.pick[i]]}" ${res?'disabled':''}><span>${gLbl(L[c.pick[i]])}</span><i aria-hidden="true">▾</i></button>`
       :`<div class="seg" role="group" aria-label="${C.n} 결정">${L.map((t,v)=>t?`<button data-i="${i}" data-v="${v}" aria-pressed="${c.pick[i]===v}" aria-label="${t}" ${res?'disabled':''}>${gLbl(t)}</button>`:'').join('')}</div>`;
     return gh+`<div class="cov${k==='pay'?' wide':''}${lk?' locked':''}${c.pop===i?' stpop':''}" data-cov="${k}" data-st="${(c.tch&&c.tch[i]&&!res&&!lk&&!isDay(k)&&!C.grade&&!C.carG&&['부지급','지급'].includes(L[c.pick[i]]))?L[c.pick[i]]:''}" data-cg="${c.gi[i]}" ${lk?'aria-disabled="true"':''}><div><div class="nm"><span class="covName">${C.n}</span>${tag(k)}${lk?mag(k).replace('<button ','<button disabled tabindex="-1" '):mag(k)}</div></div>${lk?ctl.replace(/<button /g,'<button disabled tabindex="-1" '):ctl}
-    ${res&&(c.flag||c.inv||c.xfr||(!later()&&(c.nd||isBig(c))))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res&&later()?'':res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
+    ${res&&later()?'':res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
   </div>`});const em=c.groups.filter((g,j)=>g[0]!=='지급처'&&!c.covs.some((k,i)=>c.gi[i]===j)).map(g=>g[0]);
     return`<section class="slide list"><div class="gh">담보별 판단 <small>${c.covs.filter(k=>k!=='pay').length}개 담보</small></div><details class="caseedi" id="caseEdiPanel" ${caseEdiOpen?'open':''}><summary>🧰 심사 도구 <small>수술·처치 EDI 코드 검색</small></summary><div class="caseedibody"><input id="caseEdiq" class="dexq" type="search" value="${ediEsc(caseEdiQuery)}" placeholder="수가코드·수술명 검색 (예: Q3013, 치핵절제술)" autocomplete="off" aria-label="심사 중 EDI 코드 검색"><p class="dexn" id="caseEdin" aria-live="polite">EDI 코드 목록을 불러오는 중…</p><div class="edil" id="caseEdil"></div><p class="dexsrc">심평원 공개자료 기반 선별 데이터 · 전체 수가마스터 아님 · EDI 코드만으로 약관상 수술 해당 여부를 확정하지 않습니다.</p></div></details>${RW.join('')}${em.length?`<p class="nog">가입 담보가 없는 청구 항목: <b>${em.join(', ')}</b>${res&&st.notice?' (미가입)':''}</p>`:''}</section>`})()}
   </div>
@@ -2076,12 +2068,7 @@ function policyHTML(c,res){
     <button type="button" class="bottomFinish" id="go">${res?'일정창으로 돌아가기':'심사완료'}</button>
     <button type="button" class="bottomTool" id="toolToggle">${uiIc('toolbox')} 심사도구</button>
   </div>
-  ${st.tut?'':res?(c.inv&&c.nd?`<p class="rqn frd">🔎 <b>현장조사 의뢰 적중!</b> ${c.ndW}</p>`:c.inv?'<p class="rqn bad">⚠ 계약 후 치료 이력인데 현장조사 의뢰 — 지급 지연 민원 (−15점)</p>':c.nd?`<p class="rqn bad">🔎 <b>고지의무 위반 의심 건을 놓쳤어요</b> (−20점) · ${c.ndW}</p>`:'')+(c.flag&&c.fraud?`<p class="rqn frd">🚩 <b>사기 적발!</b> ${c.fraudW||''}</p>`:c.flag?'<p class="rqn bad">⚠ 정상 청구를 조사 의뢰했어요 — 고객 민원 (−20점)</p>':c.fraud?`<p class="rqn bad">🚨 <b>보험사기를 놓쳤어요</b> (−30점) · ${c.fraudW||''}</p>`:'')+(c.xfr&&isBig(c)?`<p class="rqn frd">🏢 <b>표준부서 이관 적중!</b> ${bigTxt(c)} — 모든 담보 지급액 합계가 200만원을 넘으면 간편심사 대상이 아니에요.</p>`:c.xfr?'<p class="rqn bad">⚠ 간편심사로 처리할 건을 이관했어요 — 처리 지연 (−15점)</p>':isBig(c)?`<p class="rqn bad">🏢 <b>이관 대상을 직접 심사했어요</b> (−20점) · ${bigTxt(c)} — 합계 200만원 초과 건은 표준부서로 이관해요.</p>`:'')
-    :`<div class="xfw"><button class="flag xfb" id="xfer" aria-expanded="${!!st.xfo}" aria-pressed="${!!(c.flag||c.inv||c.xfr)}"><span>${c.flag?'🚩 사기 조사 의뢰함':c.inv?'🔎 현장조사 의뢰함':c.xfr?'🏢 표준부서 이관함':'📤 의뢰 · 이관'}</span><i aria-hidden="true">${st.xfo?'▴':'▾'}</i></button>${st.xfo?`<div class="xfp" role="menu">
-      <button class="xfo" id="flag" role="menuitemradio" aria-checked="${!!c.flag}"><b>🚩 사기 조사 의뢰</b><small>서류가 위조·변조된 것 같을 때 (이름·병원·날짜·진단명 불일치)</small></button>
-      ${st.lv>=2?`<button class="xfo" id="inv" role="menuitemradio" aria-checked="${!!c.inv}"><b>🔎 현장조사 의뢰</b><small>계약 전부터 치료받은 이력(고지의무 위반)이 의심될 때</small></button>`:''}
-      ${st.lv>=1&&!st.tut?`<button class="xfo" id="xfr" role="menuitemradio" aria-checked="${!!c.xfr}"><b>🏢 표준부서 이관</b><small>모든 담보 지급액 합계가 200만원을 넘는 건 — 간편심사 대상이 아니에요</small></button>`:''}
-      ${c.flag||c.inv||c.xfr?'<button class="xfo xfc" id="xfc">↩ 선택 취소 · 직접 심사하기</button>':''}</div>`:''}</div>`}
+  
 </div>
   </aside>`;
 }
@@ -2268,7 +2255,7 @@ document.addEventListener('click',e=>{if(!inf.hidden&&!inf.contains(e.target)&&!
 addEventListener('resize',()=>closeInfo(false));
 document.addEventListener('keydown',e=>{if(!inf.hidden&&e.key==='Escape'){e.stopImmediatePropagation();closeInfo()}},true);
 function styToList(){try{stopT()}catch(e){}clearInterval(SCN.tm);SCN.tm=null;clearInterval(SCN.ty);st.sty=null;st.styRes=null;start();st.scr='start';storyMap();window.scrollTo({top:0})}
-function quitAsk(){stopT();st.quitting=1;document.getElementById('cft').textContent='오늘 업무를 종료할까요?';document.querySelector('.cfb p').textContent='남은 대기 건은 미처리(건당 −15점)로 계산돼요.';document.getElementById('cfy').textContent='업무 종료';cf.hidden=false;document.getElementById('cfn').focus()}
+function quitAsk(){if(st.scnRun){const n=st.queue.filter(x=>!x.done&&!x.ai).length+st.sched.length;if(n>0){toast(`아직 처리하지 못한 접수가 ${n}건 있어요. 모두 처리해야 퇴근할 수 있어요${st.sched.length?' (다음 접수 미리 받기로 당겨 올 수 있어요)':''}`);return}}stopT();st.quitting=1;document.getElementById('cft').textContent='오늘 업무를 종료할까요?';document.querySelector('.cfb p').textContent='남은 대기 건은 미처리(건당 −15점)로 계산돼요.';document.getElementById('cfy').textContent='업무 종료';cf.hidden=false;document.getElementById('cfn').focus()}
 function askHome(){if(st.scr==='start'){if(!document.getElementById('scnbeg'))start();return}if(st.scr==='end'){start();return}st.quitting=0;st.toList=!!(st.sty&&st.sty.les);document.getElementById('cft').textContent=st.toList?'튜토리얼 목록으로 갈까요?':'처음 화면으로 갈까요?';document.querySelector('.cfb p').textContent=st.toList?'지금 장은 처음부터 다시 해야 해요.':'진행 중인 근무 기록(점수·처리 건)은 저장되지 않고 사라져요.';document.getElementById('cfy').textContent=st.toList?'목록으로':'처음 화면으로';
   if(!ov.hidden)closeDoc();stopT();cf.hidden=false;document.body.style.overflow='hidden';document.getElementById('cfn').focus()}
 function closeCf(){cf.hidden=true;document.body.style.overflow='';startT();document.getElementById('home').focus()}
@@ -2302,7 +2289,7 @@ function render(res){if(!inf.hidden)closeInfo(false);closeCalc();closeGp(false);
   document.body.classList.remove('startm','endm','subm');document.body.classList.add('ingame','app');const c=st.c,os=document.getElementById('slides');if(c.resetSx){c.sx=null;c.resetSx=0}else if(os)c.sx=os.scrollLeft;
   const keep=os&&!c._fresh,sTops=keep?[...os.children].map(e=>e.scrollTop):[],wy=scrollY;const fx=keep&&document.getElementById('files')?document.getElementById('files').scrollLeft:0;c._fresh=false;
   const it=st.queue[st.cur];
-  app.innerHTML=`<div class="cbar"><span class="cid"><i class="cidl">접수 </i>${it.id}</span><span class="clk2" id="clk2"></span></div><main><section class="folder" aria-label="청구 서류 폴더"><button class="bkb" id="back" aria-label="일정창으로 돌아가기">←<span> 일정<i class="bkd">창</i></span></button><div class="ftitle"><span>청구 서류 · ${c.who}</span><small>눌러서 열람</small></div><div class="files" id="files"></div><div class="dpane" id="dpane" aria-label="서류 보기"></div></section>${policyHTML(c,res)}</main><div id="store" hidden>${c.docsH||(c.docsH=ndDocs(c,fraudDocs(c,bigDocs(c,docsHTML(c)))))}</div>`;
+  app.innerHTML=`<div class="cbar"><span class="cid"><i class="cidl">접수 </i>${it.id}</span><span class="clk2" id="clk2"></span></div><main><section class="folder" aria-label="청구 서류 폴더"><button class="bkb" id="back" aria-label="일정창으로 돌아가기">←<span> 일정<i class="bkd">창</i></span></button><div class="ftitle"><span>청구 서류 · ${c.who}</span><small>눌러서 열람</small></div><div class="files" id="files"></div><div class="dpane" id="dpane" aria-label="서류 보기"></div></section>${policyHTML(c,res)}</main><div id="store" hidden>${c.docsH||(c.docsH=docsHTML(c))}</div>`;
   ediLoad().then(()=>{if(document.getElementById('caseEdiq'))ediRender('caseEdiq','caseEdil','caseEdin')}).catch(()=>{const n=document.getElementById('caseEdin');if(n)n.textContent='EDI 코드 목록을 불러오지 못했어요.'});
   tiles();hud();paneInit(c);
   const D=0;if(D){const s0=document.getElementById('slides'),its=items(),ds=document.createElement('div');ds.className='slide dslide';ds.setAttribute('aria-label','청구 서류');
@@ -2327,10 +2314,10 @@ function stopT(){if(st.tid&&st.last){const now=Date.now();st.gm=Math.min(540,st.
 const DAY_SEC=900,VOL=[{n:'적음',k:6},{n:'보통',k:10},{n:'많음',k:16},{n:'매우 많음',k:22},{n:'폭주',k:30}],GM=540/DAY_SEC,hm=m=>{const t=540+Math.floor(m);return`${String(Math.floor(t/60)).padStart(2,'0')}:${String(t%60).padStart(2,'0')}`};
 function arrive(){st.regPick=null;
   const _n=st.queue.length;st.forceOff=(st.scnRun&&!st.tut&&scnS().day<=2&&(_n===0||_n===2))?(_n===0?R(15,80):-R(10,60)):null;
-  let c;try{c=seeded(()=>{let c=gen();if(st.forceOff>0)for(let t=0;t<400&&!c.covs.some(k=>COV[k].dx===1);t++)c=gen();if(st.scnRun&&st.scnRule&&Math.random()<.45)for(let t=0;t<120;t++){if(st.scnRule==='ktas3'?c.covs.includes('er')&&c.er===3:c.covs.includes('burn')&&c.burn==='표재성 2도'&&c.s.grp==='burn')break;c=gen()}c.fraud=null;c.nd=0;c.ndY=0;c.big=null;return c})}finally{st.forceOff=null}if(st.scnRun&&st.wBoss&&st.queue.length===1){st.wBoss=0;c=seeded(bossClaim)}st.regPick=null;
+  let c;try{c=seeded(()=>{let c=gen();if(st.forceOff>0)for(let t=0;t<400&&!c.covs.some(k=>COV[k].dx===1);t++)c=gen();if(st.scnRun&&st.scnRule&&Math.random()<.45)for(let t=0;t<120;t++){if(st.scnRule==='ktas3'?c.covs.includes('er')&&c.er===3:c.covs.includes('burn')&&c.burn==='표재성 2도'&&c.s.grp==='burn')break;c=gen()}return c})}finally{st.forceOff=null}if(st.scnRun&&st.wBoss&&st.queue.length===1){st.wBoss=0;c=seeded(bossClaim)}st.regPick=null;
   const it={id:c.regno,c,at:st.gm,done:false};st.queue.push(it);
   if(st.scr==='game'){toast(`📥 새 접수 ${it.id} · ${c.who}`)}return it}
-function bossClaim(){const lv=st.lv;st.lv=3;let b=null;for(let i=0;i<14;i++){const c=gen(),n=c.covs.filter(k=>k!=='pay').length;if(!b||n>b.n)b={c,n}}const c=b.c;st.lv=lv;c.fraud=null;c.nd=0;c.ndY=0;c.big=null;c.boss=1;return c}
+function bossClaim(){const lv=st.lv;st.lv=3;let b=null;for(let i=0;i<14;i++){const c=gen(),n=c.covs.filter(k=>k!=='pay').length;if(!b||n>b.n)b={c,n}}const c=b.c;st.lv=lv;c.boss=1;return c}
 const TQ=[];function toast(t){TQ.push(t);if(TQ.length===1)toastNext()}
 function toastNext(){const e=document.getElementById('toast');if(!TQ.length){e.hidden=true;return}e.textContent=TQ[0];pxText(e);e.hidden=false;clearTimeout(st.tt);st.tt=setTimeout(()=>{TQ.shift();toastNext()},TQ.length>1?1800:2600)}
 function missingDocs(c){const m=[];if(c.days&&!c.docs.hosp)m.push('입원 확인서');if(c.surg&&!c.docs.surg)m.push('수술 확인서');if(st.sil&&!c.docs.rcpt)m.push('진료비 영수증');if(c.car&&!c.docs.carDoc)m.push('부상급수 확인서');return m}
@@ -2340,7 +2327,11 @@ function docsArrive(it){const c=it.c;it.arrived=true;if(c.days)c.docs.hosp=true;
   c.docsH=null;c.ans=c.covs.map(k=>judge(k,c));noticeSetup(c);toast(`📎 ${it.id} 추가 서류 도착`);
   const i=st.queue.indexOf(it);if(st.scr==='game'&&st.cur===i&&!st.done)render(false)}
 function tick(){const now=Date.now(),dt=st.last?Math.max(0,(now-st.last)/1000):1;st.last=now;st.gm=Math.min(540,st.gm+(st.tut||SG.cur||st.sty&&st.sty.les&&!(LS&&LS.time)?0:GM*(st.scnRun?SCN_SPEED/((st.scnBoost&&st.scnBoost.t)||1):1))*dt);st.queue.forEach(it=>{if(it.req&&!it.arrived&&st.gm>=it.arr)docsArrive(it)});while(st.sched.length&&st.gm>=st.sched[0]){st.sched.shift();arrive()}msgTick();ringCheck();aiTick();
-  if(st.gm>=540){st.gm=540;stopT();closeDoc(false);closeInfo(false);end();return}
+  if(st.gm>=540){st.gm=540;
+    if(st.scnRun&&(st.queue.some(x=>!x.done&&!x.ai)||st.sched.length)){
+      if(!st.otFlag){st.otFlag=1;st.otDay=1;while(st.sched.length){st.sched.shift();arrive()}toast('🌙 18:00이 지났어요. 남은 접수를 모두 처리해야 퇴근할 수 있어요');if(st.scr==='inbox')inbox(true)}
+      hud();if(st.scr==='inbox')inboxTick();return}
+    stopT();closeDoc(false);closeInfo(false);end();return}
   hud();vsUpd();if(st.inCall){const e=document.getElementById('cclk');if(e)e.textContent=hm(st.gm)}if(st.scr==='inbox')inboxTick()}
 function startT(){stopT();if(st.scr==='inbox'||st.scr==='game'){st.last=Date.now();st.tid=setInterval(tick,1000)}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&st.tid)tick()});
@@ -2377,7 +2368,7 @@ function inboxTick(){const q=st.queue,B=document.getElementById('clkB');if(!B)re
   if(q.length>st.shown){const L=document.getElementById('qlw'),e=document.getElementById('qe');e&&e.remove();
     for(let i=st.shown;i<q.length;i++){L.insertAdjacentHTML('beforeend',st.rowHTML(q[i]));L.lastElementChild.classList.add('qnew')}st.shown=q.length}
   q.forEach((it,i)=>{if(it.done)return;const s=document.getElementById('qs'+i);if(!s)return;const[cl,tx]=qst(it),nc='qs '+cl;if(s.className!==nc)s.className=nc;if(s.dataset.t!==tx){s.dataset.t=tx;s.textContent=tx;pxText(s)}})}
-function openQ(i){const it=st.queue[i];if(!it)return;st.xfo=false;if(st.scnRun&&st.scnBoost&&st.scnBoost.shy.length&&it.c.fraud&&!it.c._shy){it.c._shy=1;setTimeout(()=>toast(`🫣 ${nGa(st.scnBoost.shy[0])} 이 서류를 수상하게 쳐다봐요…`),400)}if(it.ai){toast('🤖 AI가 심사 중인 건이에요');return}if(it.by==='ai'){toast(`🤖 AI가 처리한 건이에요 (${it.right}/${it.items})`);return}it.mine=1;st.lastQ=i;st.cur=i;st.c=it.c;st.c._fresh=true;st.c.opened=1;st.c.sx=null;st.c.maxI=0;st.c.dsSeen=0;st.c.padTop=null;st.c.padTopN=null;st.done=it.done;st.scr='game';render(it.done);window.scrollTo({top:0})}
+function openQ(i){const it=st.queue[i];if(!it)return;if(it.ai){toast('🤖 AI가 심사 중인 건이에요');return}if(it.by==='ai'){toast(`🤖 AI가 처리한 건이에요 (${it.right}/${it.items})`);return}it.mine=1;st.lastQ=i;st.cur=i;st.c=it.c;st.c._fresh=true;st.c.opened=1;st.c.sx=null;st.c.maxI=0;st.c.dsSeen=0;st.c.padTop=null;st.c.padTopN=null;st.done=it.done;st.scr='game';render(it.done);window.scrollTo({top:0})}
 function noticeHTML(c,res){
   const okT=[...c.ntA].sort().join()===[...c.nt].sort().join(),okS=c.ns===c.nsA;
   const showFr=res?(c.fr||sumPick(c)===0):sumPick(c)===0,okF=c.frP===c.fr;
@@ -2437,7 +2428,7 @@ function makeCall(c){
   const P=PERS[pi],t0=firstTurn(c),fu=followUps(c),rgG='';
   let idT=null;if(P.proxy){const rel=pick(['아들','딸','남편','아내']),O=[['개인정보 보호를 위해 상세 내용은 보험금 받으시는 분 본인 동의가 있어야 안내해 드릴 수 있습니다. 혹시 옆에 계시면 잠시 통화 동의를 받아도 될까요?',1],[`가족분이시면 괜찮습니다. 본인 확인을 위해 ${c.ben} 고객님의 주민등록번호 뒷자리만 불러 주시면 바로 상세 내용을 안내해 드리겠습니다.`,0],['개인정보 보호를 위해 본인이 아니시면 안내가 어렵습니다. 본인께서 신분증을 가지고 가까운 지점에 직접 방문하셔야만 확인하실 수 있습니다.',0]].sort(()=>Math.random()-.5);
     idT={q:`제가 ${c.ben} 씨 ${rel}인데요, 대신 전화드렸어요. 보험금 왜 안 나왔는지 알려 주세요.`,o:O.map(x=>x[0]),a:O.findIndex(x=>x[1])}}
-  let flT=null;if(P.flip){const sw=pick(['병원에서 진단명을 다르게 들었거든요','다친 날짜가 서류에 적힌 날이랑 달라요','사실 입원을 서류보다 더 오래 했어요']),O=[['말씀만으로는 판단하기 어렵습니다. 사실관계가 서류와 다르면 의료기관에서 서류를 정정 발급받아 다시 청구해 주시면 재심사해 드리겠습니다.',1],['말씀해 주셔서 감사합니다. 통화 내용이 녹음되고 있으니, 방금 말씀하신 내용을 근거로 재심사를 올려서 지급될 수 있도록 처리해 드리겠습니다.',0],['서류와 다른 말씀을 하시면 고지의무 위반이 되어 계약이 해지될 수 있습니다. 서류에 적힌 대로만 처리되니 이 건은 더 이상 바뀌지 않습니다.',0]].sort(()=>Math.random()-.5);
+  let flT=null;if(P.flip){const sw=pick(['병원에서 진단명을 다르게 들었거든요','다친 날짜가 서류에 적힌 날이랑 달라요','사실 입원을 서류보다 더 오래 했어요']),O=[['말씀만으로는 판단하기 어렵습니다. 사실관계가 서류와 다르면 의료기관에서 서류를 정정 발급받아 다시 청구해 주시면 재심사해 드리겠습니다.',1],['말씀해 주셔서 감사합니다. 통화 내용이 녹음되고 있으니, 방금 말씀하신 내용을 근거로 재심사를 올려서 지급될 수 있도록 처리해 드리겠습니다.',0],['서류와 다른 말씀을 하셔도 서류에 적힌 대로만 처리되니 이 건은 더 이상 바뀌지 않습니다.',0]].sort(()=>Math.random()-.5);
     flT={q:`아 근데요, 사실 ${sw}. 그럼 ${c.cn||'보험금'} 받을 수 있는 거죠?`,o:O.map(x=>x[0]),a:O.findIndex(x=>x[1])}}
   const turns=[...(idT?[idT]:[]),{q:rgG+(P.angry?'아니 진짜 장난해요? ':P.old?'아이고, 내가 이런 걸 잘 몰라서 그러는데요… ':P.rush?'제가 지금 바빠서요, 짧게요! ':P.doubt?'이거 통화 녹음하고 있어요. 근거 확실히 말해 주세요. ':P.proxy?'(옆에서 본인이 통화에 동의했어요) 그래서요, ':P.pro?'제가 설계사만 10년 했거든요. 약관 근거까지 정확히 말씀해 주세요. ':'')+t0.q,o:t0.o,a:t0.a},...(flT?[flT]:[]),...fu.slice(0,P.t-1).map(x=>P.angry?{...x,q:'(언성을 높이며) '+x.q}:P.old?{...x,q:'(천천히) 그러니까… 다시 한 번만요. '+x.q}:x),challengeTurn(c)];
   // 선택지는 핵심 문장만 간결하게 보여주고, 선택 후 대화 기록에는 원문을 남긴다.
@@ -2506,7 +2497,7 @@ function callChoiceText(s){
     [/신분증을 가지고 가까운 지점/, '본인 방문만 가능하다고 잘못 안내'],
     [/서류와 다르면 의료기관에서 서류를 정정/, '의료기관 서류 정정 후 재청구·재심사'],
     [/방금 말씀하신 내용을 근거로 재심사/, '통화 진술만으로 재심사·지급 약속'],
-    [/고지의무 위반이 되어 계약이 해지/, '서류와 다른 진술 시 계약 해지 경고'],
+    [/서류와 다른 말씀을 하셔도 서류에 적힌 대로/, '서류와 다른 진술은 결과를 바꾸지 않는다고 안내'],
     [/수익자 명의 계좌로만 지급/, '수익자 명의 계좌로 지급 · 변경 절차 안내'],
     [/어떤 절차로도 고객님께 지급될 수 없습니다/, '어떤 경우에도 지급 불가라고 잘못 안내']
   ];
@@ -2574,9 +2565,7 @@ const later=()=>!(st.tut||st.sty);
 function corAmt(c,i){const k=c.covs[i],a=c.ans[i];return k==='sil'?a.amt:isDay(k)?aDays(c,i)*COV[k].amt:val(k,c,a.d)}
 function errCalc(c,right,items){const pI=c.covs.indexOf('pay'),rows=[];let over=0,under=0;
   const mineT=sumPick(c),corT=c.covs.reduce((a,k,i)=>a+(i===pI?0:corAmt(c,i)),0);
-  if(c.flag||c.inv||c.xfr){if(right!==items&&corT>0){under=corT;rows.push({n:'조사·이관 의뢰',why:'과소지급',d:-corT})}}
-  else if(c.nd||isBig(c)||c.fraud){if(mineT>0){over=mineT;rows.push({n:c.fraud?'사기 의심 건':'심사 대상 아닌 건',why:'과대지급',d:mineT})}}
-  else c.covs.forEach((k,i)=>{if(i===pI)return;const d=pv(c,i)-corAmt(c,i);if(d===0)return;if(d>0)over+=d;else under-=d;rows.push({n:COV[k].n,why:d>0?'과대지급':'과소지급',d})});
+  c.covs.forEach((k,i)=>{if(i===pI)return;const d=pv(c,i)-corAmt(c,i);if(d===0)return;if(d>0)over+=d;else under-=d;rows.push({n:COV[k].n,why:d>0?'과대지급':'과소지급',d})});
   if(!rows.length&&right!==items)rows.push({n:'부지급 사유·계좌 확인',why:'사유·확인 오류',d:0});
   return{over,under,rows}}
 function errHTML(){const o=st.errO||0,u=st.errU||0,L=st.errL||[];
@@ -2589,15 +2578,11 @@ function submit(){
   const mul=LV[st.lv].mul;
   let items=c.ans.length-(pSkip?1:0);
   if(st.notice&&c.fr){items+=1;if(sumPick(c)===0&&c.frP===c.fr)right++}
-  if(c.flag||c.inv||c.xfr){right=(c.flag&&c.fraud)||(c.inv&&c.nd)||(c.xfr&&isBig(c))?1:0;items=1}else if(c.nd||isBig(c)){right=0;items=1}else if(c.fraud)items+=1;
-  if(st.notice&&!c.flag&&!c.inv&&!c.xfr&&!isBig(c)&&!(st.sty&&st.sty.les)){const cmp=st.scnRun&&st.scnEvK==='cmp'&&!st.cmpIt,ca=st.callAll;if(cmp)st.callAll=true;c.call=makeCall(c);st.callAll=ca;if(c.call){c.call.state='pending';c.call.at=Math.min(532,st.gm+(st.callAll||cmp?R(8,40):R(20,120)));if(cmp){st.cmpIt=c;c.cmpN=1}}}
+  if(st.notice&&!(st.sty&&st.sty.les)){const cmp=st.scnRun&&st.scnEvK==='cmp'&&!st.cmpIt,ca=st.callAll;if(cmp)st.callAll=true;c.call=makeCall(c);st.callAll=ca;if(c.call){c.call.state='pending';c.call.at=Math.min(532,st.gm+(st.callAll||cmp?R(8,40):R(20,120)));if(cmp){st.cmpIt=c;c.cmpN=1}}}
   st.ok+=right;st.totalCov+=items;st.score+=Math.round(right*10*mul);
   const s0=st.score;st.score+=0;
   if(right===items){st.score+=Math.round(20*mul);st.okClaims++}
   const it=st.queue[st.cur];
-  if(c.flag)st.score+=c.fraud?Math.round(30*mul):-20;else if(c.fraud)st.score-=30;
-  if(c.inv)st.score+=c.nd?Math.round(25*mul):-15;else if(c.nd&&!c.flag)st.score-=20;
-  if(c.xfr)st.score+=isBig(c)?Math.round(25*mul):-15;else if(isBig(c)&&!c.flag&&!c.inv)st.score-=20;
   const fxl=afterSubmit(it,c,right,items,mul);
   it.done=true;it.right=right;it.items=items;it.pts=Math.round(right*10*mul)+(st.score-s0);
   {const E=errCalc(c,right,items);it.err=E;if(!st.tut&&!st.sty){st.errO+=E.over;st.errU+=E.under;if(E.rows.length)st.errL.push({id:it.id,who:c.who,rows:E.rows})}}
@@ -2618,10 +2603,10 @@ function end(){const scnDay=!!st.scnRun;stopT();callReset();st.scr='end';st.msgs
    <p>접수 <b>${st.queue.length}건</b> · 처리 <b>${dn}건</b> · 미처리 <b>${un}건</b>${un&&(st.chR||st.vs)?` (−${un*15}점)`:''}</p>
    <p>담보 판단 정확도 <b>${acc}%</b> (${st.ok}/${st.totalCov}) · 완벽 처리 <b>${st.okClaims}건</b></p>
    <p>${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'} · 접수량 ${VOL[st.vol].n}${G.ch||scnDay||!(st.chR||st.vs)?'':isBest?' · 🏆 최고 기록 경신!':best?` · 최고 기록 ${best.score}점`:''}</p><p style="color:#6b625a">${msg}</p>
-   <p>최고 콤보 <b>🔥${st.g.maxC}</b> · 사기 적발 <b>${st.g.fraud}건</b> · 전화 응대 성공 <b>${st.g.callOk}통</b></p>
+   <p>최고 콤보 <b>🔥${st.g.maxC}</b> · 전화 응대 성공 <b>${st.g.callOk}통</b></p>
    ${G.html}
    ${!scnDay&&!st.tut?'<button class="go ghost" id="shareC">📤 결과 카드 공유</button>':''}<button class="go" id="again">처음 화면으로</button></section>`;
-  st.shareD={mode:G.ch?`🗓 데일리 챌린지 · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`:VS?'🤖 AI 대결':st.sty?`📖 튜토리얼 ${st.sty.ch+1}장`:'📋 샌드박스',title:`${G.gr} 등급`,big:(st.chR||st.vs||st.sty)?`${st.score}점`:`오판정 ${f((st.errO||0)+(st.errU||0))}원`,lines:[`처리 ${dn}건 · 담보 정확도 ${acc}%`,`최고 콤보 🔥${st.g.maxC} · 사기 적발 ${st.g.fraud}건`,G.ch&&st.lastCh?st.lastCh.row:`${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'}`],tx:G.ch?chText():null};
+  st.shareD={mode:G.ch?`🗓 데일리 챌린지 · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`:VS?'🤖 AI 대결':st.sty?`📖 튜토리얼 ${st.sty.ch+1}장`:'📋 샌드박스',title:`${G.gr} 등급`,big:(st.chR||st.vs||st.sty)?`${st.score}점`:`오판정 ${f((st.errO||0)+(st.errU||0))}원`,lines:[`처리 ${dn}건 · 담보 정확도 ${acc}%`,`최고 콤보 🔥${st.g.maxC}`,G.ch&&st.lastCh?st.lastCh.row:`${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'}`],tx:G.ch?chText():null};
   if(G.fan)setTimeout(()=>sfx('fan'),300);
 }
 app.addEventListener('click',e=>{
@@ -2697,8 +2682,6 @@ app.addEventListener('click',e=>{
   if(b.id==='mbox'){openMbox();return}
   if(b.id==='cbox'){openCbox();return}
   if(b.id==='pull'){if(LS&&LS.time&&LS.arr.length){const nt=LS.arr[0][0];if(st.gm<nt)st.gm=nt;lesArr(false);sfx('coin');inbox(true);return}if(st.sched.length&&!st.tut){st.sched.shift();arrive();sfx('coin');inbox(true)}return}
-  if(b.id==='xfer'&&!st.done){st.xfo=!st.xfo;render(false);if(st.xfo){const g=document.getElementById('go'),p=document.querySelector('.xfp');requestAnimationFrame(()=>{g&&g.scrollIntoView({block:'nearest'});p&&p.scrollIntoView({block:'nearest'})})}return}
-  if(['flag','inv','xfr','xfc'].includes(b.id)&&!st.done){const c=st.c,k=b.id,on=k!=='xfc'&&!c[k];c.flag=c.inv=c.xfr=false;if(on)c[k]=true;st.xfo=false;render(false);return}
   if(b.id==='msb'){openMissions();return}if(b.id==='acb'){openAch();return}if(b.id==='chb'){openCh();return}
   if(b.id==='snd'){togSnd();return}
   if(b.id==='share'){shareCh();return}
@@ -2727,7 +2710,7 @@ function tutPrep(){st._keep={lv:st.lv,newbie:st.newbie,vol:st.vol,pick:st.pick};
     if(no.length===1&&yes.length===1&&!x.ans.some(a=>a.r==='doc')&&!x.fr){x._t0=no[0];x._t1=yes[0];c=x}}
   if(!c){c=gen();c._t0=-1}return c}
 function tutStart(){const c=tutPrep();st.tut=true;st.callAll=true;st.notice=true;st.vol=0;TOTAL=1;best=null;
-  Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[{id:c.regno,c,at:0,done:false}],gm:30,lateN:0,cur:-1,sched:[]});st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.chR=null;
+  Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[{id:c.regno,c,at:0,done:false}],gm:30,lateN:0,cur:-1,sched:[]});st.g={combo:0,maxC:0,perfect:0,callOk:0,silOk:0};st.chR=null;
   const t0=c._t0,t1=c._t1,N=i=>COV[c.covs[i]].n,row=i=>()=>{const b=document.querySelector(`[data-i="${i}"],[data-dp="${i}"]`);return b&&b.closest('.cov')};
   const fileBy=w=>()=>[...document.querySelectorAll('.file')].find(f=>f.textContent.includes(w));
   TS=[
@@ -2749,7 +2732,7 @@ function tutStart(){const c=tutPrep();st.tut=true;st.callAll=true;st.notice=true
    {sel:'#cctg',t:`어떤 건 문의인지 <b>[📋 이 건 심사 결과 보기]</b>를 눌러 확인하며 응대해요.`,done:()=>!!st.ccOpen,skip:()=>!c.call},
    {pos:'top',sel:'#copts',t:`고객 말이 끝나면 답변이 나와요. <b>사유·근거·다음 절차</b>를 정확하고 정중하게 안내하는 답을 고르세요.`,done:()=>!st.inCall||!!document.getElementById('cend'),skip:()=>!c.call},
    {sel:'#cend',t:`통화 결과가 나와요. <b>[통화 종료]</b>를 눌러요.`,done:()=>!st.inCall,skip:()=>!c.call},
-   {sel:null,t:`🎉 <b>튜토리얼 끝!</b> 실제 게임에서는<ul><li>시간이 계속 흘러요 (하루 = 실제 15분)</li><li>필요한 서류가 <b>미제출</b>이면 그 담보는 부지급</li><li>지급액이 0원이면 <b>부지급 사유</b> 선택</li><li>실손 담보가 있으면 담보 옆 <b>🧮 계산기</b>를 열어 영수증의 급여·비급여 항목을 입력하고 계산 결과를 적용해요. 계산기 사용은 <b>스토리 튜토리얼 8~10장(실손 데뷔·세대별 계산·비급여의 함정)</b>에서 직접 연습할 수 있어요.</li><li>일수형 담보는 <b>▾ 선택창</b>에서 실제 입원일수·지급일수를 선택하고, 선택형·등급형 담보는 표시된 선택지 중 서류와 지급기준에 맞는 항목을 골라요.</li><li><b>부지급 사유</b>는 미제출 서류, 보장 대상 아님, 면책기간 등 실제 서류와 약관 근거에 맞는 항목을 선택해야 해요. 근거가 불분명하면 임의로 고르지 말고 서류를 다시 확인해요.</li><li>서류끼리 이름·병원이 다르거나 날짜를 고친 흔적이 있으면 <b>🚩 사기 조사 의뢰</b></li><li>연속 정답 <b>🔥콤보</b>, 빠른 처리 <b>⚡보너스</b>, 매일 <b>🎯미션</b>으로 승진하세요!</li></ul>처음엔 <b>매우 쉬움 · 실손 제외</b>로 시작해 보세요. 서류가 어려우면 ⚙️ 설정에서 <b>간편 서류</b>로 바꿀 수 있어요.`,btn:'처음 화면으로',fin:true}];
+   {sel:null,t:`🎉 <b>튜토리얼 끝!</b> 실제 게임에서는<ul><li>시간이 계속 흘러요 (하루 = 실제 15분)</li><li>필요한 서류가 <b>미제출</b>이면 그 담보는 부지급</li><li>지급액이 0원이면 <b>부지급 사유</b> 선택</li><li>실손 담보가 있으면 담보 옆 <b>🧮 계산기</b>를 열어 영수증의 급여·비급여 항목을 입력하고 계산 결과를 적용해요. 계산기 사용은 <b>스토리 튜토리얼 8~10장(실손 데뷔·세대별 계산·비급여의 함정)</b>에서 직접 연습할 수 있어요.</li><li>일수형 담보는 <b>▾ 선택창</b>에서 실제 입원일수·지급일수를 선택하고, 선택형·등급형 담보는 표시된 선택지 중 서류와 지급기준에 맞는 항목을 골라요.</li><li><b>부지급 사유</b>는 미제출 서류, 보장 대상 아님, 면책기간 등 실제 서류와 약관 근거에 맞는 항목을 선택해야 해요. 근거가 불분명하면 임의로 고르지 말고 서류를 다시 확인해요.</li><li>연속 정답 <b>🔥콤보</b>, 빠른 처리 <b>⚡보너스</b>, 매일 <b>🎯미션</b>으로 승진하세요!</li></ul>처음엔 <b>매우 쉬움 · 실손 제외</b>로 시작해 보세요. 서류가 어려우면 ⚙️ 설정에서 <b>간편 서류</b>로 바꿀 수 있어요.`,btn:'처음 화면으로',fin:true}];
   tsI=0;st.lv=0;inbox();window.scrollTo({top:0});startT();coach.hidden=false;tutRender();clearInterval(tsTimer);tsTimer=setInterval(tutPoll,250)}
 function tutEnd(go){clearInterval(tsTimer);tsTimer=null;coach.hidden=true;tspot.hidden=true;if(tsHl)tsHl.classList.remove('chl');tsHl=null;st.tut=false;st.callAll=false;st.ccOpen=false;
   if(go){st.lv=0;st.pick=false;st.newbie=!!CR.nb;st.vol=0}else if(st._keep)Object.assign(st,st._keep);start()}
@@ -2815,8 +2798,8 @@ const MSGT=['보상지원팀','고객센터','장기보상1팀','보상기획파
 const msgFrom=()=>`${pick(MSGT)} ${pick(SN)+pick(GN)} ${pick(MSGR)}`;
 const MSGN=[[0,2],[1,3],[1,4],[2,4],[2,5]];
 function msgPlan(){const n=R(...MSGN[st.vol]);st.msgs=Array.from({length:n},()=>R(40,500)).sort((a,b)=>a-b);st.mq=[];st.msgAll=[];st.callLog=[];st.boss=null;st.msgN=0;msgCard()}
-function makeMsg(F){if(st.tut||st.chR)return;const pend=st.queue.filter(it=>!it.done&&!it.urg&&!it.reas&&!it.ai),done=st.queue.filter(it=>it.done&&it.by!=='ai'&&!it.disp&&!it.c.flag&&!it.c.inv&&!it.c.xfr&&!isBig(it.c));
-  const missDoc=pend.filter(it=>msgMiss(it.c)),acct=pend.filter(it=>{const i=it.c.covs.indexOf('pay');return i>=0&&it.c.ans[i].d===1&&!it.acct}),cb=done.filter(it=>!it.c.call&&!it.c.flag&&it.c.ans.some((a,i)=>it.c.covs[i]!=='pay'&&a.amt===0&&a.r&&a.r!=='enr')),thx=st.queue.filter(it=>it.done&&it.by!=='ai'&&!it.thx&&it.right===it.items&&it.c.ans.some(a=>a.amt>0));
+function makeMsg(F){if(st.tut||st.chR)return;const pend=st.queue.filter(it=>!it.done&&!it.urg&&!it.reas&&!it.ai),done=st.queue.filter(it=>it.done&&it.by!=='ai'&&!it.disp);
+  const missDoc=pend.filter(it=>msgMiss(it.c)),acct=pend.filter(it=>{const i=it.c.covs.indexOf('pay');return i>=0&&it.c.ans[i].d===1&&!it.acct}),cb=done.filter(it=>!it.c.call&&it.c.ans.some((a,i)=>it.c.covs[i]!=='pay'&&a.amt===0&&a.r&&a.r!=='enr')),thx=st.queue.filter(it=>it.done&&it.by!=='ai'&&!it.thx&&it.right===it.items&&it.c.ans.some(a=>a.amt>0));
   const T=[];if(pend.length)T.push(1,1);if(done.length)T.push(2,2);T.push(3);if(missDoc.length)T.push(4,4);if(acct.length)T.push(5,5);if(!st.boss&&st.gm<420)T.push(6);if(cb.length)T.push(7,7);if(thx.length)T.push(8);
   const t=F&&F.t||pick(T),from=msgFrom(),tn=R(0,2),G=['안녕하세요 바쁘실텐데 죄송합니다.','안녕하세요.','저기요.'][tn],V=a=>G+'<br>'+a[tn];let m;
   if(t===1){const it=F&&F.it||pick(pend),dl=Math.min(535,st.gm+60);it.urg={dl,fail:0};m={t,from,it,title:'⚡ 빠른 지급 요청',
@@ -2862,9 +2845,9 @@ function msgTick(){if(!st.msgs)return;if(st.evm)while(st.evm.length&&st.gm>=st.e
   if(st.boss&&!st.boss.res){const B=st.boss,dn=st.queue.filter(x=>x.done).length-B.base;if(dn>=B.n){B.res=1;st.score+=15;hud();mProg('boss');if(tInc('boss')>=3)unlock('boss3');toast(`👔 팀장님 지시 완료! ${B.n}건 처리 · +15점`);sfx('coin')}else if(st.gm>B.dl){B.res=2;st.score-=10;hud();toast(`👔 팀장님 지시 기한 초과 · −10점`);sfx('bad')}}while(st.msgs.length&&st.gm>=st.msgs[0]){st.msgs.shift();makeMsg()}
   st.queue.forEach(it=>{if(it.urg&&!it.done&&!it.urg.fail&&st.gm>it.urg.dl){it.urg.fail=1;st.score-=5;hud();toast(`⚡ ${it.id} 빠른 지급 요청 기한 초과 · −5점`);if(st.scr==='inbox')inbox(true)}})}
 
-/* ===== 게임 레이어: 콤보·도장·승진·미션·업적·사기·챌린지 ===== */
+/* ===== 게임 레이어: 콤보·도장·승진·미션·업적·챌린지 ===== */
 const CK='claimCareer1';
-const CR={xp:0,ach:[],days:0,tot:{fraud:0,calls:0,sil:0},regs:null,ms:null,ch:{},snd:true};
+const CR={xp:0,ach:[],days:0,tot:{calls:0,sil:0},regs:null,ms:null,ch:{},snd:true};
 try{const s=JSON.parse(localStorage.getItem(CK));if(s)Object.assign(CR,s,{tot:Object.assign(CR.tot,s.tot||{})})}catch(e){}
 function saveCR(){try{localStorage.setItem(CK,JSON.stringify(CR))}catch(e){}}
 const RANKS=[['사원',0],['주임',600],['대리',1800],['과장',4000],['차장',8000],['부장',14000],['심사 장인',24000]];
@@ -2872,40 +2855,6 @@ function rankOf(xp){let i=0;while(i<RANKS.length-1&&xp>=RANKS[i+1][1])i++;return
 const today=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
 function rng(seed){let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function seeded(fn){if(!st.chR)return fn();const M=Math.random;Math.random=st.chR;try{return fn()}finally{Math.random=M}}
-const FRP=[.05,.05,.05,.05,.05];
-/* 고지의무 위반 의심 */
-function ndSetup(c){const off=Math.round((c.inc-c.con)/DAY),y=off/365;
-  if(c.s.cause==='d'&&off>=90&&off<730&&Math.random()<(st.sty&&st.sty.nd?st.sty.nd:.06)){c.nd=1;c.ndY=Math.floor(y)+R(1,3);c.ndW=`계약일(${fd(c.con)}) 기준 약 ${Math.round(y*12)}개월 만의 진단인데, 진단서에 <b>${c.ndY}년 전부터</b> 동일 증상으로 치료받아 왔다는 기록이 있어요 — 계약 전 치료 이력(고지의무 위반) 확인이 필요해 현장조사 대상이에요`}
-  else if(c.s.cause==='d'&&y>=3&&Math.random()<.05){c.ndY=R(1,Math.floor(y)-1);c.ndDecoy=1}}
-function ndDocs(c,H){if(!c.ndY)return H;const i=H.search(/<article[^>]*data-t="진단서"/);if(i<0){c.nd=0;c.ndY=0;return H}
-  const j=H.indexOf('</article>',i)+10;let A=H.slice(i,j);const t=`(환자 진술) 약 <b>${c.ndY}년 전부터</b> 동일 증상으로 타 병원에서 치료받아 옴.`;
-  const k='치료 내용 및 소견</th><td colspan="3">';if(A.includes(k))A=A.replace(k,k+t+'<br>');else A=A.replace('</table>',`<tr><th>과거력</th><td>${t}</td></tr></table>`);
-  return H.slice(0,i)+A+H.slice(j)}
-/* 표준부서 이관 대상 (200만원 초과 고액 진단비) */
-const BIGL=[['일반암진단비',30000000,'C16.9','상세불명의 위의 악성 신생물'],['일반암진단비',20000000,'C18.7','구불창자의 악성 신생물'],['유사암진단비',3000000,'C73','갑상선의 악성 신생물'],['뇌졸중진단비',20000000,'I63.9','상세불명의 뇌경색증'],['급성심근경색증진단비',20000000,'I21.9','상세불명의 급성 심근경색증'],['뇌혈관질환진단비',10000000,'I67.9','상세불명의 뇌혈관질환']];
-const BIGM=[['제자리암진단비','D05.1','유방의 관내 제자리암종'],['경계성종양진단비','D39.1','난소의 행동양식 불명 신생물'],['유사암진단비','C44.3','얼굴의 기타 부분의 피부 악성 신생물'],['유사암진단비','C73','갑상선의 악성 신생물']];
-function bigSetup(c){c.big=null;const base=bigT(c);if(Math.random()<.5){const b=pick(BIGL);c.big={n:b[0],amt:b[1],code:b[2],dn:b[3]}}else{const b=pick(BIGM),amt=Math.min(1900000,Math.max(500000,Math.ceil((2e6-base)/1e5)*1e5+1e5*(1+Math.floor(Math.random()*3))));c.big={n:b[0],amt,code:b[1],dn:b[2]};if(base+amt<=2e6)c.big.amt=Math.ceil((2e6-base)/1e5)*1e5+1e5}c.docsH=null}
-function bigDocs(c,H){if(!isBig(c))return H;const B=c.big;
-  {let k=H.indexOf('<th>청구 항목</th><td colspan="3">');if(k>=0){const e=H.indexOf('</td>',k+30);H=H.slice(0,e)+` <span class="ck">☑ ${B.n}</span>`+H.slice(e)}else{k=H.indexOf('<th>청구 항목</th><td>');if(k>=0){const e=H.indexOf('</td>',k+20);H=H.slice(0,e)+`, ${B.n}`+H.slice(e)}}}
-  {const hd='<tr><th>가입 담보</th><th>가입금액</th></tr>',k=H.indexOf(hd);if(k>=0)H=H.slice(0,k+hd.length)+`<tr><td>${B.n}</td><td class="num">${won(B.amt)}</td></tr>`+H.slice(k+hd.length)}
-  {const i=H.search(/<article[^>]*data-t="진단서"/);if(i>=0){const j=H.indexOf('</article>',i),t=`<b>${c.s.code}</b>`,k=H.indexOf(t,i);if(k>=0&&k<j)H=H.slice(0,k+t.length)+`<br><small>부진단: <b>${B.code}</b> ${B.dn}</small>`+H.slice(k+t.length)}}
-  return H}
-const bigT=c=>(c.ans||[]).reduce((t,a,i)=>t+(c.covs[i]==='pay'?0:(a&&a.amt)||0),0)+(c.big?c.big.amt:0),isBig=c=>bigT(c)>2e6;
-const bigTxt=c=>`${c.big?`${c.big.n} ${won(c.big.amt)} 포함 · `:''}지급액 합계 ${won(bigT(c))}`;
-/* 사기 서류 */
-function fraudDocs(c,H){if(!c.fraud)return H;const i=H.search(/<article[^>]*data-t="진단서"/);if(i<0){c.fraud=null;return H}
-  const j=H.indexOf('</article>',i)+10;let A=H.slice(i,j);const rest=H.slice(0,i)+H.slice(j);
-  if(c.fraud==='hos'&&(rest.split(c.hos).length<2||A.split(c.hos).length<2))c.fraud='edit';
-  if(c.fraud==='name'&&A.split(c.who).length<2)c.fraud='edit';
-  if(c.fraud==='dx'&&(c.s.cause!=='d'||A.split(c.s.code).length<2))c.fraud='edit';
-  if(c.fraud==='dx'){const s=c.s,[fc,fn]=pick([['S93.49','발목의 상세불명 부분의 염좌 및 긴장'],['S33.50','요추의 염좌 및 긴장'],['S13.4','경추의 염좌 및 긴장'],['S80.0','무릎의 타박상'],['S20.2','흉부의 타박상'],['S60.2','손목 및 손의 기타 부분의 타박상']]);
-    if(rest.split(s.code).length>=2){A=A.split(s.code).join(fc).split(s.name).join(fn);c.fraudW=`진단서는 상해(${fc} ${fn})인데, 다른 서류의 상병은 질병(${s.code} ${short(s)})이에요 — 상해 담보를 노린 진단명 위조 의심`}
-    else{const k=A.indexOf(s.code);A=A.slice(0,k)+`<s class="frst">${s.code}</s> <b class="frh">${fc}</b> <small class="frn">(손글씨 정정 · 정정인 없음)</small>`+A.slice(k+s.code.length);A=A.split(s.name).join(fn);c.fraudW=`진단서의 질병분류기호가 질병(${s.code})에서 상해(${fc})로 손으로 고쳐져 있고 정정인이 없어요 — 상해 담보를 노린 진단명 위조 의심`}
-    return H.slice(0,i)+A+H.slice(j)}
-  if(c.fraud==='name'){const fk=c.who[0]+pick(GN.filter(g=>g!==c.who.slice(1)));A=A.split(c.who).join(fk);c.fraudW=`진단서의 환자 성명(${fk})이 피보험자(${c.who})와 달라요 — 타인 서류 도용 의심`}
-  else if(c.fraud==='hos'){const fh=pick(['새봄','하늘','튼튼','바른','온누리','푸른숲'].filter(x=>!c.hos.startsWith(x)))+(c.hos.match(/(종합병원|병원|의원)$/)||['의원'])[0];A=A.split(c.hos).join(fh);c.fraudW=`진단서 발행 병원(${fh})이 다른 서류의 병원(${c.hos})과 달라요 — 서류 위조 의심`}
-  else{const d=fd(c.inc),k=A.indexOf(d);if(k<0){c.fraud=null;return H}const od=fd(addD(c.inc,-R(5,40)));A=A.slice(0,k)+`<s class="frst">${od}</s> <b class="frh">${d}</b> <small class="frn">(손글씨 정정 · 정정인 없음)</small>`+A.slice(k+d.length);c.fraudW=`진단서 진단일이 손으로 고쳐져 있고 정정 도장(정정인)이 없어요 — 날짜 조작 의심`}
-  return H.slice(0,i)+A+H.slice(j)}
 /* 효과음 */
 let AC=null;
 function tone(f,t0,d,type='triangle',v=.16,f2){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(g);g.connect(AC.destination);o.start(t0);o.stop(t0+d+.02)}
@@ -2960,23 +2909,20 @@ function unlock(id){if(st.tut||CR.ach.includes(id))return;CR.ach.push(id);saveCR
 function afterSubmit(it,c,right,items,mul){const g=st.g,L=[],perfect=right===items;let bonus=0;
   if(perfect){g.combo++;g.perfect++;g.maxC=Math.max(g.maxC,g.combo);
     if(g.combo>=2){const cb=Math.round(5*Math.min(g.combo-1,6)*mul);bonus+=cb;L.push(`🔥 ${g.combo}연속 +${cb}`)}
-    const w=st.gm-it.at;if(!c.flag&&!c.inv&&!c.xfr&&w<=25){const sb=Math.round(10*mul);bonus+=sb;L.push(`⚡ 신속 처리 +${sb}`);mProg('speed')}
-    else if(!c.flag&&!c.inv&&!c.xfr&&w<=50){const sb=Math.round(5*mul);bonus+=sb;L.push(`⚡ 신속 +${sb}`);mProg('speed')}
-    mProg('perfect');mProg('combo',g.combo);if(g.combo>=10)unlock('combo10');if(!st.tut){if(tInc('perf')>=50)unlock('perf50');if(c.s.implant&&!c.flag)unlock('implant')}}
+    const w=st.gm-it.at;if(w<=25){const sb=Math.round(10*mul);bonus+=sb;L.push(`⚡ 신속 처리 +${sb}`);mProg('speed')}
+    else if(w<=50){const sb=Math.round(5*mul);bonus+=sb;L.push(`⚡ 신속 +${sb}`);mProg('speed')}
+    mProg('perfect');mProg('combo',g.combo);if(g.combo>=10)unlock('combo10');if(!st.tut){if(tInc('perf')>=50)unlock('perf50');if(c.s.implant)unlock('implant')}}
   else{if(g.combo>=3)L.push(`💔 ${g.combo}연속 콤보 끊김`);g.combo=0}
-  if(c.flag&&c.fraud){g.fraud++;CR.tot.fraud++;L.unshift('🚩 사기 적발!');mProg('fraud');unlock('fraud1');if(CR.tot.fraud>=5)unlock('fraud5');if(c.fraud==='dx')unlock('dxFraud')}
-  else if(c.flag)L.unshift('⚠ 정상 건 조사 의뢰');else if(c.fraud)L.unshift('🚨 사기를 놓쳤어요');
-  if(c.inv&&c.nd){g.nd=(g.nd||0)+1;L.unshift('🔎 현장조사 적중!');mProg('ndOk');unlock('nd1')}else if(c.inv)L.unshift('⚠ 정상 건 현장조사 의뢰');else if(c.nd&&!c.flag)L.unshift('🔎 고지의무 위반 의심을 놓쳤어요');if(c.xfr&&isBig(c)){L.unshift('🏢 표준부서 이관 적중!');unlock('xfr1')}else if(c.xfr)L.unshift('⚠ 간편심사 건을 이관');else if(c.big)L.unshift('🏢 이관 대상을 놓쳤어요');
   if(st.tut){st.score+=bonus;return L}
-  if(!c.flag&&!c.inv&&!c.nd)c.covs.forEach((k,i)=>{if(!okP(c,i))return;if(k==='sil'){g.silOk++;CR.tot.sil++;mProg('silOk');if(CR.tot.sil>=20)unlock('sil20')}if(c.ans[i].r==='exempt')mProg('exOk');if(isDay(k)&&c.ans[i].d){mProg('dayOk')}if(k==='pay'&&c.ans[i].d===1)mProg('payHold');if(c.ans[i].r==='excl'){mProg('trapOk');if(tInc('trap')>=20)unlock('trap20')}});
-  if(!c.flag&&!c.inv&&c.covs.some((k,i)=>['auto','assault','moto'].includes(c.ans[i].r))&&c.covs.every((k,i)=>!['auto','assault','moto'].includes(c.ans[i].r)||okP(c,i))){mProg('carEx');if(tInc('car')>=5)unlock('car5')}
+  c.covs.forEach((k,i)=>{if(!okP(c,i))return;if(k==='sil'){g.silOk++;CR.tot.sil++;mProg('silOk');if(CR.tot.sil>=20)unlock('sil20')}if(c.ans[i].r==='exempt')mProg('exOk');if(isDay(k)&&c.ans[i].d){mProg('dayOk')}if(k==='pay'&&c.ans[i].d===1)mProg('payHold');if(c.ans[i].r==='excl'){mProg('trapOk');if(tInc('trap')>=20)unlock('trap20')}});
+  if(c.covs.some((k,i)=>['auto','assault','moto'].includes(c.ans[i].r))&&c.covs.every((k,i)=>!['auto','assault','moto'].includes(c.ans[i].r)||okP(c,i))){mProg('carEx');if(tInc('car')>=5)unlock('car5')}
   if(it.urg&&!it.urg.fail&&st.gm<=it.urg.dl){const ub=10;bonus+=ub;L.push(`⚡ 빠른 지급 처리 +${ub}`);mProg('urgOk')}
   if(it.reas&&perfect){bonus+=5;L.push('🔁 담당 변경 건 정확 처리 +5');mProg('reasOk')}
   st.score+=bonus;saveCR();return L}
 function cmpNext(it,good){const c=it&&it.c;if(!c||!st.scnRun||st.cmpIt!==c)return;if(good||!spOn(scnS(),'hog'))st.evc[good?'ok':'bad']++;if(c.cmpN>=3)return;c.cmpN++;(st.evm=st.evm||[]).push({at:st.gm+R(35,70),fn:()=>{const ca=st.callAll;st.callAll=true;const nc=makeCall(c);st.callAll=ca;if(nc){c.call=nc;nc.state='pending';nc.at=st.gm;toast('😤 그 고객이 또 전화할 것 같아요…')}}});st.evm.sort((a,b)=>a.at-b.at)}
 function callDone(it,k){if(!it||st.tut)return;cmpNext(it,k.end===1);(st.callLog=st.callLog||[]).push({at:st.gm,it,k});if(k.end===1){st.g.callOk++;CR.tot.calls++;mProg('callOk');if(CR.tot.calls>=10)unlock('calls10')}saveCR()}
 /* 근무 시작 */
-function beginDay(){if(!st.scnRun){st.wBoss=0;st.wnMode=null;st.scnRule=st.scnFr=null;st.evm=null;st.scnEvK=null}st.sil=st.pick;st.ai=st.vs&&!st.chR?{lv:st.aiLv||1,score:0,n:0,ok:0,tot:0,cur:null,next:R(3,8)}:null;if(!st.ai)st.vs=false;st.notice=true;TOTAL=LV[st.lv].total;best=st.chR?null:bests[mk()]||null;st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
+function beginDay(){if(!st.scnRun){st.wBoss=0;st.wnMode=null;st.scnRule=st.scnFr=null;st.evm=null;st.scnEvK=null}st.sil=st.pick;st.ai=st.vs&&!st.chR?{lv:st.aiLv||1,score:0,n:0,ok:0,tot:0,cur:null,next:R(3,8)}:null;if(!st.ai)st.vs=false;st.notice=true;TOTAL=LV[st.lv].total;best=st.chR?null:bests[mk()]||null;st.otFlag=0;st.otDay=0;st.g={combo:0,maxC:0,perfect:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
   Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:0,lateN:0,cur:-1,lastQ:null});
   st.sched=seeded(()=>Array.from({length:st.scnRun&&st.scnCnt?Math.max(0,st.scnCnt-2):Math.max(1,VOL[st.vol].k+R(-2,2))},()=>R(3,528)).sort((a,b)=>a-b));
   msgPlan();arrive();arrive();inbox();window.scrollTo({top:0});startT()}
@@ -2990,11 +2936,10 @@ function aiTick(){if(!st.vs||st.tut||!st.ai)return;const A=st.ai,L=AIL[A.lv];
   if(!it)return;it.ai={start:st.gm,until:st.gm+R(...L.d)};A.cur=it;if(st.scr==='inbox')inbox(true)}
 function aiFinish(it){const A=st.ai,L=AIL[A.lv],c=it.c,mul=LV[st.lv].mul,hard=['excl','exempt','pre','auto','assault','moto','doc'];
   let right=0,items=0;const ok=p=>Math.random()<p;
-  if((c.fraud&&ok(L.acc-.25))||(c.nd&&ok(L.acc-.3))){right=1;items=1}else if(c.nd){right=0;items=1}
-  else{const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&c.ans.reduce((a,x)=>a+x.amt,0)===0;
+  {const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&c.ans.reduce((a,x)=>a+x.amt,0)===0;
     c.ans.forEach((a,i)=>{if(i===pI&&pSkip)return;items++;if(ok(hard.includes(a.r)?L.acc*.85:L.acc))right++});
-    if(c.fr){items++;if(ok(L.acc))right++}if(c.fraud)items++}
-  let pts=Math.round(right*10*mul);if(right===items)pts+=Math.round(20*mul);if(items===1&&right===1&&(c.fraud||c.nd))pts+=Math.round(30*mul);else if(c.fraud||c.nd)pts-=30;
+    if(c.fr){items++;if(ok(L.acc))right++}}
+  let pts=Math.round(right*10*mul);if(right===items)pts+=Math.round(20*mul);
   it.done=true;it.by='ai';it.right=right;it.items=items;it.pts=pts;delete it.ai;A.cur=null;A.next=st.gm+R(...L.re);A.score+=pts;A.n++;A.ok+=right;A.tot+=items;
   toast(`${L.ic} ${L.n}가 ${it.id} 처리 · ${right}/${items} · ${pts>=0?'+':''}${pts}점`);if(st.scr==='inbox')inbox(true);else vsUpd()}
 function vsHTML(){if(!st.vs||!st.ai)return'';const L=AIL[st.ai.lv],me=mineDone(),lead=st.score-st.ai.score;
@@ -3123,20 +3068,19 @@ const LESSONS={
  2:{specs:[{seed:620,lv:1,k:['flu','iHosp'],d:[2,0],code:'J11.1'},{seed:612,lv:1,k:['burn','dHosp'],d:[2,0],code:'T24.3'},{seed:1862,lv:1,k:['iHosp','dSurg'],d:[0,2],code:'M17.1'},{seed:109,lv:1,k:['frac','iHosp'],d:[2,2],code:'S22.33'}],beats:lesBeats2,
     seen:['cov:iHosp','cov:burn','cov:dSurg','r:excl']},
  3:{specs:[{seed:4,lv:2,sil:false,k:["flu", "pay"],d:[0, 0],code:'J06.9'},{seed:251,lv:2,sil:false,k:["shingles", "pay"],d:[0, 0],code:'B02.9'},{seed:234,lv:2,sil:false,k:["gout", "pay"],d:[2, 1],code:'M10.07'},{seed:91,lv:2,sil:false,k:["tooth", "pay"],d:[0, 0],code:'S03.2'},{seed:46,lv:2,sil:false,k:["stone", "pay"],d:[0, 0],code:'N28.1'}],beats:lesBeats4},
- 4:{specs:[{seed:17,lv:2,sil:false,k:["gout", "pay"],d:[2, 0],code:'M10.07',post:'fraud:name'},{seed:214,lv:2,sil:false,k:["flu", "pay"],d:[2, 0],code:'J11.1',post:'fraud:hos'},{seed:31,lv:2,sil:false,k:["elbow", "pay"],d:[2, 0],code:'M77.1',post:'fraud:dx'},{seed:56,lv:2,sil:false,k:["infect", "pay"],d:[2, 0],code:'B01.9',post:'fraud:edit'},{seed:28,lv:2,sil:false,k:["shingles", "pay"],d:[2, 0],code:'B02.9'},{seed:300,lv:2,sil:false,k:['stone','pay'],d:[2,0],post:'fraud:name'}],beats:lesBeats5},
+ 4:{specs:[{seed:17,lv:2,sil:false,k:["gout", "pay"],d:[2, 0],code:'M10.07'},{seed:214,lv:2,sil:false,k:["flu", "pay"],d:[2, 0],code:'J11.1'},{seed:31,lv:2,sil:false,k:["elbow", "pay"],d:[2, 0],code:'M77.1'},{seed:56,lv:2,sil:false,k:["infect", "pay"],d:[2, 0],code:'B01.9'},{seed:28,lv:2,sil:false,k:["shingles", "pay"],d:[2, 0],code:'B02.9'},{seed:300,lv:2,sil:false,k:['stone','pay'],d:[2,0]}],beats:lesBeats5},
  5:{specs:[{seed:168,lv:2,sil:false,k:["flu", "pay"],d:[2, 1],code:'J11.1'},{seed:4,lv:2,sil:false,k:["flu", "pay"],d:[0, 0],code:'J06.9'},{seed:52,lv:2,sil:false,k:["dSurg", "dSurgS", "pay"],d:[2, 0, 0],code:'K40.9'},{seed:56,lv:2,sil:false,k:["infect", "pay"],d:[2, 0],code:'B01.9'},{seed:87,lv:2,sil:false,k:["wound", "pay"],d:[0, 0],code:'S61.0'},{seed:109,lv:2,sil:false,k:["tooth", "pay"],d:[2, 0],code:'S02.53'},{seed:251,lv:2,sil:false,k:["shingles", "pay"],d:[0, 0],code:'B02.9'},{seed:262,lv:2,sil:false,k:["burn", "pay"],d:[2, 0],code:'T23.2'}],beats:lesBeats6,time:true,arr:[[0,0],[0,1],[0,2],[70,3],[120,4],[170,5],[230,6],[290,7]]},
  6:{specs:[{seed:633,lv:3,sil:false,k:["carDrv", "surch", "pay"],d:[13, 2, 0],code:'S13.4'},{seed:1511,lv:3,sil:false,k:["carNon", "surch", "pay"],d:[12, 0, 0],code:'S13.4'},{seed:397,lv:3,sil:false,k:["iOutpt", "pay"],d:[0, 0],code:'S13.4'},{seed:286,lv:3,sil:false,k:["frac", "pay"],d:[0, 0],code:'S22.33'},{seed:2362,lv:3,sil:false,k:["carDrv", "surch", "pay"],d:[12, 2, 0],code:'S13.4'},{seed:703,lv:3,sil:false,k:["carDrv", "surch", "pay"],d:[14, 0, 0],code:'S02.55'}],beats:lesBeats7},
  7:{specs:[{seed:4,lv:1,sil:true,k:["sil"],d:[2],code:'B26.9'},{seed:6,lv:1,sil:true,k:["sil"],d:[2],code:'A08.1'},{seed:2,lv:1,sil:true,k:["sil"],d:[0],code:'A38'},{seed:25,lv:1,sil:true,k:["dHosp", "sil"],d:[2, 2],code:'J18.9'},{seed:60,lv:1,sil:true,k:['sil'],d:[2],f:x=>x.gen<=2&&!x.days}],beats:lesBeats3},
  8:{specs:[{seed:423,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'B26.9'},{seed:102,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'B26.9'},{seed:154,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'B26.9'},{seed:697,lv:1,sil:true,hard:1,k:['dHosp', 'sil'],d:[2, 2],code:'J21.0'},{seed:1564,lv:1,sil:true,hard:1,k:['dHosp', 'sil'],d:[2, 2],code:'J21.0'},{seed:594,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'B08.4'}],beats:lesBeatsS1},
  9:{specs:[{seed:32,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'B08.4'},{seed:163,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'A08.0'},{seed:533,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'A08.1'},{seed:406,lv:1,sil:true,hard:1,k:['frac', 'sil'],d:[2, 2],code:'S22.33',post:'auto'},{seed:248,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'A08.1'},{seed:297,lv:1,sil:true,hard:1,k:['sil'],d:[2],code:'A08.0'}],beats:lesBeatsS2},
- 10:{specs:[{seed:239,lv:3,sil:true,k:["infect", "pay"],d:[2, 0],code:'B08.4',post:'nd'},{seed:122,lv:3,sil:true,k:["gpolyp", "pay"],d:[2, 0],code:'K31.7',post:'decoy'},{seed:90,lv:3,sil:true,k:["gpolyp", "sil", "pay"],d:[2, 2, 0],code:'K31.7'},{seed:162,lv:3,sil:true,k:["shingles", "sil", "pay"],d:[2, 2, 0],code:'B02.9',post:'nd'},{seed:830,lv:3,sil:true,k:["gout", "sil", "pay"],d:[2, 2, 0],code:'M10.07'}],beats:lesBeats8},
- 11:{specs:[{seed:13,lv:4,sil:true,k:["tooth", "sil", "pay"],d:[2, 2, 0],code:'S02.53'},{seed:3083,lv:4,sil:true,k:["carinj", "surch", "rehab", "pay"],d:[13, 0, 2, 0],code:'S13.4'},{seed:27,lv:4,sil:true,k:["shingles", "pay"],d:[0, 1],code:'B02.3'},{seed:29,lv:4,sil:true,k:["infect", "sil", "pay"],d:[2, 0, 0],code:'A08.1'},{seed:44,lv:4,sil:true,k:["gout", "sil", "pay"],d:[0, 2, 0],code:'M25.57'},{seed:168,lv:4,sil:true,k:["shingles", "sil", "pay"],d:[2, 2, 0],code:'B02.3',post:'nd'},{seed:91,lv:4,sil:true,k:["shingles", "sil", "pay"],d:[2, 2, 0],code:'B02.3',post:'fraud:dx'},{seed:11,lv:4,sil:true,k:["flu", "pay"],d:[0, 0],code:'J06.9'}],beats:lesBeats9,time:true,arr:[[0,0],[0,1],[0,2],[80,3],[140,4],[200,5],[260,6],[320,7]]}};
+ 10:{specs:[{seed:239,lv:3,sil:true,k:["infect", "pay"],d:[2, 0],code:'B08.4'},{seed:122,lv:3,sil:true,k:["gpolyp", "pay"],d:[2, 0],code:'K31.7'},{seed:90,lv:3,sil:true,k:["gpolyp", "sil", "pay"],d:[2, 2, 0],code:'K31.7'},{seed:162,lv:3,sil:true,k:["shingles", "sil", "pay"],d:[2, 2, 0],code:'B02.9'},{seed:830,lv:3,sil:true,k:["gout", "sil", "pay"],d:[2, 2, 0],code:'M10.07'}],beats:lesBeats8},
+ 11:{specs:[{seed:13,lv:4,sil:true,k:["tooth", "sil", "pay"],d:[2, 2, 0],code:'S02.53'},{seed:3083,lv:4,sil:true,k:["carinj", "surch", "rehab", "pay"],d:[13, 0, 2, 0],code:'S13.4'},{seed:27,lv:4,sil:true,k:["shingles", "pay"],d:[0, 1],code:'B02.3'},{seed:29,lv:4,sil:true,k:["infect", "sil", "pay"],d:[2, 0, 0],code:'A08.1'},{seed:44,lv:4,sil:true,k:["gout", "sil", "pay"],d:[0, 2, 0],code:'M25.57'},{seed:168,lv:4,sil:true,k:["shingles", "sil", "pay"],d:[2, 2, 0],code:'B02.3'},{seed:91,lv:4,sil:true,k:["shingles", "sil", "pay"],d:[2, 2, 0],code:'B02.3'},{seed:11,lv:4,sil:true,k:["flu", "pay"],d:[0, 0],code:'J06.9'}],beats:lesBeats9,time:true,arr:[[0,0],[0,1],[0,2],[80,3],[140,4],[200,5],[260,6],[320,7]]}};
 let LS=null;
-function ndForce(c,decoy){const off=Math.round((c.inc-c.con)/DAY),y=off/365;if(decoy){c.ndY=R(1,Math.max(1,Math.floor(y)-1));c.ndDecoy=1;return}c.nd=1;c.ndY=Math.floor(y)+R(1,3);c.ndW=`계약일(${fd(c.con)}) 기준 약 ${Math.round(y*12)}개월 만의 진단인데, 진단서에 <b>${c.ndY}년 전부터</b> 동일 증상으로 치료받아 왔다는 기록이 있어요 — 계약 전 치료 이력(고지의무 위반) 확인이 필요해 현장조사 대상이에요`}
-function lesClaim(L){const M=Math.random,lv=st.lv,sl=st.sil,sy=st.sty;let c=null;st.lv=L.lv;st.sil=!!L.sil;st.sty=null;st.lesHard=!!L.hard;try{for(let s=L.seed;s<L.seed+8000&&!c;s++){Math.random=rng(s*7919);const x=gen();if(x.covs.join()===L.k.join()&&x.ans.every((a,i)=>a.d===L.d[i])&&(!L.code||x.s.code===L.code)&&(!L.minDays||x.days>=L.minDays)&&(!L.f||L.f(x))){c=x;if(L.post){if(L.post.startsWith('fraud:'))c.fraud=L.post.slice(6);else if(L.post==='auto'){Object.assign(c,{car:true,autoPay:true,cgr:c.s.cg[1],role:'passenger',ctype:'c2c',acc:'택시 뒷좌석 탑승 중 앞차와 충돌',surch:false,surAmt:0,docsH:null});c.docs.carDoc=true;c.docs.surDoc=true;c.ans=c.covs.map(k=>judge(k,c));noticeSetup(c)}else ndForce(c,L.post==='decoy')}}}}finally{Math.random=M;st.lv=lv;st.sil=sl;st.sty=sy;st.lesHard=false}
+function lesClaim(L){const M=Math.random,lv=st.lv,sl=st.sil,sy=st.sty;let c=null;st.lv=L.lv;st.sil=!!L.sil;st.sty=null;st.lesHard=!!L.hard;try{for(let s=L.seed;s<L.seed+8000&&!c;s++){Math.random=rng(s*7919);const x=gen();if(x.covs.join()===L.k.join()&&x.ans.every((a,i)=>a.d===L.d[i])&&(!L.code||x.s.code===L.code)&&(!L.minDays||x.days>=L.minDays)&&(!L.f||L.f(x))){c=x;if(L.post){if(L.post==='auto'){Object.assign(c,{car:true,autoPay:true,cgr:c.s.cg[1],role:'passenger',ctype:'c2c',acc:'택시 뒷좌석 탑승 중 앞차와 충돌',surch:false,surAmt:0,docsH:null});c.docs.carDoc=true;c.docs.surDoc=true;c.ans=c.covs.map(k=>judge(k,c));noticeSetup(c)}}}}}finally{Math.random=M;st.lv=lv;st.sil=sl;st.sty=sy;st.lesHard=false}
   if(!c){st.lv=L.lv;try{c=gen()}finally{st.lv=lv}}return c}
 function lesPush(n){const c=LS.cs[n];if(!c||st.queue.some(x=>x.c===c))return;c._les=n;st.queue.push({id:c.regno,c,at:st.gm,done:false})}
-function lessonBegin(ch,skipGuide){const L=LESSONS[ch];st.sil=!!STORY[ch].pick;st.ai=null;st.vs=false;st.notice=true;TOTAL=L.specs.length;best=null;st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
+function lessonBegin(ch,skipGuide){const L=LESSONS[ch];st.sil=!!STORY[ch].pick;st.ai=null;st.vs=false;st.notice=true;TOTAL=L.specs.length;best=null;st.g={combo:0,maxC:0,perfect:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
   Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:30,lateN:0,cur:-1,lastQ:null,sched:[]});msgPlan();st.msgs=[];
   const cs=L.specs.map(lesClaim);
   LS={ch,cs,i:0,o:skipGuide?{wh:1}:{},time:!!L.time,arr:(skipGuide&&!L.time?cs.map((_,idx)=>[0,idx]):(L.arr||[[0,0]]).map(x=>x.slice()))};
@@ -3170,7 +3114,6 @@ function lesKit(){const K={},D=DESKQ();K.D=D;K.cs=LS.cs;
   K.fr=(c,tx)=>({sel:()=>!gpop.hidden?gpop:document.getElementById('go'),t:tx,done:()=>c.frP===c.fr&&gpop.hidden});
   K.calcB=i=>()=>!calc.hidden?calc:document.querySelector(`.slide.list [data-calc="${i}"]`);
   K.gp=(c,i,tx)=>({sel:()=>!gpop.hidden?gpop:document.querySelector(`.slide.list [data-gp="${i}"]`),t:tx,done:()=>gpop.hidden&&decOk(c,i)});
-  const xfS=id=>()=>{const e=document.getElementById(id);return e&&e.getClientRects().length?e:document.getElementById('xfer')};K.flagS=(c,tx)=>({sel:xfS('flag'),t:tx+'<br><small>(📤 <b>의뢰 · 이관</b> 버튼을 열면 있어요)</small>',done:()=>!!c.flag});K.invS=(c,tx)=>({sel:xfS('inv'),t:tx+'<br><small>(📤 <b>의뢰 · 이관</b> 버튼을 열면 있어요)</small>',done:()=>!!c.inv});
   K.review=(c,ok,ng)=>({when:()=>st.scr==='game'&&st.c===c&&K.dn(c)(),steps:()=>[K.res(()=>{const v=K.allOk(c)?ok:ng;return typeof v==='function'?v():v}),K.back(c,'목록으로 돌아가요.',c._les+1)]});
   K.goBack=()=>{const sl=document.getElementById('slides');if(!sl)return document.getElementById('back');const btns=[...sl.querySelectorAll('.go')];const v=btns.find(g=>{const r=g.getBoundingClientRect(),R=sl.getBoundingClientRect();return r.width>0&&r.left>=R.left-2&&r.right<=R.right+2});const g=v||document.getElementById('go')||btns[0];if(g){const R=sl.getBoundingClientRect(),r=g.getBoundingClientRect();if(r.bottom>R.bottom||r.top<R.top)g.scrollIntoView({block:'nearest'});return g}return document.getElementById('back')};
   K.back=(c,tx,n)=>({sel:K.goBack,free:true,t:(tx==='목록으로 돌아가요.'?'다 봤으면 아래 <b>[일정창으로 돌아가기 →]</b> 버튼을 눌러 목록으로 돌아가요.':tx==='좋아요. 목록으로 돌아가요.'?'좋아요. 아래 <b>[일정창으로 돌아가기 →]</b> 버튼을 눌러 목록으로 돌아가요.':tx),done:()=>st.scr==='inbox',after:()=>{st.gm+=35;if(n!=null)lesPush(n);if(st.scr==='inbox')inbox(true)}});
@@ -3470,30 +3413,22 @@ function lesBeats4(K){const [a,b,c,d,e]=K.cs,{inG,doc,nav,openDocs,closeDocs,row
   review(e,()=>`함정 또 피했네요! ${W(e,e.covs[0])}`,()=>`코드를 다시 봐요. ${W(e,e.covs[0])}`),
   K.quit('함정에 잘 안 걸리네요. <b>[업무 종료하기]</b>를 눌러요.',[])]}
 
-function lesBeats5(K){const [a,b,d,e,c,g]=K.cs,{inG,doc,nav,openDocs,closeDocs,row,stamp,res,back,open,review}=K,FW=x=>x.fraudW?`<br><small>${x.fraudW}</small>`:'';
+function lesBeats5(K){const [a,b,d,e,c,g]=K.cs,{inG,row,open,review}=K;
   return[
-  open(a,'오늘은 서류끼리 <b>대조</b>하는 날이에요. 첫 건 같이 봐요.'),
-  {when:inG(a),steps:()=>[
-    openDocs('<b>[📂 서류 보기]</b>를 눌러요.'),
-    doc('보험금 청구서',null,`청구서 <b>피보험자</b>는 <b>${a.who}</b>예요. 기억해 둬요.`),
-    nav('진단서','진단서로 넘겨요. {m}'),
-    doc('진단서',null,`진단서의 <b>환자 성명</b>을 봐요. 청구서랑… <b>다르죠</b>? 다른 사람 진단서를 붙였거나 고친 거예요.${FW(a)}`,'수상해요'),
-    closeDocs('서류를 닫아요.'),
-    K.flagS(a,'이럴 땐 담보를 심사하지 말고 <b>🚩 사기 조사 의뢰</b>를 눌러요.'),
-    stamp(a),res('사기 의심 건은 <b>의뢰한 것 자체</b>가 정답이에요. 보상조사팀이 확인해요.'),back(a,'목록으로 돌아가요.',1)]},
-  open(b,'두 번째 건. 이번엔 <b>병원 이름</b>을 서류마다 비교해 봐요.'),
-  {when:inG(b),steps:()=>[{sel:row(0),t:'진단서, 처방전 같은 서류마다 <b>병원 이름</b>이 다 같은지 봐요. 수상하면 <b>🚩 사기 조사 의뢰</b>, 정상이면 평소처럼 심사.',btn:'해 볼게요'}]},
-  review(b,()=>`잘 잡았어요!${FW(b)}`,()=>`병원 이름을 다시 봐요.${FW(b)}`),
+  open(a,'오늘은 지금까지 배운 걸 <b>점검</b>하는 날이에요. 첫 건 같이 봐요.'),
+  {when:inG(a),steps:()=>[{sel:row(0),t:'서류끼리 <b>이름·병원·날짜</b>가 맞는지 확인하고, 담보마다 지급·부지급을 정해요.',btn:'해 볼게요'}]},
+  review(a,'잘했어요!','서류와 증권을 다시 대조해 봐요.'),
+  open(b,'두 번째 건. 이번엔 <b>병원 이름</b>과 <b>진단코드</b>를 서류마다 비교해 봐요.'),
+  review(b,'잘했어요!','진단코드와 담보 지급기준을 다시 봐요.'),
   open(d,'세 번째 건. 이번엔 좀 교묘해요.'),
-  {when:inG(d),steps:()=>[{sel:row(0),t:'질병인데 <b>상해 담보</b>를 노리고 진단명을 <b>상해로 바꾸는</b> 경우가 있어요. 진단서 코드랑 다른 서류에 적힌 상병을 대조해 봐요.',btn:'해 볼게요'}]},
-  review(d,()=>`예리해요!${FW(d)}`,()=>`진단서 코드와 다른 서류의 상병을 비교해 봐요.${FW(d)}`),
+  review(d,'예리해요!','진단서 코드와 지급기준을 다시 비교해 봐요.'),
   open(e,'네 번째 건. 이번엔 <b>날짜</b>도 봐요.'),
-  review(e,()=>`잘했어요!${FW(e)}`,()=>`날짜를 손으로 고친 흔적이 있었어요.${FW(e)}`),
-  open(c,'여기부터 두 건은 <b>혼자</b>예요. 참고로 <b>정상 건을 의뢰하면 민원</b>이 들어와요.'),
-  review(c,'정상 건 맞아요! 수상한 게 없으면 평소처럼 심사하는 게 정답이에요.','이 건은 서류가 다 맞는 정상 건이었어요. 의심만으로 의뢰하면 안 돼요.'),
+  review(e,'잘했어요!','계약일과 진단일을 다시 확인해 봐요.'),
+  open(c,'여기부터 두 건은 <b>혼자</b>예요.'),
+  review(c,'맞아요!','서류가 가리키는 담보를 다시 확인해 봐요.'),
   open(g,'마지막 건! 혼자 해 봐요.'),
-  review(g,()=>`완벽해요!${FW(g)}`,()=>`서류끼리 다시 대조해 봐요.${FW(g)}`),
-  K.quit('오늘 사기 건 잘 잡았어요. <b>[업무 종료하기]</b>를 눌러요.',[])]}
+  review(g,'완벽해요!','서류끼리 다시 대조해 봐요.'),
+  K.quit('오늘 점검 끝! <b>[업무 종료하기]</b>를 눌러요.',[])]}
 
 function lesBeats6(K){const C=K.cs,{stamp}=K,done=n=>st.queue.filter(x=>x.done).length>=n,inb=()=>st.scr==='inbox'&&!st.inCall;
   return[
@@ -3540,26 +3475,18 @@ function lesBeats7(K){const [a,b,c,d,e,f]=K.cs,{inG,doc,nav,openDocs,closeDocs,r
   review(f,'좋아요! (운전자) 담보는 동승 중 사고도 지급, 할증지원금은 운전 중일 때만이죠.',()=>`다시 봐요: ${W(f,0)} / ${W(f,1)}`),
   K.quit('교통사고 건 마스터! <b>[업무 종료하기]</b>를 눌러요.',[])]}
 
-function lesBeats8(K){const [a,b,c,d,e]=K.cs,{inG,doc,nav,openDocs,closeDocs,row,stamp,res,back,open,review}=K,W=x=>x.ans[x.covs.indexOf('sil')].w;
+function lesBeats8(K){const [a,b,c,d,e]=K.cs,{inG,row,open,review}=K,W=x=>x.ans[x.covs.indexOf('sil')].w;
   return[
-  open(a,'오늘은 <b>고지의무</b>예요. 첫 건 같이 봐요.'),
-  {when:inG(a),steps:()=>[
-    openDocs('서류 열어요.'),
-    nav('보험증권','계약일부터. {m}'),
-    doc('보험증권',null,`계약일 <b>${fd(a.con)}</b>. 계약한 지 <b>${Math.max(1,Math.round((TODAY-a.con)/DAY/30))}개월</b>밖에 안 됐어요.`),
-    nav('진단서','진단서로 가요. {m}'),
-    doc('진단서',null,`진단서 소견을 봐요. <b>"${a.ndY}년 전부터 동일 증상으로 치료"</b>. 계약보다 <b>먼저</b> 아팠다는 거예요.<br><small>${a.ndW||''}</small>`,'계약 전부터!'),
-    closeDocs('서류를 닫아요.'),
-    K.invS(a,'가입할 때 이걸 알리지 않았을 수 있어요(고지의무 위반). 우리가 판단하지 말고 <b>🔎 현장조사 의뢰</b>를 눌러요.'),
-    stamp(a),res('현장조사 건은 <b>의뢰한 것 자체</b>가 정답이에요. 담보 줄에는 "현장조사 대상"이라고 나와요.'),back(a,'목록으로 돌아가요.',1)]},
-  open(b,'두 번째 건. 이번에도 치료 이력이 있어요.'),
-  {when:inG(b),steps:()=>[{sel:row(0),t:'진단서에 "○년 전부터 치료"가 있어도 그 시작이 <b>계약일보다 뒤</b>면? 계약 후에 생긴 병이라 <b>정상 건</b>이에요. 날짜를 계산해 봐요.',btn:'해 볼게요'}]},
-  review(b,'정답! 치료 시작이 계약보다 뒤라 정상 심사가 맞아요.','치료 시작이 계약일보다 뒤였어요. 이런 건은 현장조사 없이 그대로 심사해요.'),
+  open(a,'오늘은 <b>날짜 계산과 실손</b>이에요. 첫 건 같이 봐요.'),
+  {when:inG(a),steps:()=>[{sel:row(0),t:'증권의 <b>계약일</b>과 진단서의 <b>진단일</b>을 비교해요. 계약 후 90일 안이면 면책기간이에요.',btn:'해 볼게요'}]},
+  review(a,'정답이에요!','계약일과 진단일을 다시 계산해 봐요.'),
+  open(b,'두 번째 건. 이번에도 날짜를 봐요.'),
+  review(b,'정답!','날짜를 다시 계산해 봐요.'),
   open(c,'세 번째 건은 <b>4세대 실손</b>이에요.'),
   {when:inG(c),steps:()=>[{sel:K.row(c.covs.indexOf('sil')),t:'4세대는 <b>급여</b>와 <b>비급여</b>를 따로 계산해요. 급여는 max(20%, 공제), 비급여는 max(30%, 3만원)을 빼요. 🔍 표를 보면서 해요.',btn:'해 볼게요'}]},
   review(c,()=>`정확해요! ${W(c)}`,()=>`4세대 계산: ${W(c)}`),
   open(d,'이제 혼자 두 건!'),
-  review(d,()=>`잘 찾았어요!<br><small>${d.ndW||''}</small>`,()=>`진단서 소견을 다시 봐요.<br><small>${d.ndW||''}</small>`),
+  review(d,'잘 찾았어요!','진단서와 증권을 다시 봐요.'),
   open(e,'마지막 건. <b>3세대</b> 실손도 있어요.'),
   review(e,()=>`좋아요! ${W(e)}`,()=>`3세대 계산: ${W(e)}`),
   K.quit('날짜 계산 정확했어요. <b>[업무 종료하기]</b>를 눌러요.',[])]}
@@ -3567,9 +3494,9 @@ function lesBeats8(K){const [a,b,c,d,e]=K.cs,{inG,doc,nav,openDocs,closeDocs,row
 function lesBeats9(K){const C=K.cs,done=n=>st.queue.filter(x=>x.done).length>=n,inb=()=>st.scr==='inbox'&&!st.inCall,last=C[7];
   return[
   {when:()=>st.scr==='inbox',steps:()=>[
-    {sel:'.mrow',t:'마지막 시험이에요. 오늘은 제가 <b>거의 말 안 할게요</b>. 실손, 함정, 사기, 고지의무, 교통사고 전부 나와요.',btn:'네'},
+    {sel:'.mrow',t:'마지막 시험이에요. 오늘은 제가 <b>거의 말 안 할게요</b>. 실손, 함정, 면책기간, 교통사고 전부 나와요.',btn:'네'},
     {sel:'.qi:not(.dn)',t:'시간도 흘러요. 지금까지 배운 거 그대로! 시작해요.',btn:'시작'}]},
-  {when:()=>inb()&&done(2),steps:()=>{const it=st.queue.filter(x=>x.done&&!x.c.flag&&!x.c.inv)[0];return it?[
+  {when:()=>inb()&&done(2),steps:()=>{const it=st.queue.filter(x=>x.done)[0];return it?[
     {sel:'#msgc',pre:()=>{makeMsg({t:2,it});clearTimeout(st.mcT)},t:'쪽지가 왔네요. 이건 처음 보는 종류예요. 열어 봐요.',done:()=>!gmo.hidden},
     {sel:'#gmb',t:'<b>처리 결과 문의</b>예요. 내 결과를 확인하고, 맞았으면 <b>근거 안내</b>, 틀렸으면 <b>정정하겠다고</b> 회신해요. 지금 골라 봐요.',done:()=>st.curMsg&&st.curMsg.ans!=null}]:[]}},
   {when:()=>inb()&&last.call==null&&K.dn(last)(),steps:()=>[
@@ -3636,10 +3563,10 @@ const STORY=[
   out:[['kim','진단코드 첫 글자만 봐도 반은 풀리네요!'],['oh','다음 주부터는 함정 건도 섞어서 줄 거예요. 각오해요.']]},
  {t:'함정은 어디에나',d:'비슷해 보이지만 보장되지 않는 진단들.',les:true,lv:2,pick:false,vol:1,goal:{dn:5,acc:70},
   in:[['han','이제 많이 익숙해졌죠? 오늘부터는 간편 서류 말고 <b>실제 양식 서류</b>로 봐요. 칸이 많아 보여도 볼 곳은 똑같아요. 첫 건은 같이 볼게요.'],['han','그리고 보통 난이도예요. 오늘부턴 <b>함정 건</b>이 섞여요.'],['han','예를 들어 감기(J06.9)는 독감 치료비 대상이 아니고, 감염성 위장염(A09)은 11대 특정감염병이 아니에요.'],['han','이름이 비슷해 보여도 <b>진단코드</b>가 기준이에요. 애매하면 🔍를 눌러 대상 코드를 확인해요.'],['kim','면책기간도 봐야 하죠? 계약일부터 90일…'],['han','맞아요. 오늘 목표 <b>5건 이상, 정확도 70%</b>.']],
-  out:[['han','함정에 거의 안 걸렸네요. 감이 좋아요.'],['oh','그런데 요즘 서류가 좀 이상한 건들이 들어온다는 얘기가 있어요. 내일 얘기합시다.']]},
- {t:'수상한 진단서',d:'오늘 접수 건 중에 사기가 섞여 있다.',les:true,lv:2,pick:false,vol:2,fr:.3,goal:{dn:6,fraud:1},
-  in:[['oh','최근 우리 파트로 <b>조작된 서류</b>가 여러 건 들어왔어요.'],['han','진단서 이름이 청구서랑 다르거나, 병원 이름이 서류마다 다르거나, 날짜를 손으로 고친 흔적이 있거나…'],['han','질병인데 상해 담보를 타려고 <b>진단명을 상해로 바꾼</b> 경우도 있었어요. 다른 서류의 코드랑 꼭 대조해요.'],['han','수상하면 담보 심사 말고 <b>🚩 사기 조사 의뢰</b>. 대신 정상 건을 의뢰하면 민원 들어와요.'],['oh','오늘 목표는 <b>사기 1건 이상 적발</b>, 처리 6건 이상.']],
-  out:[['kim','진짜 이름이 다르더라고요! 소름…'],['oh','잘 잡았어요. 보상조사팀에서 고맙다고 연락 왔어요.'],['han','근데 다음 주가 월말이에요. 접수가 폭주할 거예요.']]},
+  out:[['han','함정에 거의 안 걸렸네요. 감이 좋아요.'],['oh','내일은 지금까지 배운 걸 한 번 점검해 봅시다.']]},
+ {t:'중간 점검',d:'지금까지 배운 걸 혼자서 확인하는 날.',les:true,lv:2,pick:false,vol:2,goal:{dn:6,acc:70},
+  in:[['oh','오늘은 지금까지 배운 걸 점검하는 날이에요.'],['han','서류끼리 이름이 다르거나, 병원 이름이 서류마다 다르거나, 날짜가 안 맞는지 꼼꼼히 대조해요.'],['han','진단서 코드와 증권의 담보, 그리고 계약일도 다시 확인하고요.'],['oh','오늘 목표는 <b>6건 이상, 정확도 70%</b>.']],
+  out:[['kim','대조하다 보니 눈이 아프네요…'],['oh','잘했어요.'],['han','근데 다음 주가 월말이에요. 접수가 폭주할 거예요.']]},
  {t:'월말 폭주',d:'쏟아지는 접수. 속도와 정확도를 동시에.',bg:{in:'rush',out:'night'},les:true,lv:2,pick:false,vol:3,goal:{dn:8,gr:'B'},
   in:[['na','월말. 일정창에 접수 알림이 끊이지 않는다.'],['oh','오늘은 많이 들어와요. 다 못 하더라도 <b>8건 이상</b>, 등급 <b>B 이상</b>은 해 줘요.'],['han','팁 하나. 대기 건이 쌓이면 <b>📥 다음 접수 미리 받기</b>로 당겨 와서 순서를 조절해요. 빠른 지급 요청 쪽지가 오면 그 건부터.'],['kim','오늘 점심은… 못 먹겠네요.']],
   out:[['han','살아남았네요! 월말을 버틴 신입은 처음 봐요.'],['oh','이 정도면 다음 달부터 어려운 건도 맡겨도 되겠어요.']]},
@@ -3654,12 +3581,12 @@ const STORY=[
   out:[['kim','큰 쪽을 뺀다… 4세대는 따로… 노트에 적어 놨어요.'],['han','잘했어요. 그런데 진짜 어려운 건 <b>비급여</b>예요.'],['oh','내일은 영수증 세부 항목을 한 줄씩 볼 거예요.']]},
  {t:'비급여의 함정',simple:1,d:'삭감, 3대 비급여, 특약, 자동차보험. 영수증을 한 줄씩 읽는다.',les:true,lv:1,pick:true,vol:1,goal:{dn:6,acc:70},
   in:[['oh','실손 민원의 절반은 <b>비급여</b>에서 나와요. 오늘은 그걸 잡을 거예요.'],['han','영수증 아래 <b>세부 항목</b>을 한 줄씩 봐요. 보상 안 되는 항목은 <b>삭감</b>, 도수치료·MRI·비급여 주사는 <b>3대 비급여</b>라 따로 계산해요.'],['han','그리고 <b>증권의 특약</b>. 3세대 3종 특약, 4세대 비급여 특약이 없으면 그 부분은 0원이에요.'],['kim','교통사고 병원비도 실손으로 청구하던데요?'],['han','좋은 질문! 오늘 직접 보여 줄게요. 목표 <b>6건 이상, 정확도 70%</b>.']],
-  out:[['kim','영수증이 이렇게 길었나… 한 줄 한 줄이 다 돈이네요.'],['han','이 정도면 실손은 어디 내놔도 돼요.'],['oh','마지막으로 하나 더 배울 게 있어요. 고지의무.']]},
- {t:'계약 전의 기록',d:'계약 직후 진단. 진단서 속 과거 치료 이력을 찾아라.',les:true,lv:3,pick:true,vol:2,nd:.3,goal:{gr:'B',nd:1},
-  in:[['oh','계약한 지 얼마 안 돼서 큰 진단이 나오는 건, 가입 전부터 아팠던 경우가 있어요.'],['han','진단서 소견에 <b>"○년 전부터 동일 증상으로 치료"</b> 같은 문구가 있으면, 그게 <b>계약일보다 앞서는지</b> 계산해요.'],['han','앞서면 우리가 판단하지 말고 <b>🔎 현장조사 의뢰</b>. 계약 후에 시작된 치료면 정상 건이라 그냥 심사하고요.'],['kim','계약이 6년 전인데 3년 전부터 치료면… 정상 건이네요.'],['han','정답! 오늘은 실손도 섞여요. 목표 <b>현장조사 1건 이상 적중</b>, 등급 <b>B 이상</b>.']],
+  out:[['kim','영수증이 이렇게 길었나… 한 줄 한 줄이 다 돈이네요.'],['han','이 정도면 실손은 어디 내놔도 돼요.'],['oh','마지막으로 하나 더 배울 게 있어요. 날짜 계산이에요.']]},
+ {t:'날짜 계산',d:'계약일과 진단일, 면책기간. 날짜를 정확히 계산한다.',les:true,lv:3,pick:true,vol:2,goal:{gr:'B'},
+  in:[['oh','계약한 지 얼마 안 돼서 큰 진단이 나오는 건, 날짜를 꼼꼼히 봐야 해요.'],['han','증권의 <b>계약일</b>과 진단서의 <b>진단일</b>을 비교해요. 계약 전이면 <b>계약 전 발생</b>, 계약 후 90일 안이면 <b>면책기간</b>이에요.'],['kim','계약이 6년 전이면 면책기간이랑은 상관없겠네요.'],['han','정답! 오늘은 실손도 섞여요. 목표 등급 <b>B 이상</b>.']],
   out:[['han','날짜 계산 정확했어요. 이건 베테랑들도 자주 놓치는 거예요.'],['oh','이제 마지막 시험만 남았어요.'],['kim','…시험이요?']]},
  {t:'에이스의 조건',d:'최고 난이도. 모든 걸 걸고 A등급에 도전.',bg:{out:'party'},les:true,lv:4,pick:true,vol:3,goal:{gr:'A'},
-  in:[['oh','오늘은 매우 어려움이에요. 실손, 함정, 사기, 현장조사 건 전부 나와요.'],['oh','<b>A등급 이상</b>이면 정식으로 우리 파트 에이스로 인정할게요.'],['han','지금까지 배운 거 그대로 하면 돼요. 서류 확인, 원인 구분, 함정, 사기, 고지의무.'],['kim','같이 입사한 사람이 에이스가 되는 건가… 응원할게요!'],['han','긴장 풀어요. 처음엔 다 어려웠잖아요.']],
+  in:[['oh','오늘은 매우 어려움이에요. 실손, 함정, 면책기간, 교통사고 건 전부 나와요.'],['oh','<b>A등급 이상</b>이면 정식으로 우리 파트 에이스로 인정할게요.'],['han','지금까지 배운 거 그대로 하면 돼요. 서류 확인, 원인 구분, 함정, 날짜 계산.'],['kim','같이 입사한 사람이 에이스가 되는 건가… 응원할게요!'],['han','긴장 풀어요. 처음엔 다 어려웠잖아요.']],
   out:[['oh','축하해요. 오늘부로 간편심사파트 <b>에이스 심사자</b>입니다.'],['han','제 사수 노릇은 여기까지네요. 이젠 후배 가르칠 차례예요!'],['kim','저도 금방 따라갈게요!'],['na','🎓 튜토리얼 모드 완료! 이제 <b>샌드박스 모드</b>에서 혼자 또는 AI와 대결하며 실력을 뽐내 보세요.']]}
 ];
 /* ===== 시나리오 모드: 출근해서 번 돈으로 햄스터·콩벌레와 20일 생존 ===== */
@@ -4347,7 +4274,7 @@ function ham3D(o,X,Y,Z,a,pose,t,sc,M){M=M||HMORPH[0];sc=(sc||1)*(M.sz||1);const 
 const HMORPH=[{n:'정글리안 노멀',sp:'드워프',r:0,b:'#8f8578',w:'#efe8dc',e:'#1d1a17',pat:'stripe',s:'#4a4440',sz:.78},{n:'정글리안 펄',sp:'드워프',r:1,b:'#ece8e1',w:'#ffffff',e:'#1d1a17',pat:'stripe',s:'#a29a90',sz:.78},{n:'정글리안 사파이어',sp:'드워프',r:2,b:'#8fa3b8',w:'#eef2f6',e:'#1d1a17',pat:'stripe',s:'#5d6f86',sz:.78},{n:'정글리안 푸딩',sp:'드워프',r:1,b:'#f0c060',w:'#fff8e6',e:'#1d1a17',pat:'stripe',s:'#c99a4a',sz:.78},{n:'로보로브스키',sp:'드워프',r:2,b:'#d9b57e',w:'#fffaf0',e:'#1d1a17',pat:'robo',sz:.66},
   {n:'골든 노멀',sp:'골든',r:0,b:'#e08a00',w:'#fff8e6',e:'#1d1a17',pat:'plain',sz:1},{n:'골든 크림',sp:'골든',r:0,b:'#f2cf8e',w:'#fff8e6',e:'#1d1a17',pat:'plain',sz:1},{n:'골든 밴디드',sp:'골든',r:1,b:'#e08a00',w:'#fff8e6',e:'#1d1a17',pat:'band',sz:1},{n:'골든 장모 크림',sp:'골든',r:1,b:'#f2cf8e',w:'#fff8e6',e:'#1d1a17',pat:'plain',sz:1,long:1},{n:'골든 장모 블랙',sp:'골든',r:2,b:'#4a4440',w:'#e9e4da',e:'#1d1a17',pat:'plain',sz:1,long:1}];
 const HRAR=['보통','조금 희귀','희귀 ✨'],HRW=[14,8,3];
-const HPDESC=[[0,'근무 시간 +10% 더 (1마리당)','쳇바퀴·우다다·구르기를 좋아하고 친구를 쫓아다녀요'],[1,'경고를 넘긴 오심 감봉 1회 면제 (1마리당)','식빵 자세·배 뒤집기·낮잠을 좋아하고 친구와 붙어 자요'],[2,'위조 서류를 열면 수상하게 쳐다보며 힌트를 줘요','집에 숨거나 두 발로 서서 경계하고, 투닥거리면 도망가요'],[3,'사료값 +1,000원 · 밤마다 30% 확률로 씨앗을 숨겨 다음 날 사료 1마리분 무료','밥그릇 앞에 자주 가고 땅을 파며, 친구와 같이 먹어요']];
+const HPDESC=[[0,'근무 시간 +10% 더 (1마리당)','쳇바퀴·우다다·구르기를 좋아하고 친구를 쫓아다녀요'],[1,'경고를 넘긴 오심 감봉 1회 면제 (1마리당)','식빵 자세·배 뒤집기·낮잠을 좋아하고 친구와 붙어 자요'],[2,'근무 시간 +5% 더 (1마리당) · 조심성이 많아 서류를 꼼꼼히 봐요','집에 숨거나 두 발로 서서 경계하고, 투닥거리면 도망가요'],[3,'사료값 +1,000원 · 밤마다 30% 확률로 씨앗을 숨겨 다음 날 사료 1마리분 무료','밥그릇 앞에 자주 가고 땅을 파며, 친구와 같이 먹어요']];
 const HPERS=[{n:'활발',ic:'⚡',sp:1.3},{n:'느긋',ic:'😪',sp:.7},{n:'겁쟁이',ic:'🫣',sp:1.1},{n:'먹보',ic:'🍙',sp:1}];
 const HNAMES=['콩이','보리','두부','모찌','호떡','감자','쿠키','라떼','밤톨','찹쌀','도토리','깨비','망고','율무'];
 const HAM_BUY=30000,HAM_MAX=3,nGa=n=>n+jo(n,'이가','가'),nWa=n=>n+jo(n,'과','와'),nRul=n=>n+jo(n,'을','를');
@@ -4361,8 +4288,8 @@ const hamAlive=S=>S.hams.filter(h=>!h.gone);
 function scnHamAgg(S){const A=hamAlive(S);return{hu:S.cage.hu,di:S.cage.di,sick:A.some(h=>h.sick),gone:A.length===0,n:A.length,A}}
 const hamTag=h=>`${HMORPH[h.m].n}${HMORPH[h.m].r===2?'✨':''} · ${HPERS[h.p].ic}${HPERS[h.p].n}`;
 const hamOK=(h,C)=>!h.gone&&!h.sick&&!C.hu&&C.di<3;
-function hamBoost(S){const C=S.cage,G=S.hams.filter(h=>hamOK(h,C)),cnt=p=>G.filter(h=>HPERS[h.p].n===p).length;return{n:G.length,t:1+.1*G.length+.1*cnt('활발'),free:G.length?1:0,waive:cnt('느긋'),shy:G.filter(h=>HPERS[h.p].n==='겁쟁이').map(h=>h.nm),glut:S.hams.filter(h=>!h.gone&&HPERS[h.p].n==='먹보').length}}
-function hamBoostTxt(B){if(!B.n)return'건강하고 배부른 햄스터가 없어서 오늘은 응원 효과가 없어요.';const L=[`근무 시간 +${Math.round((B.t-1)*100)}%`,'오심 경고 1장 더'];if(B.waive)L.push(`감봉 ${B.waive}회 면제`);if(B.shy.length)L.push('🫣 사기 서류 눈치채기');return L.join(' · ')}
+function hamBoost(S){const C=S.cage,G=S.hams.filter(h=>hamOK(h,C)),cnt=p=>G.filter(h=>HPERS[h.p].n===p).length;return{n:G.length,t:1+.1*G.length+.1*cnt('활발')+.05*cnt('겁쟁이'),free:G.length?1:0,waive:cnt('느긋'),glut:S.hams.filter(h=>!h.gone&&HPERS[h.p].n==='먹보').length}}
+function hamBoostTxt(B){if(!B.n)return'건강하고 배부른 햄스터가 없어서 오늘은 응원 효과가 없어요.';const L=[`근무 시간 +${Math.round((B.t-1)*100)}%`,'오심 경고 1장 더'];if(B.waive)L.push(`감봉 ${B.waive}회 면제`);return L.join(' · ')}
 /* --- 케이지 클로즈업 --- */
 const HPM={활발:{wheel:1.7,zoom:3,roll:1.5,loaf:.4,house:.6},느긋:{wheel:.5,house:1.6,loaf:2.5,belly:2,zoom:.2,roll:.8},겁쟁이:{house:2.2,climb:.5,zoom:.6,stand:1.5},먹보:{eat:2.6,dig:1.3}};
 function hamInit(S){const A=hamAlive(S),C=S.cage;
@@ -4544,7 +4471,7 @@ function scnHub(){storyPrep();if(!scnHub.keep)rmPopX();document.body.classList.r
    <div class="hbft"><button class="wzb" id="hbRule" aria-expanded="false">ⓘ 규칙</button><button class="wzb" id="scnRst">${st.rstArm?'한 번 더 누르면 초기화':'처음부터 다시'}</button></div></div><div class="hbd" id="hbrd" hidden></div></section>`;pxText(app);scnRoomMount(S);scnDexDraw();hubFit();if(!st.hdexKeep)window.scrollTo({top:0});st.hdexKeep=0}
 function hubFit(){const cv=document.querySelector('.hubc #scrc');if(!cv)return;cv.style.height='';const cur=cv.offsetHeight,ex=innerHeight-document.documentElement.scrollHeight,w=cv.parentElement.clientWidth-6,mx=Math.min(300,w*164/200);cv.style.height=Math.round(innerWidth>=1000?mx:Math.max(130,Math.min(mx,cur+ex-4)))+'px';cv.style.width='auto'}
 addEventListener('resize',()=>{if(document.querySelector('.hubc'))hubFit()});
-function scnRuleHTML(S){const RK=S.rank&&S.day>10;return`<p class="scrule">정확하게 처리한 건마다 <b>${RK?'3,000':'2,500'}원</b>, 기본급 <b>12,000원</b>${RK?' + 선임 수당 <b>3,000원</b>':''}${S.quitD&&S.day>S.quitD?' + 인력 공백 수당 <b>2,000원</b>':''}. 오심은 하루 3건까지 경고, 넘기면 건당 감봉 — <b>1~10일차 3,000원 · 11~15일차 5,000원 · 16~20일차 7,000원</b> (오늘 ${f(scnPenU(S.day))}원). 월세는 매일 <b>${f(scnRent(S))}원</b>, 3일 밀리면 쫓겨나요.${scnDif(S).pen>1?' <b>빡빡 난이도라 감봉이 2배</b>예요.':''}</p><p class="scrule">📋 <b>10일차 승진 심사</b>: 그때까지 정확도 85% 이상이면 선임 (수당 +3,000원 · 건당 +500원 · 감봉 +1,000원). 👑 <b>7·17일차 보스 건</b>: 완벽 처리 +10,000원. 🌙 <b>19일차</b>: 미처리 0건이면 +5,000원. 📨 실수는 며칠 뒤 <b>후일담</b>으로 돌아와요 (과대지급 환수·과소지급 민원 −1,000~3,000원).</p><p class="gmd">방 안 물건을 눌러 보세요: 📅 달력 · 🚪 우편함 · 🖥 상점 · 🛏 침대 · 🪟 창문 · 🧊 냉장고 · 가구 ${SHOP.filter(x=>(S.furn||{})[x[0]]).length}/${SHOP.length}개</p>`}
+function scnRuleHTML(S){const RK=S.rank&&S.day>10;return`<p class="scrule">정확하게 처리한 건마다 <b>${RK?'3,000':'2,500'}원</b>, 기본급 <b>12,000원</b>${RK?' + 선임 수당 <b>3,000원</b>':''}${S.quitD&&S.day>S.quitD?' + 인력 공백 수당 <b>2,000원</b>':''}. 오심은 하루 3건까지 경고, 넘기면 건당 감봉 — <b>1~10일차 3,000원 · 11~15일차 5,000원 · 16~20일차 7,000원</b> (오늘 ${f(scnPenU(S.day))}원). 월세는 매일 <b>${f(scnRent(S))}원</b>, 3일 밀리면 쫓겨나요.${scnDif(S).pen>1?' <b>빡빡 난이도라 감봉이 2배</b>예요.':''}</p><p class="scrule">📋 <b>10일차 승진 심사</b>: 그때까지 정확도 85% 이상이면 선임 (수당 +3,000원 · 건당 +500원 · 감봉 +1,000원). 👑 <b>7·17일차 보스 건</b>: 완벽 처리 +10,000원. 🌙 <b>19일차</b>: 18:00 전에 모두 처리하면 +5,000원. 접수를 다 처리해야 퇴근할 수 있어요. 📨 실수는 며칠 뒤 <b>후일담</b>으로 돌아와요 (과대지급 환수·과소지급 민원 −1,000~3,000원).</p><p class="gmd">방 안 물건을 눌러 보세요: 📅 달력 · 🚪 우편함 · 🖥 상점 · 🛏 침대 · 🪟 창문 · 🧊 냉장고 · 가구 ${SHOP.filter(x=>(S.furn||{})[x[0]]).length}/${SHOP.length}개</p>`}
 function hamDexDraw(cv,i,t){const o=PXG(cv),W=cv.width,H=cv.height,A=(W/2-HOX)/HKK,B=(H*.74-HOY)/(HKK/2);o.g.clearRect(0,0,W,H);for(let x=-9;x<=9;x++)for(let y=-2;y<=2;y++)if((x/9.5)**2+(y/2.4)**2<=1)o.p(W/2+x,H*.74+y+1,'rgba(40,30,20,.16)');ham3D(o,(A+B)/2,(B-A)/2,0,t*.6,'sit',t,1.05,cv.dataset.lk?Object.assign({},HMORPH[i],{b:'#8c8273',w:'#8c8273',e:'#8c8273',pk:'#8c8273',s:'#8c8273',pat:'plain'}):HMORPH[i])}
 function scnDexDraw(){clearInterval(IT.dexT);const cs=[...document.querySelectorAll('canvas[data-idx],canvas[data-dex],canvas[data-spx]')];if(cs.length){let t=0;const dr=()=>{t+=.12;cs.forEach(c=>{if(!document.body.contains(c))return;if(c.dataset.spx)spDexDraw(c,c.dataset.spx,t,!!c.dataset.lk);else if(c.dataset.idx!=null)isoDexDraw(c,+c.dataset.idx,t+ +c.dataset.idx,!!c.dataset.lk);else hamDexDraw(c,+c.dataset.dex,t+ +c.dataset.dex*.7)});if(!cs.some(c=>document.body.contains(c)))clearInterval(IT.dexT)};dr();IT.dexT=setInterval(dr,120)}}
 /* ===== PC 편의: 단축키 · 증권 나란히 · 담보 설명 펼침 · 접수 레일 ===== */
@@ -4565,7 +4492,7 @@ function pcRail(){let r=document.getElementById('pcrail');const on=WIDEQ()&&st.s
   if(!r){r=document.createElement('nav');r.id='pcrail';r.className='pcrail';r.setAttribute('aria-label','접수 목록');document.body.appendChild(r)}
   r.innerHTML=`<button class="pcr-b" data-pcr="back">← 일정 <kbd>Esc</kbd></button><button class="pcr-b" data-pcr="mbox">📩 쪽지함${mU?` <b>${mU}</b>`:''}</button><div class="pcr-h">접수 목록 · 대기 ${Q.filter(([x])=>!x.done).length}건</div>${Q.map(([it,i])=>`<button class="pcr-q${i===st.cur?' on':''}${it.done?' dn':''}" data-pcr="q" data-qi="${i}" ${i===st.cur?'aria-current="true"':''}><b>${it.c.who}</b><small>${it.done?'✓ 완료':i===st.cur?'심사 중':'대기'}</small></button>`).join('')}`}
 function pcHelp(){let h=document.getElementById('pckh');const on=DESKQ()&&st.scr==='game'&&!st.tut;if(!on){if(h)h.hidden=true;return}
-  if(!h){document.body.insertAdjacentHTML('beforeend','<div id="pckh" class="pckh"><button class="pckb" id="pckb" aria-expanded="false">⌨️ 단축키 <kbd>?</kbd></button><div class="pckl" id="pckl" hidden><b>키보드 단축키</b><dl><dt>1 ~ 9</dt><dd>서류 바로 열기</dd><dt>← →</dt><dd>이전 · 다음 서류</dd><dt>↑ ↓</dt><dd>담보 고르기</dd><dt>Z</dt><dd>부지급 (왼쪽 버튼)</dd><dt>X</dt><dd>지급 (오른쪽 버튼 · 일수 선택 열기)</dd><dt>I</dt><dd>담보 지급기준 펼치기</dd><dt>F</dt><dd>사기 조사 의뢰</dd><dt>Enter</dt><dd>심사 완료 · 도장 찍기</dd><dt>Esc</dt><dd>일정으로 돌아가기</dd><dt>S</dt><dd>증권 나란히 보기 켜기/끄기</dd></dl></div></div>');h=document.getElementById('pckh')}
+  if(!h){document.body.insertAdjacentHTML('beforeend','<div id="pckh" class="pckh"><button class="pckb" id="pckb" aria-expanded="false">⌨️ 단축키 <kbd>?</kbd></button><div class="pckl" id="pckl" hidden><b>키보드 단축키</b><dl><dt>1 ~ 9</dt><dd>서류 바로 열기</dd><dt>← →</dt><dd>이전 · 다음 서류</dd><dt>↑ ↓</dt><dd>담보 고르기</dd><dt>Z</dt><dd>부지급 (왼쪽 버튼)</dd><dt>X</dt><dd>지급 (오른쪽 버튼 · 일수 선택 열기)</dd><dt>I</dt><dd>담보 지급기준 펼치기</dd><dt>Enter</dt><dd>심사 완료 · 도장 찍기</dd><dt>Esc</dt><dd>일정으로 돌아가기</dd><dt>S</dt><dd>증권 나란히 보기 켜기/끄기</dd></dl></div></div>');h=document.getElementById('pckh')}
   h.hidden=false;document.getElementById('pckl').hidden=!PC.help;document.getElementById('pckb').setAttribute('aria-expanded',PC.help)}
 function pcSplitBtn(){if(!WIDEQ()||document.getElementById('pcsb'))return;const ft=document.querySelector('.folder .ftitle');if(ft)ft.insertAdjacentHTML('beforeend',`<button class="pcsb" id="pcsb" aria-pressed="${PC.split}" title="단축키 S">📑 증권 나란히 보기</button>`)}
 function pcPost(){if(st.scr!=='game')return;pcSplitBtn();pcSplit();pcSel();pcInf();pcRail();pcHelp()}
@@ -4586,14 +4513,13 @@ document.addEventListener('keydown',e=>{if(!DESKQ()||st.scr!=='game'||!st.c||st.
   else if(c==='ArrowUp'||c==='ArrowDown'){PC.ks+=c==='ArrowUp'?-1:1;pcSel();const r=R();r&&r.scrollIntoView({block:'nearest',behavior:'smooth'})}
   else if(c==='KeyZ'||c==='KeyX'){const r=R();if(!r||st.done){done=false}else{const sg=[...r.querySelectorAll('.seg button:not([disabled])')];if(sg.length)sg[c==='KeyZ'?0:sg.length-1].click();else if(r.querySelector('.silin')){const sv=r.querySelector('.silv');if(c==='KeyZ'){if(sv&&sv.dataset.calc!==undefined){st.c.pick[+sv.dataset.calc]=0;render(false)}}else sv?.click()}else r.querySelector('.selb')?.click()}}
   else if(c==='KeyI'){const r=R(),b=r&&r.querySelector('[data-info]');if(b)b.click()}
-  else if(c==='KeyF'){document.getElementById('flag')?.click()}
   else if(c==='KeyS'){document.getElementById('pcsb')?.click()}
   else if(e.key==='Enter'){if(t&&t.tagName==='BUTTON'&&t.dataset.i===undefined&&!t.classList.contains('file')){done=false}else document.getElementById('go')?.click()}
   else if(e.key==='Escape'){if(PC.help){PC.help=false;pcHelp()}else if(PC.inf){PC.inf=null;pcInf()}else document.getElementById('back')?.click()}
   else done=false;if(done)e.preventDefault()});
 addEventListener('resize',()=>{if(st.scr==='game'&&st.c){PC.rs='';pcPost()}else pcRail()});
 /* ===== 시나리오 이벤트 ===== */
-const EVN={audit:'🔍 감사 주간',rule:'📜 신규 지침 시행일',fraud:'🚨 보험사기 경보',mentor:'🐣 신입 사수',cmp:'😤 민원 고객',favor:'🤝 동료 부탁',hosp:'🏥 병원 서류 정정'};
+const EVN={audit:'🔍 감사 주간',rule:'📜 신규 지침 시행일',mentor:'🐣 신입 사수',cmp:'😤 민원 고객',favor:'🤝 동료 부탁',hosp:'🏥 병원 서류 정정'};
 const EVJR=[['KTAS <b>4등급</b> 응급실 내원인데 응급실내원비를 <b>응급 10만원</b>으로 지급했어요.',0,'KTAS 4~5등급은 비응급 2만원이에요.'],['KTAS <b>2등급</b> 응급실 내원이라 <b>응급 10만원</b> 지급했어요.',1,'1~2등급은 응급 10만원이 맞아요.'],['1인실에 <b>10일</b> 입원하셔서 1인실 입원일당 <b>10일치 50만원</b> 지급했어요.',0,'1인실 입원일당은 입원 1회당 최대 7일이라 35만원이에요.'],['2인실 <b>5일</b> 입원이라 2~3인실 입원일당 <b>5일치 10만원</b> 지급했어요.',1,'1일 2만원 × 5일, 맞아요.'],['치아파절(S02.5)인데 <b>골절진단비(치아파절 제외)</b> 30만원 지급했어요.',0,'치아파절 제외 담보라 S02.5는 보장하지 않아요.'],['물리치료를 <b>14회</b> 받으셔서 상해재활물리치료비 <b>14만원</b> 지급했어요.',0,'1일 1회 · 최대 10회라 10만원이에요.'],['<b>5일</b> 입원이라 입원일당(4일 이상) <b>2일치 4만원</b> 지급했어요.',1,'3일 초과 일수 2일 × 2만원, 맞아요.'],['감기(J06.9)로 독감(인플루엔자) 치료비 20만원 지급했어요.',0,'J06 감기는 인플루엔자(J09~J11)가 아니에요.'],['<b>표재성 2도</b> 화상이라 화상진단비 30만원 지급했어요.',0,'심재성 2도 이상만 보장해요.'],['입원 기간 중에 받은 외래 진료도 <b>질병통원일당</b>으로 지급했어요.',0,'입원 기간 중 통원은 통원일당에서 빼요.'],['KTAS <b>1등급</b>이라 응급 10만원, 같은 날 상해통원일당 2만원도 지급했어요.',1,'응급실 내원과 통원일당은 각각 지급해요.']];
 const EVHS=[['통풍진단비','M10.07 특발성 통풍, 발목 및 발','M10.97 상세불명의 통풍, 발목 및 발',1],['통풍진단비','M10.07 특발성 통풍, 발목 및 발','M25.57 발목 및 발의 관절통',0],['요로결석진단비','N20.0 신장의 결석','N20.1 요관의 결석',1],['요로결석진단비','N20.0 신장의 결석','N39.0 요로감염',0],['엘보우(상과염)진단비','M77.1 외측상과염','M77.0 내측상과염',1],['엘보우(상과염)진단비','M77.1 외측상과염','M25.52 팔꿈치 관절통',0],['대상포진진단비','B02.9 합병증 없는 대상포진','B02.2 기타 신경계통 침범을 동반한 대상포진',1],['대상포진진단비','B02.9 합병증 없는 대상포진','B00.9 상세불명의 헤르페스바이러스 감염',0]];
 const ESCP=[[5.6,10.4],[8.6,6.4],[4.4,3.2],[10.8,10.2],[2.2,5.6]];
@@ -4617,9 +4543,7 @@ const scnEv=S=>{const e=(S.evp||{})[S.day]||null;return e&&e.k==='fraud'?null:e}
 function evMsg(o){const m=Object.assign({t:'ev',at:st.gm,read:false},o);st.msgAll.push(m);st.mq=[m];st.msgN++;sfx('ding');msgCard();clearTimeout(st.mcT);st.mcT=setTimeout(()=>{st.mq=[];msgCard()},8000);if(st.scr==='inbox')inbox(true)}
 const affAmt=d=>d>=300000?3000:d>=100000?2000:1000;
 function evAft(a){const W=`<b>${a.who}</b> 고객님${a.id?` (접수 ${a.id}${a.cn?' · '+a.cn:''})`:''}`,P=affAmt(a.diff||0);const T={over:['준법감시팀','💸 과대지급 환수 요청',`며칠 전 ${W} 건이 정답보다 <b>${f(a.diff)}원 많이</b> 지급됐어요. 환수 안내가 나갔고 고객님이 많이 당황하셨대요.<br>이번 건은 <b>${f(P)}원 감봉</b>이에요.`,'💸 과대지급 환수 (후일담)',-P],
-    under:['고객센터','📞 "보험금이 덜 나왔어요" 민원',`${W}이 보험금이 <b>${f(a.diff)}원 덜</b> 나왔다고 민원을 넣으셨어요. 추가 지급으로 마무리했지만 처리 지연 민원이라 <b>${f(P)}원 감봉</b>이에요.`,'📞 과소지급 민원 (후일담)',-P],
-    fmiss:['SIU(보험사기조사팀)','🚨 놓친 사기 건 적발',`지난번 <b>${a.who}</b> 고객 건, 서류 위조였어요. 다른 건을 조사하다가 저희가 찾아냈어요. 이미 지급된 돈은 환수 중이에요.<br>다음엔 서류끼리 꼭 대조해 주세요. <b>3,000원 감봉</b>이에요.`,'🚨 놓친 사기 건 (후일담)',-3000],
-    fcat:['관할 경찰서 수사과','👮 수사 협조 감사',`안녕하세요, 수사과입니다. 조사 의뢰해 주신 <b>${a.who}</b> 건이 계기가 돼서 <b>보험사기 일당</b>을 검거했습니다. 협조에 깊이 감사드립니다.<br>회사에서도 <b>포상금 3,000원</b>이 나왔어요!`,'👮 사기 검거 포상 (후일담)',3000]}[a.k];
+    under:['고객센터','📞 "보험금이 덜 나왔어요" 민원',`${W}이 보험금이 <b>${f(a.diff)}원 덜</b> 나왔다고 민원을 넣으셨어요. 추가 지급으로 마무리했지만 처리 지연 민원이라 <b>${f(P)}원 감봉</b>이에요.`,'📞 과소지급 민원 (후일담)',-P]}[a.k];
   if(!T)return;evMsg({kind:'aft',from:T[0],title:T[1],text:T[2],lb:T[3],amt:T[4]})}
 function evJr(n){const nm=n||pick(SN)+pick(GN),q=pick(EVJR),o=[['네, 맞게 처리했어요. 잘했어요!',!!q[1]],['아니에요, 틀렸어요. 다시 처리해 주세요.',!q[1]]];evMsg({kind:'jr',from:`신입 ${nm}`,title:'🐣 신입 검토 요청',text:`선배님, 신입 ${nm}입니다! 방금 처리한 건인데 맞는지 봐 주세요 🙏<br>${q[0]}`,opts:o,why:q[2]})}
 function evHosp(){const q=pick(EVHS),who=pick(SN)+pick(GN),o=[['정정된 코드도 보장 대상이라 지급 결과를 그대로 유지합니다.',!!q[3]],['보장 대상이 아니게 됐으니 환수 절차를 진행합니다.',!q[3]],['이미 지급이 끝난 건이라 다시 볼 수 없습니다.',false]].sort(()=>Math.random()-.5);
@@ -4641,7 +4565,6 @@ function scnEvStart(S){const E=scnEv(S),M=[];st.evc={ok:0,bad:0};st.cmpIt=null;s
   const lead=`보상심사팀 ${pick(SN)}${pick(GN)} 팀장`;
   if(E.k==='audit'&&E.i===0)M.push([3,()=>evMsg({from:lead,title:'🔍 감사 주간 시작',text:'팀장입니다. 오늘부터 <b>3일간 본사 감사</b>가 있어요.<br>이 기간엔 경고를 넘긴 오심 감봉이 <b>2배</b>예요. 3일 동안 감봉 없이 버티면 <b>감사 통과 보너스</b>가 나와요!'})]);
   if(E.k==='rule'){M.push([2,()=>evMsg({from:lead,title:'📜 신규 지침 시행',text:E.r==='ktas3'?'팀장입니다. <b>오늘 접수 건부터</b> 금감원 권고로 지침이 바뀌었어요.<br>응급실내원비: <b>KTAS 3등급은 응급증상이 없어도 응급(10만원)</b>으로 인정해요. 서류에 적힌 예전 기준 말고 이 공지대로 처리하세요!':'팀장입니다. <b>오늘 접수 건부터</b> 지침이 바뀌었어요.<br>화상진단비: <b>표재성 2도 화상도 지급</b>해요. 서류에 적힌 예전 기준 말고 이 공지대로 처리하세요!'})])}
-  if(E.k==='fraud'){M.push([3,()=>evMsg({from:lead,title:'🚨 보험사기 경보',text:'팀장입니다. <b>조직적인 서류 위조</b> 제보가 들어왔어요.<br>오늘은 위조 서류가 평소보다 훨씬 많을 거예요. 꼼꼼히 보고 <b>잡아내는 건마다 +3,000원</b> 포상이에요.'})])}
   if(E.k==='mentor'){M.push([2,()=>evMsg({from:lead,title:'🐣 신입 사수 지정',text:'팀장입니다. 오늘 들어온 신입들 사수 좀 맡아 줘요.<br>신입들이 쪽지로 검토를 부탁할 거예요. <b>정확히 봐 주면 건당 +2,000원</b>이에요.'})]);[R(60,180),R(200,330),R(350,470)].forEach(t=>M.push([t,evJr]))}
   if(E.k==='cmp')M.push([3,()=>evMsg({from:lead,title:'😤 민원 주의보',text:'팀장입니다. 오늘 <b>민원이 잦은 고객</b> 건이 섞여 있대요.<br>부지급 안내를 받으면 몇 번이고 다시 전화할 거예요. 잘 응대하면 <b>통화마다 +2,000원</b>, 놓치거나 잘못 응대하면 <b>−2,000원</b>이에요.'})]);
   if(E.k==='hosp')M.push([R(120,420),evHosp]);
@@ -4659,7 +4582,7 @@ function scnEvCard(S){const E=scnEv(S),L=[];
   if(S.gameW===S.day)L.push('<div class="scev"><b>🎮 어젯밤 게임</b>스트레스가 풀렸어요. 오늘은 오심 경고 1장을 더 봐줘요.</div>');
   if(S.petPlay===S.day&&spOf(S))L.push('<div class="scev"><b>🐾 어젯밤 놀이</b>특수 동물이 응원해 줘요. 오늘 <b>근무 시간 +5%</b>.</div>');
   if(S.hang===S.day)L.push('<div class="scev"><b>🍻 어제 회식</b>오늘은 근무 시간이 조금 짧아요. 대신 팀장님이 경고 1장을 봐줘요.</div>');
-  if(E){const t={audit:`감사 ${E.i+1}/3일차 · 경고 넘긴 오심 감봉이 <b>2배</b>예요.${E.i===2?' 오늘까지 감봉 없이 버티면 보너스!':''}`,rule:'오늘부터 바뀐 지침이 있어요. 출근하면 <b>팀장님 공지 쪽지</b>를 꼭 읽어요.',fraud:'위조 서류가 평소보다 <b>훨씬 많아요</b>. 잡아낼 때마다 +3,000원.',mentor:'신입들이 쪽지로 검토를 부탁해요. 정확히 봐 주면 건당 +2,000원.',cmp:'자꾸 다시 전화하는 고객이 있어요. 통화마다 ±2,000원.',hosp:'병원에서 연락이 올 수도 있어요.',favor:''}[E.k];
+  if(E){const t={audit:`감사 ${E.i+1}/3일차 · 경고 넘긴 오심 감봉이 <b>2배</b>예요.${E.i===2?' 오늘까지 감봉 없이 버티면 보너스!':''}`,rule:'오늘부터 바뀐 지침이 있어요. 출근하면 <b>팀장님 공지 쪽지</b>를 꼭 읽어요.',mentor:'신입들이 쪽지로 검토를 부탁해요. 정확히 봐 주면 건당 +2,000원.',cmp:'자꾸 다시 전화하는 고객이 있어요. 통화마다 ±2,000원.',hosp:'병원에서 연락이 올 수도 있어요.',favor:''}[E.k];
     if(E.k==='favor'){const nm=E.nm||(E.nm=pick(SN)+pick(GN));L.push(`<div class="scev"><b>🤝 동료 부탁</b>${nm} 님: "오늘 제 건 <b>2개만</b> 대신 해 줄 수 있어요? 다음에 접수 몰리는 날 제가 2건 가져갈게요!"<div class="evb"><button data-evf="1" aria-pressed="${E.a===1}">👍 수락 (오늘 +2건)</button><button data-evf="0" aria-pressed="${E.a===0}">🙅 거절</button></div></div>`)}
     else L.push(`<div class="scev"><b>${EVN[E.k]}</b>${t}</div>`)}
   if(S.favor&&scnVol(S,S.day).w==='busy')L.push('<div class="scev"><b>🤝 동료가 갚아요</b>지난번 부탁 들어준 동료가 오늘 <b>2건</b>을 가져가요.</div>');
@@ -4681,28 +4604,27 @@ function scnGo(){const S=scnS();if(S.esc&&hamAlive(S).length){toast('🐹 햄스
   if(hamAlive(S).length&&S.cage.hu)st.scnBoost=Object.assign({},st.scnBoost,{t:(st.scnBoost.t||1)*.95});
   {const F=S.furn||{};let m=condMul(condOf(S));if(F.coffee)m*=upgV(S,'coffee',1);if(F.tunnel&&hamAlive(S).some(h=>hamOK(h,S.cage)))m*=1.05;if(S.hamPlay===S.day&&hamAlive(S).length)m*=1.05;if(S.petPlay===S.day&&spOf(S))m*=1.05;if(S.jobT===S.day)m*=.95;if(scnE0(S)==='coffee')m*=1.05;if(S.wheelB===S.day&&hamAlive(S).length)m*=1.1;if(S.ferMis===S.day&&spOn(S,'ferret'))m*=.95;st.scnBoost=Object.assign({},st.scnBoost,{t:(st.scnBoost.t||1)*m});st.silChk=+((S.furn||{}).silc||0)>=3?2:0;st.scnHint=(S.hint||0)+(S.cert?1:0);S.hint=0;if(S.cert)st.scnBoost=Object.assign({},st.scnBoost,{waive:(st.scnBoost.waive||0)+1});if(spOn(S,'hog'))st.scnBoost=Object.assign({},st.scnBoost,{free:(st.scnBoost.free||0)+1})}
   if(S.guilt>0){st.scnBoost=Object.assign({},st.scnBoost,{t:(st.scnBoost.t||1)*.9,free:(st.scnBoost.free||0)-1});S.guilt--}
-  const E=scnEv(S);st.scnEvK=E?E.k:null;{const V=scnVol(S,S.day);let n=V.lo+Math.floor(Math.random()*(V.hi-V.lo+1));if(E&&E.k==='favor'&&E.a===1){n+=2;S.favor=(S.favor||0)+1}if(S.favor&&V.w==='busy'){n=Math.max(1,n-2);S.favor--}st.scnCnt=n}st.scnRule=E&&E.k==='rule'?E.r:null;st.scnFr=E&&E.k==='fraud'?.3:null;st.scnRun=true;st.wBoss=(S.day===7||S.day===17)?1:0;st.sty=null;st.vs=false;st.chR=null;st.lv=scnLv(S.day);st.pick=scnSil(S.day);st.vol=0;beginDay();st.wnMode=`시나리오 ${S.day}일차`;scnEvStart(S);if(S.mom){const nm=S.mom;S.mom=null;st.evm.push({at:R(70,160),fn:()=>evMsg({kind:'mom',from:'엄마',title:'📱 엄마',text:`${nm} 잘 지내고 있어~ 해바라기씨 주니까 엄청 잘 먹더라 🐹<br>근데 너는 괜찮니? 요즘 많이 바빠? 밥은 챙겨 먹고 다니고?`,opts:[['응 괜찮아~ 요즘 일이 좀 많았어. 고마워 엄마.',true],['미안해… 잘 못 챙겨서. 주말에 보러 갈게!',true]],why:'엄마: "그래, 너무 무리하지 말고. 힘들면 언제든 전화해 ❤️" — 마음이 조금 가벼워졌어요. (걱정 하루 줄어듦)'})});st.evm.sort((a,b)=>a.at-b.at)}}
+  const E=scnEv(S);st.scnEvK=E?E.k:null;{const V=scnVol(S,S.day);let n=V.lo+Math.floor(Math.random()*(V.hi-V.lo+1));if(E&&E.k==='favor'&&E.a===1){n+=2;S.favor=(S.favor||0)+1}if(S.favor&&V.w==='busy'){n=Math.max(1,n-2);S.favor--}st.scnCnt=n}st.scnRule=E&&E.k==='rule'?E.r:null;st.scnRun=true;st.wBoss=(S.day===7||S.day===17)?1:0;st.sty=null;st.vs=false;st.chR=null;st.lv=scnLv(S.day);st.pick=scnSil(S.day);st.vol=0;beginDay();st.wnMode=`시나리오 ${S.day}일차`;scnEvStart(S);if(S.mom){const nm=S.mom;S.mom=null;st.evm.push({at:R(70,160),fn:()=>evMsg({kind:'mom',from:'엄마',title:'📱 엄마',text:`${nm} 잘 지내고 있어~ 해바라기씨 주니까 엄청 잘 먹더라 🐹<br>근데 너는 괜찮니? 요즘 많이 바빠? 밥은 챙겨 먹고 다니고?`,opts:[['응 괜찮아~ 요즘 일이 좀 많았어. 고마워 엄마.',true],['미안해… 잘 못 챙겨서. 주말에 보러 갈게!',true]],why:'엄마: "그래, 너무 무리하지 말고. 힘들면 언제든 전화해 ❤️" — 마음이 조금 가벼워졌어요. (걱정 하루 줄어듦)'})});st.evm.sort((a,b)=>a.at-b.at)}}
 function scnEndHook(){if(!st.scnRun)return'';st.scnRun=false;const S=scnS(),mine=st.queue.filter(x=>x.done&&x.by!=='ai'&&!x.ai),ok=mine.filter(x=>x.right===x.items).length,bad=mine.length-ok,un=st.queue.filter(x=>!x.done&&!x.ai).length,B=st.scnBoost||{free:0,waive:0},warn=Math.max(0,bad-3-B.free),wv=Math.min(warn,B.waive),base=12000,perf=ok*2500,E=scnEv(S),aud=E&&E.k==='audit',RK=S.rank&&S.day>10,pen=(warn-wv)*(scnPenU(S.day)+(RK?1000:0))*(aud?2:1)*scnDif(S).pen,ex=[],MA=st.msgAll||[];
   if(S.quitD&&S.day>S.quitD)ex.push(['👥 인력 공백 수당',2000]);
   if(RK){ex.push(['👔 선임 직급 수당',3000]);if(ok)ex.push([`👔 선임 성과 가산 (${ok}건 × 500원)`,ok*500])}
   {const Bs=mine.find(x=>x.c.boss);if(Bs)ex.push(Bs.right===Bs.items?['👑 주간 보스 건 완벽 처리',10000]:['👑 주간 보스 건 (아쉽게 놓침)',0])}
   MA.filter(m=>m.kind==='aft').forEach(m=>ex.push([m.lb,m.amt]));
-  if(S.day===19)ex.push(un?[`🌙 마감 전야 (미처리 ${un}건 남음)`,0]:['🌙 마감 전야 미처리 0건',5000]);
-  if(S.day<SCN_DAYS){const plain=c=>!c.flag&&!c.inv&&!c.xfr&&!isBig(c)&&!c.fraud&&!c.nd,tot=c=>c.ans.reduce((a,x,i)=>a+(c.covs[i]==='pay'?0:x.amt||0),0),C=[];
-    mine.forEach(x=>{const c=x.c;if(c.fraud&&!c.flag){if(Math.random()<.7)C.push({k:'fmiss',who:c.who})}else if(c.fraud&&c.flag){if(Math.random()<.5)C.push({k:'fcat',who:c.who})}else if(plain(c)&&!c.fr&&x.right!==x.items&&Math.random()<.85){const d=sumPick(c)-tot(c),cn=((x.err&&x.err.rows)||[]).map(r=>r.n).filter(Boolean).slice(0,2).join('·'),idn=x.id;if(d>0)C.push({k:'over',who:c.who,diff:d,id:idn,cn});else if(d<0)C.push({k:'under',who:c.who,diff:-d,id:idn,cn})}});
+  if(S.day===19)ex.push(st.otDay?['🌙 마감 전야 (18:00를 넘겨 퇴근)',0]:['🌙 마감 전야 18:00 전에 모두 처리',5000]);
+  if(S.day<SCN_DAYS){const tot=c=>c.ans.reduce((a,x,i)=>a+(c.covs[i]==='pay'?0:x.amt||0),0),C=[];
+    mine.forEach(x=>{const c=x.c;if(!c.fr&&x.right!==x.items&&Math.random()<.85){const d=sumPick(c)-tot(c),cn=((x.err&&x.err.rows)||[]).map(r=>r.n).filter(Boolean).slice(0,2).join('·'),idn=x.id;if(d>0)C.push({k:'over',who:c.who,diff:d,id:idn,cn});else if(d<0)C.push({k:'under',who:c.who,diff:-d,id:idn,cn})}});
     const A=S.aft||(S.aft=[]);C.sort(()=>Math.random()-.5).slice(0,3).forEach(a=>{a.d=Math.min(SCN_DAYS,S.day+2+Math.floor(Math.random()*2));A.push(a)});S.aft=A.slice(-8)}
   if(aud){S.audP=(E.i===0?0:S.audP||0)+(warn-wv);if(E.i===2&&!S.audP){ex.push(['🔍 감사 통과 보너스',15000]);unlock('auditOk')}}
-  if(E&&E.k==='fraud'){const n=mine.filter(x=>x.c.flag&&x.c.fraud).length;if(n)ex.push([`🚨 사기 적발 포상 ${n}건`,n*3000])}
   {const J=MA.filter(m=>m.kind==='jr'&&m.ans!=null&&m.opts[m.ans][1]).length;if(J)ex.push([`🐣 신입 검토 ${J}건`,J*2000])}
   MA.filter(m=>m.kind==='quiz'&&m.ans!=null&&m.opts[m.ans][1]).forEach(()=>ex.push(['📋 선배 퀴즈 정답',2000]));
   MA.filter(m=>m.kind==='recl'&&m.ans!=null).forEach(m=>ex.push(m.opts[m.ans][1]?['🔁 재청구 바르게 처리',2000]:['🔁 재청구 잘못 처리',-2000]));
   MA.filter(m=>m.kind==='reclx').forEach(()=>ex.push(['🔁 잘못 처리한 건 재청구 민원',-3000]));
-  {const RL=S.recl||(S.recl=[]);mine.filter(x=>x.c.fr&&!x.c.flag&&!x.c.inv&&!x.c.fraud&&!x.c.xfr&&!isBig(x.c)).sort(()=>Math.random()-.5).slice(0,2).forEach(x=>RL.push({d:S.day+2+Math.floor(Math.random()*2),who:x.c.who,fr:x.c.fr,ok:x.right===x.items,pn:x.c.pn||'청구하신 보험금'}));S.recl=RL.filter(r=>r.d>S.day).slice(-6)}
+  {const RL=S.recl||(S.recl=[]);mine.filter(x=>x.c.fr).sort(()=>Math.random()-.5).slice(0,2).forEach(x=>RL.push({d:S.day+2+Math.floor(Math.random()*2),who:x.c.who,fr:x.c.fr,ok:x.right===x.items,pn:x.c.pn||'청구하신 보험금'}));S.recl=RL.filter(r=>r.d>S.day).slice(-6)}
   MA.filter(m=>m.kind==='hosp'&&m.ans!=null).forEach(m=>ex.push(m.opts[m.ans][1]?['🏥 진단서 정정 바르게 처리',3000]:['🏥 진단서 정정 잘못 처리',-3000]));
   if(E&&E.k==='cmp'&&st.evc&&(st.evc.ok||st.evc.bad))ex.push([`😤 민원 응대 (잘함 ${st.evc.ok} · 못함 ${st.evc.bad})`,(st.evc.ok-st.evc.bad)*2000]);
   S.mo=S.mo||{ok:0,bad:0};S.mo.ok+=ok;S.mo.bad+=bad;if(S.day===10||S.day===SCN_DAYS){const t=S.mo.ok+S.mo.bad,acc=t?S.mo.ok/t:0;ex.push([`💰 월 성과급 (정확도 ${Math.round(acc*100)}%)`,Math.round(Math.max(0,(acc-.7)/.3)*30)*1000]);S.mo={ok:0,bad:0}}
   if(S.hamLost)ex.push([`🏡 본가 햄스터 사료비 송금 (${S.hamLost}마리)`,-3000*S.hamLost]);
-  {const T=S.st||(S.st={});T.ok=(T.ok||0)+ok;T.bad=(T.bad||0)+bad;T.pen=(T.pen||0)+pen;T.fr=(T.fr||0)+mine.filter(x=>x.c.flag&&x.c.fraud).length;T.frBad=(T.frBad||0)+mine.filter(x=>x.c.flag&&!x.c.fraud).length;
+  {const T=S.st||(S.st={});T.ok=(T.ok||0)+ok;T.bad=(T.bad||0)+bad;T.pen=(T.pen||0)+pen;
     if(aud&&E.i===2&&!S.audP)T.aud=1;MA.filter(m=>m.kind==='jr'&&m.ans!=null).forEach(m=>{m.opts[m.ans][1]?T.jrOk=(T.jrOk||0)+1:T.jrBad=(T.jrBad||0)+1});if(E&&E.k==='cmp'&&st.evc){T.cmpOk=(T.cmpOk||0)+st.evc.ok;T.cmpBad=(T.cmpBad||0)+st.evc.bad}}
   if(S.day===10&&S.rank==null){const T=S.st,t=(T.ok||0)+(T.bad||0),a=t?T.ok/t:0;S.promoA=Math.round(a*100);if(a>=.85){S.rank=1;ex.push(['🎉 선임 승진 축하금',10000])}else S.rank=0}
   {const O=st.errO||0,U=st.errU||0,Lw=O+U*.5;
@@ -4854,7 +4776,7 @@ function scnEndCalc(S){const T=S.st||{},I=S.iso,tot=(T.ok||0)+(T.bad||0),acc=tot
   let h=null;const rare=S.hams.filter(x=>HMORPH[x.m].r===2).length;if(A.length>=HAM_MAX&&!S.hamLost)h='fam';else if(rare>=2)h='rare';else if((S.hamLost||0)>=2)h='home';else if(T.mom)h='mom';else if(S.hams.length===1&&A.length===1)h='solo';
   let i=null;if(I.sold>=60000)i='farm';else if((T.br||[]).length>=10)i='brd';else if(sp>=15)i='col';else if(isoTotal(I)===0)i='empty';else if(I.tubs.length===1&&I.tubs[0].t===22)i='one';
   const pe=S.pet?(S.pet.gone?'lost':S.pet.k):null;S.endR={c,h,i,pe,acc:Math.round(acc*100),rare,sp};const D=CR.endDex||(CR.endDex=[]);['c:'+c,h&&'h:'+h,i&&'i:'+i,pe&&'p:'+pe].filter(Boolean).forEach(k=>{if(!D.includes(k))D.push(k)});if(h==='fam')unlock('hamFam');if(S.end==='done'){unlock('scnClear');const dv=S.dif==null?1:S.dif;if(S.money>=[300000,200000,150000][dv])unlock(['save0','save1','save2'][dv])}if(c==='king')unlock('scnKing');if(I.sold>=60000)unlock('isoFarm');saveCR()}
-function endFill(t,S){const T=S.st||{},R=S.endR||{},A=hamAlive(S);return t.replace('{fr}',T.fr||0).replace('{acc}',R.acc||0).replace('{pen}',f(T.pen||0)).replace('{rare}',R.rare||0).replace('{lost}',S.hamLost||0).replace('{nm}',A[0]?nWa(A[0].nm):'').replace('{sold}',f(S.iso.sold)).replace('{br}',(T.br||[]).length).replace('{sp}',R.sp||0)}
+function endFill(t,S){const T=S.st||{},R=S.endR||{},A=hamAlive(S);return t.replace('{acc}',R.acc||0).replace('{pen}',f(T.pen||0)).replace('{rare}',R.rare||0).replace('{lost}',S.hamLost||0).replace('{nm}',A[0]?nWa(A[0].nm):'').replace('{sold}',f(S.iso.sold)).replace('{br}',(T.br||[]).length).replace('{sp}',R.sp||0)}
 function endDexHTML(){const D=CR.endDex||[],sec=(t,L,p)=>`<h4 class="igh">${t} <small>${L.filter(x=>D.includes(p+x[0])).length}/${L.length}</small></h4><ul class="covl hpl">${L.map(x=>{const g=D.includes(p+x[0]);return`<li class="${g?'':'eno'}"><b>${g?x[1]:'🔒 ???'}</b><span class="endq">🎯 조건: ${x[3]}</span>${g?`<span>${x[2].replace(/<[^>]+>/g,'').replace(/\{[a-z]+\}/g,'…')}</span>`:''}</li>`}).join('')}</ul>`;
   return`<p class="gmd">시나리오를 끝까지 하면 <b>직장 엔딩</b> 하나와 <b>햄스터·콩벌레 후일담</b>이 나와요. 특수 동물을 들였다면 <b>특수 동물 후일담</b>도 나와요. 조건이 여러 개 맞으면 <b>위에 있는 엔딩이 먼저</b> 나와요.</p>`+sec('🏢 직장 엔딩',ENDC,'c:')+sec('🐹 햄스터 후일담',ENDH,'h:')+sec('🪲 콩벌레 후일담',ENDI,'i:')+sec('🐾 특수 동물 후일담',ENDP,'p:')}
 
@@ -4893,8 +4815,8 @@ function scnPick(){storyPrep();document.body.classList.remove('scene');st.scr='s
 
 const GRK={S:4,A:3,B:2,C:1,D:0};
 function storyDone(){const D=CR.story||(CR.story={});if(CR.stv!==3){let o=D;if(CR.stv!==2){const n={};Object.keys(o).forEach(k=>{n[+k>=5?+k+2:k]=o[k]});o=n}const M={4:8,5:9,6:10,7:4,8:5,9:6,10:7},n={};Object.keys(o).forEach(k=>{n[M[k]||k]=o[k]});CR.story=n;CR.stv=3;saveCR()}return CR.story}
-function storyGoalTxt(g){const L=[];if(g.dn)L.push(`${g.dn}건 이상 처리`);if(g.acc)L.push(`정확도 ${g.acc}%`);if(g.gr)L.push(`${g.gr}등급 이상`);if(g.fraud)L.push(`사기 ${g.fraud}건 적발`);if(g.nd)L.push(`현장조사 ${g.nd}건 적중`);return L.join(' · ')}
-function storyCheck(g,acc,dn,gr){const R=[];if(g.dn)R.push([`${g.dn}건 이상 처리`,dn>=g.dn,`${dn}건`]);if(g.acc)R.push([`정확도 ${g.acc}% 이상`,acc>=g.acc,`${acc}%`]);if(g.gr)R.push([`${g.gr}등급 이상`,GRK[gr]>=GRK[g.gr],`${gr}등급`]);if(g.fraud)R.push([`사기 ${g.fraud}건 이상 적발`,st.g.fraud>=g.fraud,`${st.g.fraud}건`]);if(g.nd)R.push([`현장조사 ${g.nd}건 이상 적중`,(st.g.nd||0)>=g.nd,`${st.g.nd||0}건`]);return R}
+function storyGoalTxt(g){const L=[];if(g.dn)L.push(`${g.dn}건 이상 처리`);if(g.acc)L.push(`정확도 ${g.acc}%`);if(g.gr)L.push(`${g.gr}등급 이상`);return L.join(' · ')}
+function storyCheck(g,acc,dn,gr){const R=[];if(g.dn)R.push([`${g.dn}건 이상 처리`,dn>=g.dn,`${dn}건`]);if(g.acc)R.push([`정확도 ${g.acc}% 이상`,acc>=g.acc,`${acc}%`]);if(g.gr)R.push([`${g.gr}등급 이상`,GRK[gr]>=GRK[g.gr],`${gr}등급`]);return R}
 function storyPrep(){if(st.scr!=='start'&&st.scr!=='scene'){start()}document.body.classList.remove('ingame','app','endm');document.body.classList.add('startm','subm')}
 const STORY_OPEN=false;/* true로 바꾸면 모든 장 열림(테스트용) */
 function storyMap(){storyPrep();document.body.classList.remove('scene');st.scr='start';const D=storyDone(),n=Object.keys(D).length,T=CR.stTried||{},skipOn=CR.stSkip!==false,anyTried=Object.keys(T).length>0||n>0;
@@ -4915,7 +4837,7 @@ function dayEnd(acc,un,dn){const n=st.queue.filter(x=>x.by!=='ai'&&!x.ai).length
   if(gr==='S'||gr==='A')mProg('gradeA');
   if(dn>0)unlock('first');if(gr==='S')unlock('s');if(CR.days>=10)unlock('days10');if(dn>0&&!st.chR){CR.lvs=CR.lvs||[];if(!CR.lvs.includes(st.lv))CR.lvs.push(st.lv);if(CR.lvs.length>=5)unlock('allLv')}if(dn>=5&&acc===100&&un===0)unlock('flawless');if(st.vol===4&&un===0&&dn>0)unlock('rush');if(st.lv===4&&(gr==='S'||gr==='A'))unlock('hard');
   const r1=rankOf(CR.xp);if(r1>=3)unlock('promo');if(r1>=RANKS.length-1)unlock('rankMax');
-  let ch=null,chF=false;if(st.chR&&dn<3){st.chR=null;chF=true}if(st.chR){const d=today(),row=st.queue.map(it=>!it.done?'⬛':it.c.flag&&it.c.fraud?'🚩':it.c.inv&&it.c.nd?'🔎':it.c.xfr&&isBig(it.c)?'🏢':it.right===it.items?'🟦':'🟧').join('');
+  let ch=null,chF=false;if(st.chR&&dn<3){st.chR=null;chF=true}if(st.chR){const d=today(),row=st.queue.map(it=>!it.done?'⬛':it.right===it.items?'🟦':'🟧').join('');
     const prev=CR.ch[d];ch={score:st.score,gr,acc,maxC:st.g.maxC,dn,n,row};if(!prev||st.score>prev.score)CR.ch[d]=ch;sbSubmit(d,CR.ch[d]).then(ok=>{if(ok)toast('🌐 온라인 순위에 기록했어요');else if(!CR.nick)toast('🏆 챌린지 창에서 닉네임을 정하면 온라인 순위에 올라가요')});unlock('ch');st.chR=null}
   saveCR();const nx=RANKS[r1+1],xpPct=nx?Math.round((CR.xp-RANKS[r1][1])/(nx[1]-RANKS[r1][1])*100):100;
   const ms=missions(),nA=st.newAch||[],wn=wrongNote();
@@ -4933,13 +4855,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 function wrongNote(){const out=[];if(!st.queue.some(it=>it.done))return'';
   const DL=(c,i,v,isAns)=>{const k=c.covs[i],C=COV[k],a=c.ans[i];if(k==='sil')return isAns?(a.amt?f(a.amt)+'원':'부지급'):f(c.pick[i]||0)+'원';if(isDay(k)){const n=isAns?aDays(c,i):dGet(c,i);return n?n+dUnit(k)+' '+won(n*C.amt):'부지급'}const L=C.carG?CGL:C.grade?GRL:C.opts||['부지급','','지급'];return(L[v]||'미선택')+(isAns&&a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):'')};
   st.queue.forEach(it=>{if(!it.done||it.by==='ai')return;const c=it.c,E=[];
-    if(c.flag&&!c.fraud)E.push(['🚩 사기 조사 의뢰','정상 청구였어요 — 서류끼리 이름·병원·날짜가 모두 일치']);
-    if(c.inv&&!c.nd)E.push(['🔎 현장조사 의뢰',c.ndDecoy?`치료 시작(약 ${c.ndY}년 전)이 계약일(${fd(c.con)}) 이후라 고지 대상이 아니에요`:'계약 전 치료 이력이 없는 정상 청구였어요']);
-    if(c.fraud&&!c.flag)E.push(['🚨 놓친 사기',c.fraudW||'']);
-    if(c.nd&&!c.inv)E.push(['🔎 놓친 현장조사 건',c.ndW||'']);
-    if(c.xfr&&!isBig(c))E.push(['🏢 표준부서 이관',`간편심사로 처리할 수 있는 건이었어요 — 지급액 합계 ${won(bigT(c))} (200만원 이하)`]);
-    if(isBig(c)&&!c.xfr)E.push(['🏢 놓친 이관 건',`<b>${bigTxt(c)}</b> — 모든 담보 지급액 합계가 200만원을 넘으면 표준부서로 이관해요`]);
-    if(!c.flag&&!c.inv&&!c.nd&&!c.xfr&&!isBig(c)){const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&sumPick(c)===0;
+    {const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&sumPick(c)===0;
       c.covs.forEach((k,i)=>{if((i===pI&&pSkip)||okP(c,i))return;E.push([COV[k].n,`내 결정 <s>${DL(c,i,c.pick[i],0)}</s> → 정답 <b>${DL(c,i,c.ans[i].d,1)}</b><br><small>${c.ans[i].w}</small>`])});
       if(st.notice&&c.fr&&sumPick(c)===0&&c.frP!==c.fr)E.push(['부지급 사유',`정답 <b>${RS[c.fr]}</b>`])}
     if(E.length&&!st.queue._wn&&!st.sty&&!st.tut)(st._wnNew=st._wnNew||[]).push({t:Date.now(),m:st.wnMode||(st.chR?'데일리 챌린지':st.vs?'AI 대결':'샌드박스'),who:c.who,code:c.s.code,nm:short(c.s),E});
