@@ -4615,8 +4615,9 @@ function scnEvFix(S){if(!S.evp){const E=scnEvPlan(S.busy||[]);S.evp=E.P;S.evn=E.
   if(S.quitD==null){const b=Math.max((S.day||1)+1,4);S.quitD=b<=14?b+Math.floor(Math.random()*3):0;if(S.quitD===7||S.quitD===17)S.quitD++;S.quitN=pick(SN)+pick(GN);S.jrD=S.quitD?S.quitD+2:0;if(S.jrD===7||S.jrD===17)S.jrD++;S.jrN=pick(SN)+pick(GN)}return S}
 const scnEv=S=>(S.evp||{})[S.day]||null;
 function evMsg(o){const m=Object.assign({t:'ev',at:st.gm,read:false},o);st.msgAll.push(m);st.mq=[m];st.msgN++;sfx('ding');msgCard();clearTimeout(st.mcT);st.mcT=setTimeout(()=>{st.mq=[];msgCard()},8000);if(st.scr==='inbox')inbox(true)}
-function evAft(a){const T={over:['준법감시팀','💸 과대지급 환수 요청',`며칠 전 <b>${a.who}</b> 고객님 건이 정답보다 <b>${f(a.diff)}원 많이</b> 지급됐어요. 환수 안내가 나갔고 고객님이 많이 당황하셨대요.<br>이번 건은 <b>2,000원 감봉</b>이에요.`,'💸 과대지급 환수 (후일담)',-2000],
-    under:['고객센터','📞 "보험금이 덜 나왔어요" 민원',`<b>${a.who}</b> 고객님이 보험금이 <b>${f(a.diff)}원 덜</b> 나왔다고 민원을 넣으셨어요. 추가 지급으로 마무리했지만 처리 지연 민원이라 <b>2,000원 감봉</b>이에요.`,'📞 과소지급 민원 (후일담)',-2000],
+const affAmt=d=>d>=300000?3000:d>=100000?2000:1000;
+function evAft(a){const W=`<b>${a.who}</b> 고객님${a.id?` (접수 ${a.id}${a.cn?' · '+a.cn:''})`:''}`,P=affAmt(a.diff||0);const T={over:['준법감시팀','💸 과대지급 환수 요청',`며칠 전 ${W} 건이 정답보다 <b>${f(a.diff)}원 많이</b> 지급됐어요. 환수 안내가 나갔고 고객님이 많이 당황하셨대요.<br>이번 건은 <b>${f(P)}원 감봉</b>이에요.`,'💸 과대지급 환수 (후일담)',-P],
+    under:['고객센터','📞 "보험금이 덜 나왔어요" 민원',`${W}이 보험금이 <b>${f(a.diff)}원 덜</b> 나왔다고 민원을 넣으셨어요. 추가 지급으로 마무리했지만 처리 지연 민원이라 <b>${f(P)}원 감봉</b>이에요.`,'📞 과소지급 민원 (후일담)',-P],
     fmiss:['SIU(보험사기조사팀)','🚨 놓친 사기 건 적발',`지난번 <b>${a.who}</b> 고객 건, 서류 위조였어요. 다른 건을 조사하다가 저희가 찾아냈어요. 이미 지급된 돈은 환수 중이에요.<br>다음엔 서류끼리 꼭 대조해 주세요. <b>3,000원 감봉</b>이에요.`,'🚨 놓친 사기 건 (후일담)',-3000],
     fcat:['관할 경찰서 수사과','👮 수사 협조 감사',`안녕하세요, 수사과입니다. 조사 의뢰해 주신 <b>${a.who}</b> 건이 계기가 돼서 <b>보험사기 일당</b>을 검거했습니다. 협조에 깊이 감사드립니다.<br>회사에서도 <b>포상금 3,000원</b>이 나왔어요!`,'👮 사기 검거 포상 (후일담)',3000]}[a.k];
   if(!T)return;evMsg({kind:'aft',from:T[0],title:T[1],text:T[2],lb:T[3],amt:T[4]})}
@@ -4688,8 +4689,8 @@ function scnEndHook(){if(!st.scnRun)return'';st.scnRun=false;const S=scnS(),mine
   MA.filter(m=>m.kind==='aft').forEach(m=>ex.push([m.lb,m.amt]));
   if(S.day===19)ex.push(un?[`🌙 마감 전야 (미처리 ${un}건 남음)`,0]:['🌙 마감 전야 미처리 0건',5000]);
   if(S.day<SCN_DAYS){const plain=c=>!c.flag&&!c.inv&&!c.xfr&&!isBig(c)&&!c.fraud&&!c.nd,tot=c=>c.ans.reduce((a,x,i)=>a+(c.covs[i]==='pay'?0:x.amt||0),0),C=[];
-    mine.forEach(x=>{const c=x.c;if(c.fraud&&!c.flag){if(Math.random()<.7)C.push({k:'fmiss',who:c.who})}else if(c.fraud&&c.flag){if(Math.random()<.5)C.push({k:'fcat',who:c.who})}else if(plain(c)&&!c.fr&&x.right!==x.items&&Math.random()<.6){const d=sumPick(c)-tot(c);if(d>0)C.push({k:'over',who:c.who,diff:d});else if(d<0)C.push({k:'under',who:c.who,diff:-d})}});
-    const A=S.aft||(S.aft=[]);C.sort(()=>Math.random()-.5).slice(0,2).forEach(a=>{a.d=Math.min(SCN_DAYS,S.day+2+Math.floor(Math.random()*2));A.push(a)});S.aft=A.slice(-6)}
+    mine.forEach(x=>{const c=x.c;if(c.fraud&&!c.flag){if(Math.random()<.7)C.push({k:'fmiss',who:c.who})}else if(c.fraud&&c.flag){if(Math.random()<.5)C.push({k:'fcat',who:c.who})}else if(plain(c)&&!c.fr&&x.right!==x.items&&Math.random()<.85){const d=sumPick(c)-tot(c),cn=((x.err&&x.err.rows)||[]).map(r=>r.n).filter(Boolean).slice(0,2).join('·'),idn=x.id;if(d>0)C.push({k:'over',who:c.who,diff:d,id:idn,cn});else if(d<0)C.push({k:'under',who:c.who,diff:-d,id:idn,cn})}});
+    const A=S.aft||(S.aft=[]);C.sort(()=>Math.random()-.5).slice(0,3).forEach(a=>{a.d=Math.min(SCN_DAYS,S.day+2+Math.floor(Math.random()*2));A.push(a)});S.aft=A.slice(-8)}
   if(aud){S.audP=(E.i===0?0:S.audP||0)+(warn-wv);if(E.i===2&&!S.audP){ex.push(['🔍 감사 통과 보너스',15000]);unlock('auditOk')}}
   if(E&&E.k==='fraud'){const n=mine.filter(x=>x.c.flag&&x.c.fraud).length;if(n)ex.push([`🚨 사기 적발 포상 ${n}건`,n*3000])}
   {const J=MA.filter(m=>m.kind==='jr'&&m.ans!=null&&m.opts[m.ans][1]).length;if(J)ex.push([`🐣 신입 검토 ${J}건`,J*2000])}
@@ -4704,6 +4705,9 @@ function scnEndHook(){if(!st.scnRun)return'';st.scnRun=false;const S=scnS(),mine
   {const T=S.st||(S.st={});T.ok=(T.ok||0)+ok;T.bad=(T.bad||0)+bad;T.pen=(T.pen||0)+pen;T.fr=(T.fr||0)+mine.filter(x=>x.c.flag&&x.c.fraud).length;T.frBad=(T.frBad||0)+mine.filter(x=>x.c.flag&&!x.c.fraud).length;
     if(aud&&E.i===2&&!S.audP)T.aud=1;MA.filter(m=>m.kind==='jr'&&m.ans!=null).forEach(m=>{m.opts[m.ans][1]?T.jrOk=(T.jrOk||0)+1:T.jrBad=(T.jrBad||0)+1});if(E&&E.k==='cmp'&&st.evc){T.cmpOk=(T.cmpOk||0)+st.evc.ok;T.cmpBad=(T.cmpBad||0)+st.evc.bad}}
   if(S.day===10&&S.rank==null){const T=S.st,t=(T.ok||0)+(T.bad||0),a=t?T.ok/t:0;S.promoA=Math.round(a*100);if(a>=.85){S.rank=1;ex.push(['🎉 선임 승진 축하금',10000])}else S.rank=0}
+  {const O=st.errO||0,U=st.errU||0,Lw=O+U*.5;
+    if(Lw>=20000){const d=Math.min(3000,Math.max(100,Math.round(Lw/1e5*300/100)*100));ex.push([`📉 오판정 금액 (과대 ${f(O)}원 · 과소 ${f(U)}원)`,-d])}
+    else if(mine.length>=3&&O+U===0)ex.push(['✅ 오판정 금액 0원 · 무사고 수당',2000])}
   const exs=ex.reduce((a,x)=>a+x[1],0);st.scnRule=st.scnFr=null;st.evm=null;
   S.pend={ok,bad,un,base,perf,pen,wv,ex,net:base+perf-pen+exs};S.news=[];saveCR();
   return`<div class="vsr win"><b>📜 ${S.day}일차 근무 끝</b><span>정확 처리 ${ok}건 · 오심 ${bad}건${bad?` (경고 ${Math.min(bad,3+B.free)}장${warn?` · 감봉 ${warn-wv}건${wv?` · 감봉 ${wv}건 면제`:''}`:''})`:''} · 미처리 ${un}건</span>${ex.map(x=>`<span>${x[0]} <b>${x[1]<0?'−':'+'}${f(Math.abs(x[1]))}원</b></span>`).join('')}<span>오늘 번 돈 <b>${f(S.pend.net)}원</b></span></div><button class="begin" id="scnSet">${uiIc('doc')} 퇴근 정산하기</button>`}
