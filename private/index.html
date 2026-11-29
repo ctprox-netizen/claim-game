@@ -64,11 +64,6 @@
 
 /* 담보별 판정 도장: 직접 고른 담보 카드 모서리에 찍힌다(기본값 상태에서는 나타나지 않음) */
 .cov[data-st]:not([data-st=""]){position:relative}
-.cov[data-st]:not([data-st=""])::after{content:attr(data-st);position:absolute;right:8px;top:-10px;padding:1px 9px 2px;font:400 14px/1.35 "Black Han Sans","Noto Sans KR",sans-serif;letter-spacing:.06em;color:var(--blue);border:2px solid var(--blue);border-radius:6px;background:#fffdf7d9;transform:rotate(-6deg);opacity:.92;pointer-events:none}
-.cov[data-st="부지급"]:not([data-st=""])::after{color:#3a3633;border-color:#3a3633}
-.cov.stpop[data-st]:not([data-st=""])::after{animation:stp .28s cubic-bezier(.2,.9,.3,1.2)}
-@keyframes stp{from{transform:rotate(-6deg) scale(1.12);opacity:.35}}
-@media(prefers-reduced-motion:reduce){.cov.stpop[data-st]::after{animation:none}}
 
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
@@ -653,8 +648,8 @@ body.scene details.rules,body.scene h1 small,body.scene header .stats,body.scene
 }
 @media(min-width:1400px){body.ingame:not(.pcsplit) .dpane .doc{font-size:17.5px}body.ingame:not(.pcsplit) .dpane .doc dl{font-size:18px}body.ingame:not(.pcsplit) .dpane .doc table{font-size:16px}body.ingame .policy{font-size:16px}}
 html,body,*{-webkit-tap-highlight-color:transparent}canvas{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}
-.hmain,.hmain button,.hmain small,.hmain p,.hmain span,.hmain b{font-family:"PretendardUI","Noto Sans KR",sans-serif}
-.hmain .begin{font-weight:800;font-size:21px;letter-spacing:-.01em}.hmain .begin small{font-family:"PretendardUI","Noto Sans KR",sans-serif;font-weight:600;font-size:12.5px;opacity:.85}
+.hmain,.hmain button,.hmain small,.hmain p,.hmain span,.hmain b{font-family:"Noto Sans KR",sans-serif}
+.hmain .begin{font-weight:800;font-size:21px;letter-spacing:-.01em}.hmain .begin small{font-family:"Noto Sans KR",sans-serif;font-weight:600;font-size:12.5px;opacity:.85}
 .hmain .pbtns button{font-weight:800;font-size:14px;letter-spacing:-.02em;min-height:38px}.hmain .pbtns .setbtn{display:flex;align-items:center;justify-content:center}.hmain .pbtns .setbtn svg{display:block}
 .hmain .rkb{font-weight:800;font-size:15px}.hmain .rk small{font-weight:600}.hmain .mobnote,.hmain .fictnote{font-weight:600}
 .wnx{margin:0 0 6px;border:2px solid #1d1a17;border-radius:10px;background:#fff}.wnx summary{display:flex;gap:6px;align-items:center;padding:8px 10px;cursor:pointer;list-style:none;font-size:13.5px}.wnx summary::-webkit-details-marker{display:none}.wnx summary span{flex:1}.wnx summary small{color:#5d564e}.wnx summary em{font-style:normal;font-size:12px;color:#5d564e;white-space:nowrap}.wnx[open]{border-color:#1d4ed8}.wnx[open] summary{border-bottom:1px solid #d9d3c9}.wnx .wni{margin:0;padding:6px 10px;font-size:13px;line-height:1.5}
@@ -2071,7 +2066,7 @@ function policyHTML(c,res){
     return gh+`<div class="cov${k==='pay'?' wide':''}${lk?' locked':''}${c.pop===i?' stpop':''}" data-cov="${k}" data-st="${(c.tch&&c.tch[i]&&!res&&!lk&&!isDay(k)&&!C.grade&&!C.carG&&['부지급','지급'].includes(L[c.pick[i]]))?L[c.pick[i]]:''}" data-cg="${c.gi[i]}" ${lk?'aria-disabled="true"':''}><div><div class="nm"><span class="covName">${C.n}</span>${tag(k)}${lk?mag(k).replace('<button ','<button disabled tabindex="-1" '):mag(k)}</div></div>${lk?ctl.replace(/<button /g,'<button disabled tabindex="-1" '):ctl}
     ${res&&(c.flag||c.inv||c.nd||c.xfr||isBig(c))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
   </div>`});const em=c.groups.filter((g,j)=>g[0]!=='지급처'&&!c.covs.some((k,i)=>c.gi[i]===j)).map(g=>g[0]);
-    return`<section class="slide list"><div class="gh">담보별 판단 <small>${c.covs.filter(k=>k!=='pay').length}개 · 각 담보를 확인해 주세요</small></div><details class="caseedi" id="caseEdiPanel" ${caseEdiOpen?'open':''}><summary>🧰 심사 도구 <small>수술·처치 EDI 코드 검색</small></summary><div class="caseedibody"><input id="caseEdiq" class="dexq" type="search" value="${ediEsc(caseEdiQuery)}" placeholder="수가코드·수술명 검색 (예: Q3013, 치핵절제술)" autocomplete="off" aria-label="심사 중 EDI 코드 검색"><p class="dexn" id="caseEdin" aria-live="polite">EDI 코드 목록을 불러오는 중…</p><div class="edil" id="caseEdil"></div><p class="dexsrc">심평원 공개자료 기반 선별 데이터 · 전체 수가마스터 아님 · EDI 코드만으로 약관상 수술 해당 여부를 확정하지 않습니다.</p></div></details>${RW.join('')}${em.length?`<p class="nog">가입 담보가 없는 청구 항목: <b>${em.join(', ')}</b>${res&&st.notice?' (미가입)':''}</p>`:''}</section>`})()}
+    return`<section class="slide list"><div class="gh">담보별 판단 <small>${c.covs.filter(k=>k!=='pay').length}개 담보</small></div><details class="caseedi" id="caseEdiPanel" ${caseEdiOpen?'open':''}><summary>🧰 심사 도구 <small>수술·처치 EDI 코드 검색</small></summary><div class="caseedibody"><input id="caseEdiq" class="dexq" type="search" value="${ediEsc(caseEdiQuery)}" placeholder="수가코드·수술명 검색 (예: Q3013, 치핵절제술)" autocomplete="off" aria-label="심사 중 EDI 코드 검색"><p class="dexn" id="caseEdin" aria-live="polite">EDI 코드 목록을 불러오는 중…</p><div class="edil" id="caseEdil"></div><p class="dexsrc">심평원 공개자료 기반 선별 데이터 · 전체 수가마스터 아님 · EDI 코드만으로 약관상 수술 해당 여부를 확정하지 않습니다.</p></div></details>${RW.join('')}${em.length?`<p class="nog">가입 담보가 없는 청구 항목: <b>${em.join(', ')}</b>${res&&st.notice?' (미가입)':''}</p>`:''}</section>`})()}
   </div>
   <div class="pfoot">
 <div class="pgrip" id="pgrip" role="separator" aria-orientation="horizontal" aria-label="심사창 높이 조절 (위아래로 끌기, 방향키 가능)" title="끌어서 위아래 조절" tabindex="0"></div><div class="snav"><button id="sp" aria-label="이전 항목">‹ 이전</button><span id="sn"></span><button id="snx" aria-label="다음 항목">다음 ›</button></div>
@@ -4851,7 +4846,7 @@ function scnEnding(){const S=scnS(),H=scnHamAgg(S),I=S.iso;if(!S.endR){if(S.end=
   st.shareD={mode:`🏠 시나리오 · ${scnDif(S).n}`,title:C[1],big:`남은 돈 ${f(S.money)}원`,lines:[`${S.day}일 버팀 · 심사 정확도 ${R.acc}%${S.rank?' · 👔 선임':''}`,hl[0],il[0],`사기 적발 ${(S.st||{}).fr||0}건 · 콩벌레 ${isoTotal(I)}마리`]};
   app.querySelectorAll('.endc').forEach((e,k)=>{e.style.animationDelay=(k*.5)+'s'})}
 function scnReset(){if(!st.rstArm){st.rstArm=1;scnS().end?scnEnding():scnHub();return}st.rstArm=0;CR.scn=null;saveCR();scnPick()}
-function scnPick(){storyPrep();document.body.classList.remove('scene');st.scr='start';app.innerHTML=`<section class="paper end start wz scn"><h2 class="wzh">${uiIc('doc')} 시나리오 모드</h2><p class="wzp">20일 동안 출근해서 번 돈으로 월세를 내고 햄스터·콩벌레를 돌봐요.<br><b>난이도를 골라 주세요.</b></p><div class="wzl">${SCD.map((x,i)=>`<button class="wzo" data-scd="${i}" aria-pressed="${i===(st.scdSel==null?1:st.scdSel)}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div><button class="begin" id="scdGo">📜 ${SCD[st.scdSel==null?1:st.scdSel].n} 난이도로 시작하기</button></section>`;window.scrollTo({top:0})}
+function scnPick(){storyPrep();document.body.classList.remove('scene');st.scr='start';app.innerHTML=`<section class="paper end start wz scn"><h2 class="wzh">${uiIc('doc')} 시나리오 모드</h2><p class="wzp">20일 동안 출근해서 번 돈으로 월세를 내고 햄스터·콩벌레를 돌봐요.<br><b>난이도 선택</b></p><div class="wzl">${SCD.map((x,i)=>`<button class="wzo" data-scd="${i}" aria-pressed="${i===(st.scdSel==null?1:st.scdSel)}"><b>${x.n}</b><span>${x.d}</span></button>`).join('')}</div><button class="begin" id="scdGo">📜 ${SCD[st.scdSel==null?1:st.scdSel].n} 난이도로 시작하기</button></section>`;window.scrollTo({top:0})}
 
 const GRK={S:4,A:3,B:2,C:1,D:0};
 function storyDone(){const D=CR.story||(CR.story={});if(CR.stv!==3){let o=D;if(CR.stv!==2){const n={};Object.keys(o).forEach(k=>{n[+k>=5?+k+2:k]=o[k]});o=n}const M={4:8,5:9,6:10,7:4,8:5,9:6,10:7},n={};Object.keys(o).forEach(k=>{n[M[k]||k]=o[k]});CR.story=n;CR.stv=3;saveCR()}return CR.story}
@@ -5251,7 +5246,7 @@ body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:12px!impo
 .pgrip{display:none}
 @media(max-width:700px){
   body.app.ingame .policy .pfoot{position:relative!important;padding-bottom:var(--footpad,24px)!important}
-  body.app.ingame .policy .pgrip{display:block;position:absolute;left:0;right:0;top:-7px;height:30px;z-index:6;cursor:row-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  body.app.ingame .policy .pgrip{display:block;position:absolute;left:0;right:0;top:0;height:26px;z-index:6;cursor:row-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   body.app.ingame .policy .pgrip::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:5px;margin:-2px 0 0 -23px;border-radius:3px;background:#1d1a17;opacity:.5;transition:opacity .12s,background .12s,height .12s}
   body.app.ingame .policy .pgrip:hover::after,body.app.ingame .policy .pgrip:focus-visible::after{opacity:.85}
   body.app.ingame .policy .pgrip.drag::after{opacity:1;background:#1d4ed8;height:6px}
@@ -5282,8 +5277,8 @@ body.app.ingame .file.pol svg,body.ingame .file.pol svg{color:#fff!important}
 
 /* 심사완료로 연 선택 창: 한 번 누르면 강조, 같은 항목을 한 번 더 누르면 확정과 동시에 심사완료 */
 .gpop.frp.go2 .gpl button[aria-selected="true"]{box-shadow:0 0 0 3px #bcd0ff;position:relative}
-.gpop.frp.go2 .gpl button[aria-selected="true"]::after{content:"한 번 더 누르면 심사완료";display:block;margin-top:3px;font-size:11.5px;font-weight:800;opacity:.92}
-.gpop.frp.go2 .gpl::after{content:"항목을 누르면 강조되고, 같은 항목을 한 번 더 누르면 바로 심사완료돼요";grid-column:1/-1;padding:2px 4px 0;font-size:11.5px;line-height:1.4;font-weight:600;color:#6b625a}
+.gpop.frp.go2 .gpl button[aria-selected="true"]::after{content:"한 번 더 → 심사완료";display:block;margin-top:3px;font-size:11.5px;font-weight:800;opacity:.92}
+.gpop.frp.go2 .gpl::after{content:"선택 후 같은 항목을 다시 누르면 확정";grid-column:1/-1;padding:2px 4px 0;font-size:11.5px;line-height:1.4;font-weight:600;color:#6b625a}
 .gpop.frp.go2 .gpl:has([aria-selected="true"])::after{content:none}
 
 /* 계좌 확인 첫 항목은 글자 자체가 '✓'로 시작하므로 선택 표시의 ✓ 가 겹치지 않게 한다 */
@@ -5305,6 +5300,9 @@ body .hbi{border-width:1px 1px 1px 6px;border-top-color:#cdc5b6;border-right-col
 body .wzb,body #home.home,body .setbtn,body .dexbtn,body #acb,body .ghost{border-width:1.5px;border-color:#3a3530;box-shadow:none}
 body.app.ingame .bottomActions #dvb,body.app.ingame .bottomActions #toolToggle{box-shadow:none!important;border-width:1.5px!important}
 body.app.ingame .bottomActions #dvb:active,body.app.ingame .bottomActions #toolToggle:active{transform:none!important;background:#f1ece2!important}
+
+/* ===== 글꼴 규칙: 제목=Black Han Sans, 본문·버튼=Noto Sans KR, 서류=명조. 숫자는 같은 폭 ===== */
+body{font-variant-numeric:tabular-nums}
 </style>
 </body>
 </html>
