@@ -1,0 +1,103 @@
+<title>시나리오 밤 선택 개선 예시</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 현재 화면과 개선 화면을 나란히 보여주는 폰 프레임 두 개, 아래에 바뀌는 점 목록 */
+:root{--bg:#efe6d2;--fg:#2b2218;--sub:#6b5a3e;--line:#cdbd97;--card:#fbf4e2;--accent:#7a2b22;--good:#4f7a3a;--warn:#b86e00;--bad:#a3281f;
+ --f-ui:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#efe6d2;--sub:#b5a583;--line:#3b3224;--card:#272017;--accent:#e08a7e;--good:#9cc27f;--warn:#e0a24a;--bad:#e07a6f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1812;--fg:#efe6d2;--sub:#b5a583;--line:#3b3224;--card:#272017;--accent:#e08a7e;--good:#9cc27f;--warn:#e0a24a;--bad:#e07a6f;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:920px;margin:0 auto;display:grid;gap:28px}
+h1{font-size:24px;margin:0 0 6px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 8px}
+.lead{margin:0;color:var(--sub);max-width:62ch}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.col{display:grid;gap:8px;justify-items:start}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--sub)}
+.tag.new{background:var(--accent);color:#fbf4e2;border-color:var(--accent)}
+.ph{width:300px;max-width:100%;height:640px;border-radius:28px;border:6px solid #1b1d24;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 28px rgba(0,0,0,.18);background:#cdb893;color:#2b2218}
+.ph *{min-width:0}
+.hd{padding:12px 14px 8px;display:flex;justify-content:space-between;align-items:baseline}
+.hd b{font-size:16px}.hd small{color:#6b5a3e;font-size:12px}
+.sc{flex:1;overflow:hidden;padding:0 12px 10px;display:flex;flex-direction:column;gap:8px}
+.paper{background:#fbf4e2;border:1px solid #b09a6f;border-radius:10px;padding:10px;display:grid;gap:7px}
+.paper h4{margin:0;font-size:13px}
+.sec{font-size:11.5px;font-weight:800;color:#6b5a3e;letter-spacing:.02em;margin:2px 2px 0}
+.opt{display:grid;gap:6px;padding:9px 10px;background:#fffaf0;border:1px solid #cdbd97;border-radius:8px;font-size:12.5px}
+.opt.on{border-color:#7a2b22;box-shadow:inset 3px 0 0 #7a2b22}
+.opt .t{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:700}
+.opt .d{color:#6b5a3e;font-size:11.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.c{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;border:1px solid #cdbd97;background:#fbf4e2}
+.c.g{color:#3f6a2c;border-color:#9cbc86;background:#eef5e7}
+.c.w{color:#8a5200;border-color:#e0b36a;background:#fdf1d9}
+.c.b{color:#a3281f;border-color:#e0a7a1;background:#fbe9e6}
+.radio{width:15px;height:15px;border-radius:50%;border:2px solid #7a2b22;flex:none;position:relative}
+.on .radio::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#7a2b22}
+.sum{margin-top:auto;display:grid;gap:6px;padding:10px;background:#fbf4e2;border:1px solid #b09a6f;border-radius:10px;font-size:12px}
+.sum .r{display:flex;justify-content:space-between;gap:8px}
+.sum .r b{font-variant-numeric:tabular-nums}
+.sum .tot{border-top:1px solid #cdbd97;padding-top:6px;font-size:13px}
+.prev{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.prev div{background:#fffaf0;border:1px solid #cdbd97;border-radius:8px;padding:6px 7px;font-size:11px;color:#6b5a3e}
+.prev b{display:block;font-size:14px;color:#2b2218}
+.prev .up{color:#3f6a2c}.prev .dn{color:#a3281f}
+.go{display:grid;place-items:center;min-height:44px;background:#7a2b22;color:#fbf4e2;font-weight:800;border-radius:8px;box-shadow:0 2px 0 #4a1812}
+/* 현재 화면 */
+.old .opt .d{font-size:11.5px}
+.list{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.list li{display:grid;gap:2px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.list b{font-size:15px}.list span{color:var(--sub);font-size:14px}
+@media (max-width:420px){.ph{width:100%}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>시나리오 밤 선택 개선 예시</h1>
+  <p class="lead">퇴근 정산 뒤 고르는 "오늘 밤 할 일" 화면입니다. 지금은 선택마다 설명 글만 길게 있어서 무엇을 얻고 잃는지 읽어야 알 수 있습니다. 개선안은 얻는 것과 잃는 것을 칩으로 나누고, 고른 결과를 아래 요약에서 바로 보여줍니다. 실제 게임의 선택지와 수치를 그대로 옮겼습니다.</p>
+</header>
+
+<div class="row">
+  <div class="col"><span class="tag">지금</span>
+  <div class="ph old"><div class="hd"><b>3일차 밤</b><small>잔액 23,500원</small></div><div class="sc">
+    <div class="sec">오늘 밤 할 일 (하나 고르기)</div>
+    <div class="opt on"><div class="t"><span>🛌 푹 쉬기</span><span class="radio"></span></div><div class="d">컨디션 +16 · 회복이 가장 커요 (이틀 연속이면 +12)</div></div>
+    <div class="opt"><div class="t"><span>🎮 게임·유튜브</span><span class="radio"></span></div><div class="d">컨디션 +10 · 스트레스가 풀려서 내일 오심 경고 1장 더 봐줘요</div></div>
+    <div class="opt"><div class="t"><span>📚 약관 공부</span><span class="radio"></span></div><div class="d">컨디션 −4 · 내일 수상한 담보 2건을 미리 표시해 줘요</div></div>
+    <div class="opt"><div class="t"><span>💻 부업 (번역 알바)</span><span class="radio"></span></div><div class="d">+8,000원 · 컨디션 −14 · 내일 근무 시간 −5%</div></div>
+    <div class="opt"><div class="t"><span>🐹 햄스터랑 놀기</span><span class="radio"></span></div><div class="d">컨디션 +8 · 햄스터 응원으로 내일 근무 시간 +5%</div></div>
+    <div class="go" style="margin-top:auto">밤 보내기</div>
+  </div></div>
+  <p style="margin:0;color:var(--sub);font-size:13px">효과가 문장 속에 섞여 있어 비교가 느립니다.</p></div>
+
+  <div class="col"><span class="tag new">개선안</span>
+  <div class="ph"><div class="hd"><b>3일차 밤</b><small>잔액 23,500원</small></div><div class="sc">
+    <div class="sec">오늘 밤 할 일 (하나 고르기)</div>
+    <div class="opt on"><div class="t"><span>푹 쉬기</span><span class="radio"></span></div><div class="chips"><span class="c g">컨디션 +16</span><span class="c">돈 0원</span></div><div class="d">회복이 가장 커요. 이틀 연속이면 +12로 줄어요.</div></div>
+    <div class="opt"><div class="t"><span>게임·유튜브</span><span class="radio"></span></div><div class="chips"><span class="c g">컨디션 +10</span><span class="c g">내일 경고 1장 면제</span></div></div>
+    <div class="opt"><div class="t"><span>약관 공부</span><span class="radio"></span></div><div class="chips"><span class="c b">컨디션 −4</span><span class="c g">내일 수상한 담보 2건 표시</span></div></div>
+    <div class="opt"><div class="t"><span>부업 (번역 알바)</span><span class="radio"></span></div><div class="chips"><span class="c g">+8,000원</span><span class="c b">컨디션 −14</span><span class="c w">내일 근무 −5%</span></div></div>
+    <div class="opt"><div class="t"><span>햄스터랑 놀기</span><span class="radio"></span></div><div class="chips"><span class="c g">컨디션 +8</span><span class="c g">내일 근무 +5%</span></div></div>
+    <div class="sum">
+      <div class="sec" style="margin:0">내일 아침 예상</div>
+      <div class="prev"><div>컨디션<b class="up">80 → 96</b></div><div>잔액<b>15,500원</b></div><div>근무 시간<b>그대로</b></div></div>
+      <div class="r"><span>필수 지출 (월세·사료·저녁)</span><b>−8,000원</b></div>
+      <div class="r tot"><span>오늘 밤 쓸 수 있는 돈</span><b>15,500원</b></div>
+    </div>
+    <div class="go">밤 보내기</div>
+  </div></div>
+  <p style="margin:0;color:var(--sub);font-size:13px">얻는 것은 초록, 잃는 것은 빨강, 조건은 주황 칩으로 나눴습니다.</p></div>
+</div>
+
+<section>
+  <h2>바뀌는 점</h2>
+  <ul class="list">
+    <li><b>효과를 칩으로 분리</b><span>"컨디션 +16 · 회복이 가장 커요" 같은 한 줄을 이득, 손해, 조건 칩과 짧은 설명으로 나눴습니다.</span></li>
+    <li><b>고른 결과를 바로 미리 보기</b><span>선택을 바꿀 때마다 "내일 아침 예상"(컨디션, 잔액, 근무 시간)이 같이 바뀝니다. 지금은 밤을 보낸 뒤에야 알 수 있습니다.</span></li>
+    <li><b>쓸 수 있는 돈 먼저 보여주기</b><span>월세와 사료처럼 안 내면 연체되는 필수 지출을 먼저 빼고, 선택에 쓸 수 있는 돈을 보여줍니다. 모자라면 비용이 드는 선택지는 흐리게 표시합니다.</span></li>
+    <li><b>고민이 생기게</b><span>부업은 돈을 벌지만 컨디션과 내일 근무를 깎고, 쉬기는 돈은 못 벌어도 회복이 큽니다. 이 대가가 한눈에 비교됩니다.</span></li>
+    <li><b>필수 항목은 따로</b><span>월세, 사료, 베딩처럼 안 하면 손해가 나는 항목은 이 선택과 분리해 위쪽 "필수" 줄로 모읍니다.</span></li>
+  </ul>
+</section>
+</div>
