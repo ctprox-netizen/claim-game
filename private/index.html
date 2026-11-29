@@ -55,13 +55,7 @@
  body.app .dpop{top:50%!important;bottom:auto!important;left:8px!important;right:8px!important;transform:translateY(-50%)!important;max-height:82dvh}
  body.app .dpop .dsl{max-height:64dvh!important}
 }
-.xfw{display:none!important}\n
-/* Keep payout/denial choices clear of the right-edge floating tabs. */
-@media(max-width:700px){
-  body.app.ingame:not(.floatLeft) .slide.list .cov:not(.wide) .seg{
-    transform:translateX(-12px)!important;
-  }
-}
+.xfw{display:none!important}
 
 /* 픽셀 아이콘: 이모지 대신 12x12 도트 SVG (윤곽선은 글자색을 따라가서 다크모드도 자연스럽다) */
 .pxi{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.18em;image-rendering:pixelated;flex:none}
@@ -822,19 +816,19 @@ body.app .stw{padding:8px 0 2px}
  body.app .slide.list .cov{margin-top:3px!important;margin-bottom:4px!important;padding:6px 8px!important;border-width:1px!important;border-radius:7px!important;box-shadow:none!important}
 }
 /* Edge-mounted file-tab controls: reorderable stack for either hand. */
-body.app.ingame:not(.floatTabsOn) .floatActions{display:none!important}
-body.app.ingame .floatActions{position:static!important;display:contents!important}
-body.app.ingame .floatActions button{position:relative!important;inset:auto!important;z-index:110!important;flex:0 0 auto!important;width:86px!important;min-width:86px!important;max-width:86px!important;height:62px!important;min-height:62px!important;max-height:62px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.12!important;padding:5px 4px!important;border:1.5px solid #2b2926!important;border-left:0!important;border-radius:0 12px 12px 0!important;font-family:inherit!important;font-size:12px!important;font-weight:850!important;letter-spacing:-.3px!important;box-shadow:0 3px 12px #0003!important;touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;cursor:pointer}
-body.app.ingame .floatActions{position:fixed!important;z-index:110!important;top:42%!important;left:auto!important;right:0!important;bottom:auto!important;width:86px!important;display:flex!important;flex-direction:column!important;gap:7px!important;align-items:stretch!important;transform:translateY(-50%)!important}
-body.app.ingame.floatLeft .floatActions{left:0!important;right:auto!important}
-body.app.ingame.floatLeft .floatActions button{border:1.5px solid #2b2926!important;border-right:0!important;border-radius:12px 0 0 12px!important}
-body.app.ingame .floatActions button:nth-child(1){background:#fff3d6;color:#2b2926}
-body.app.ingame .floatActions button:nth-child(2){background:#1d4ed8;color:#fff;border-color:#1d4ed8!important}
-body.app.ingame .floatActions button:nth-child(3){background:#fff;color:#2b2926}
-body.app.ingame.floatMoveMode .floatActions button{outline:2px dashed #e08a00!important;outline-offset:2px!important;cursor:grab!important}
-body.app.ingame.floatMoveMode .floatActions button.dragging{opacity:.55!important;transform:scale(.96)!important}
+
+
+
+
+
+
+
+
+
+
+
 body.app.ingame.floatMoveMode:after{content:'버튼 순서 변경 중 · 꾹 눌러 끌기 · 짧게 누르면 완료';position:fixed;z-index:120;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 24px);padding:8px 12px;border:2px solid #1d1a17;border-radius:10px;background:#fff3d6;color:#1d1a17;font:800 12px 'Noto Sans KR',sans-serif;text-align:center;box-shadow:0 3px 10px #0003;pointer-events:none}
-@media(min-width:701px){body.app.ingame .floatActions{top:50%!important;right:12px!important}body.app.ingame.floatLeft .floatActions{left:12px!important;right:auto!important}}
+
 body.app.ingame .policy .pfoot{padding-bottom:90px!important}
 body.app.ingame .policy .pfoot .total{padding-bottom:5px}
 body.app.ingame .caseedi>summary{display:none!important}
@@ -842,127 +836,36 @@ body.app.ingame .caseedi{display:none!important}
 body.app.ingame .caseedi[open]{display:block!important;position:fixed!important;inset:0!important;z-index:91!important;background:#0005!important}
 body.app.ingame .caseedi[open]>.caseedibody{display:block!important;position:absolute!important;top:58px!important;right:10px!important;left:10px!important;max-height:68dvh!important;overflow:auto!important;background:#fff!important;border:1px solid #d8d0c4!important;border-radius:12px!important;padding:12px!important;box-shadow:0 8px 30px #0004!important}
 body.app.ingame .slides{padding-bottom:12px!important}
-@media(min-width:701px){body.app.ingame .floatActions{left:auto;right:22px;bottom:18px;width:min(440px,calc(100% - 44px))}}
 
-/* Restore full-width coverage rows; dock the tool tabs in the lower unused area. */
+
 @media(max-width:700px){
- body.app.ingame .floatActions{
-  top:auto!important;bottom:12%!important;transform:none!important;
-  width:41px!important;max-width:41px!important;
- }
+ 
  body.app.ingame .policy .phead,
  body.app.ingame .policy .slides{
   padding-right:0!important;padding-left:0!important;
  }
- body.app.ingame.floatLeft .policy .phead,
- body.app.ingame.floatLeft .policy .slides{
-  padding-right:0!important;padding-left:0!important;
- }
+ 
 }
 /* Final edge-tab geometry: keep the whole control inside the viewport. */
-body.app.ingame .floatActions{
-  box-sizing:border-box!important;
-  width:41px!important;min-width:41px!important;max-width:41px!important;
-  right:0!important;left:auto!important;
-  padding:0!important;gap:6px!important;
-}
-body.app.ingame.floatLeft .floatActions{left:0!important;right:auto!important}
-body.app.ingame .floatActions button{
-  box-sizing:border-box!important;
-  width:41px!important;min-width:41px!important;max-width:41px!important;
-  flex:0 0 41px!important;
-  padding:4px 1px!important;
-  font-size:10px!important;line-height:1.08!important;
-  white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;
-  border:1.5px solid #2b2926!important;
-  border-right:0!important;border-left:1.5px solid #2b2926!important;
-  border-radius:10px 0 0 10px!important;
-}
-body.app.ingame.floatLeft .floatActions button{
-  border:1.5px solid #2b2926!important;
-  border-left:0!important;border-right:1.5px solid #2b2926!important;
-  border-radius:0 10px 10px 0!important;
-}
-@media(max-width:700px){
- body.app.ingame .floatActions{
-  top:auto!important;bottom:calc(12% + env(safe-area-inset-bottom,0px))!important;
-  transform:none!important;
-  right:env(safe-area-inset-right,0px)!important;left:auto!important;
- }
- body.app.ingame.floatLeft .floatActions{
-  left:env(safe-area-inset-left,0px)!important;right:auto!important;
- }
-}
+
+
+
+
+
 
 /* Clear visual feedback while reordering floating tabs. */
-body.app.ingame.floatMoveMode .floatActions button{
-  background:#ffe08a!important;
-  color:#30220a!important;
-  border-color:#b96b00!important;
-  outline:2px dashed #b96b00!important;
-  outline-offset:2px!important;
-  box-shadow:0 0 0 3px #ffbf3f99,0 4px 14px #0004!important;
-}
-body.app.ingame.floatMoveMode .floatActions button.dragging{
-  background:#ffad33!important;
-  color:#241500!important;
-  border:2px solid #8a4600!important;
-  opacity:1!important;
-  transform:scale(1.06)!important;
-  box-shadow:0 0 0 4px #ffad3380,0 6px 18px #0005!important;
-}
+
+
 
 /* Independent floating tabs: each control can be positioned separately. */
-body.app.ingame .floatActions{position:static!important;display:contents!important}
-body.app.ingame .floatActions button{
- position:fixed!important;z-index:110!important;right:0!important;left:auto!important;
- top:42%!important;bottom:auto!important;transform:none!important;
- width:54px!important;min-width:54px!important;max-width:54px!important;
- height:62px!important;min-height:62px!important;max-height:62px!important;
- flex:none!important;box-sizing:border-box!important;display:flex!important;
- flex-direction:column!important;align-items:center!important;justify-content:center!important;
- padding:4px 2px!important;font-size:10px!important;line-height:1.08!important;
- white-space:normal!important;word-break:keep-all!important;overflow-wrap:normal!important;
- touch-action:none!important;user-select:none!important;-webkit-user-select:none!important;
-}
-body.app.ingame .floatActions #dvb{top:42%!important}
-body.app.ingame .floatActions #go{top:calc(42% + 68px)!important}
-body.app.ingame .floatActions #toolToggle{top:calc(42% + 136px)!important}
-body.app.ingame.floatLeft .floatActions button{left:0!important;right:auto!important}
-body.app.ingame.floatMoveMode .floatActions button{outline:2px dashed #b96b00!important;outline-offset:2px!important}
-body.app.ingame.floatMoveMode .floatActions button.dragging{z-index:130!important;transform:scale(1.06)!important}
-@media(max-width:700px){
- body.app.ingame:not(.floatLeft) .slide.list .cov:not(.wide) .seg{transform:translateX(-64px)!important}
-}
-
-/* Keep all right-side decision content clear of independently movable edge tabs. */
-@media(max-width:700px){
-  body.app.ingame:not(.floatLeft) .slide.list .cov.wide .silin{
-    box-sizing:border-box!important;
-    padding-right:104px!important;
-    max-width:100%!important;
-  }
-  body.app.ingame:not(.floatLeft) .slide.list .pfoot .total{
-    box-sizing:border-box!important;
-    padding-right:104px!important;
-    min-width:0!important;
-  }
-  body.app.ingame:not(.floatLeft) .slide.list .pfoot .total b{
-    max-width:100%!important;
-    overflow-wrap:anywhere!important;
-  }
-}
 
 
-/* Compact independent edge tabs: exactly half the previous 54px width. */
-body.app.ingame .floatActions button{
-  width:27px!important;
-  min-width:27px!important;
-  max-width:27px!important;
-  padding:3px 0!important;
-  font-size:8px!important;
-  line-height:1.05!important;
-}
+
+
+
+
+
+
 
 
 /* Keep each coverage title on one horizontal line on narrow phones. */
@@ -1303,9 +1206,7 @@ body.app .home,.home{min-height:42px!important}
     max-width:50%!important;
     box-sizing:border-box!important;
   }
-  body.app.ingame:not(.floatLeft) .slide.list .cov:not(.wide) .seg{
-    transform:none!important;
-  }
+  
 }
 
 /* Keep the actual-expense coverage magnifier and calculator perfectly round. */
@@ -2179,9 +2080,9 @@ function policyHTML(c,res){
 <div class="snav"><button id="sp" aria-label="이전 항목">‹ 이전</button><span id="sn"></span><button id="snx" aria-label="다음 항목">다음 ›</button></div>
   <div class="total"><span>${res?'내 결정 / 정답 지급액':'결정 지급액 합계'}</span><b id="sumV">${f(sum)}원${res?` / ${f(ans)}원`:''}</b></div>
   <div class="bottomActions" aria-label="하단 심사 도구">
-    <button type="button" class="bottomDoc" id="bottomDvb">${uiIc('folder')} 서류보기</button>
-    <button type="button" class="bottomFinish" id="bottomGo">${res?'일정창으로 돌아가기':'심사완료'}</button>
-    <button type="button" class="bottomTool" id="bottomToolToggle">${uiIc('toolbox')} 심사도구</button>
+    <button type="button" class="bottomDoc" id="dvb">${uiIc('folder')} 서류보기</button>
+    <button type="button" class="bottomFinish" id="go">${res?'일정창으로 돌아가기':'심사완료'}</button>
+    <button type="button" class="bottomTool" id="toolToggle">${uiIc('toolbox')} 심사도구</button>
   </div>
   ${st.tut?'':res?(c.inv&&c.nd?`<p class="rqn frd">🔎 <b>현장조사 의뢰 적중!</b> ${c.ndW}</p>`:c.inv?'<p class="rqn bad">⚠ 계약 후 치료 이력인데 현장조사 의뢰 — 지급 지연 민원 (−15점)</p>':c.nd?`<p class="rqn bad">🔎 <b>고지의무 위반 의심 건을 놓쳤어요</b> (−20점) · ${c.ndW}</p>`:'')+(c.flag&&c.fraud?`<p class="rqn frd">🚩 <b>사기 적발!</b> ${c.fraudW||''}</p>`:c.flag?'<p class="rqn bad">⚠ 정상 청구를 조사 의뢰했어요 — 고객 민원 (−20점)</p>':c.fraud?`<p class="rqn bad">🚨 <b>보험사기를 놓쳤어요</b> (−30점) · ${c.fraudW||''}</p>`:'')+(c.xfr&&isBig(c)?`<p class="rqn frd">🏢 <b>표준부서 이관 적중!</b> ${bigTxt(c)} — 모든 담보 지급액 합계가 200만원을 넘으면 간편심사 대상이 아니에요.</p>`:c.xfr?'<p class="rqn bad">⚠ 간편심사로 처리할 건을 이관했어요 — 처리 지연 (−15점)</p>':isBig(c)?`<p class="rqn bad">🏢 <b>이관 대상을 직접 심사했어요</b> (−20점) · ${bigTxt(c)} — 합계 200만원 초과 건은 표준부서로 이관해요.</p>`:'')
     :`<div class="xfw"><button class="flag xfb" id="xfer" aria-expanded="${!!st.xfo}" aria-pressed="${!!(c.flag||c.inv||c.xfr)}"><span>${c.flag?'🚩 사기 조사 의뢰함':c.inv?'🔎 현장조사 의뢰함':c.xfr?'🏢 표준부서 이관함':'📤 의뢰 · 이관'}</span><i aria-hidden="true">${st.xfo?'▴':'▾'}</i></button>${st.xfo?`<div class="xfp" role="menu">
@@ -2402,12 +2303,10 @@ function pgGo(dir,cb){const RM=matchMedia('(prefers-reduced-motion: reduce)').ma
 function filesHint(){document.querySelectorAll('.files').forEach(e=>{const u=()=>e.classList.toggle('more',e.scrollLeft+e.clientWidth<e.scrollWidth-4);u();if(!e.dataset.fh){e.dataset.fh=1;e.addEventListener('scroll',u,{passive:true})}})}
 addEventListener('resize',()=>filesHint());
 function setupFloatingDrag(){
-  const box=document.querySelector('.floatActions'),ids=['dvb','go','toolToggle','bottomDvb','bottomGo','bottomToolToggle'];
-  if(!box)return;
+  const ids=['dvb','go','toolToggle'];
+  if(!document.getElementById('go'))return;
   let mode=false,active=null,longTimer=0,longFired=false,suppressClick=false,moved=false;
-  document.body.classList.toggle('floatLeft',CR.floatSide==='left');
-  document.body.classList.toggle('floatTabsOn',!!CR.floatTabs);
-  const posKey='claimFloatButtonPositions_v2';
+  const posKey='claimFloatButtonPositions_v3';
   const setMode=v=>{mode=v;document.body.classList.toggle('floatMoveMode',mode);};
   const clamp=(el,x,y)=>{
     const r=el.getBoundingClientRect(),pad=6;
@@ -2419,11 +2318,12 @@ function setupFloatingDrag(){
     try{localStorage.setItem(posKey,JSON.stringify(data))}catch(e){}
   };
   try{
-    const saved=JSON.parse(localStorage.getItem(posKey)||'{}');
+    let saved=JSON.parse(localStorage.getItem(posKey)||'null');
+    if(!saved){saved={};const o=JSON.parse(localStorage.getItem('claimFloatButtonPositions_v2')||'{}'),m={dvb:'bottomDvb',go:'bottomGo',toolToggle:'bottomToolToggle'};for(const k in m)if(o[m[k]])saved[k]=o[m[k]]}
     ids.forEach((id,i)=>{
       const el=document.getElementById(id);if(!el)return;
       if(saved[id]&&Number.isFinite(saved[id].x)&&Number.isFinite(saved[id].y)){
-        if(id.startsWith('bottom')&&!el.classList.contains('bottomDetached')){
+        if(!el.classList.contains('bottomDetached')){
           const ph=document.createElement('span');ph.className='bottomDragPlaceholder';ph.style.cssText='display:block;flex:1 1 0;min-width:0;min-height:48px';
           el.parentNode.insertBefore(ph,el);el.dataset.dragPlaceholder='1';document.body.appendChild(el);el.classList.add('bottomDetached');
         }
@@ -2450,7 +2350,7 @@ function setupFloatingDrag(){
       if(!mode)longTimer=setTimeout(()=>{
         if(!active)return;
         longFired=true;setMode(true);el.classList.add('dragging');suppressClick=true;
-        if(id.startsWith('bottom')&&!el.classList.contains('bottomDetached')){
+        if(!el.classList.contains('bottomDetached')){
           const ph=document.createElement('span');ph.className='bottomDragPlaceholder';ph.style.cssText='display:block;flex:1 1 0;min-width:0;min-height:48px';
           el.parentNode.insertBefore(ph,el);el.dataset.dragPlaceholder='1';document.body.appendChild(el);el.classList.add('bottomDetached');
           try{el.setPointerCapture(e.pointerId)}catch(err){}
@@ -2502,13 +2402,9 @@ function render(res){if(!inf.hidden)closeInfo(false);closeCalc();closeGp(false);
   document.body.classList.remove('startm','endm','subm');document.body.classList.add('ingame','app');const c=st.c,os=document.getElementById('slides');if(c.resetSx){c.sx=null;c.resetSx=0}else if(os)c.sx=os.scrollLeft;
   const keep=os&&!c._fresh,sTops=keep?[...os.children].map(e=>e.scrollTop):[],wy=scrollY;const fx=keep&&document.getElementById('files')?document.getElementById('files').scrollLeft:0;c._fresh=false;
   const it=st.queue[st.cur];
-  app.innerHTML=`<div class="cbar"><span class="cid"><i class="cidl">접수 </i>${it.id}</span><span class="clk2" id="clk2"></span></div><main><section class="folder" aria-label="청구 서류 폴더"><button class="bkb" id="back" aria-label="일정창으로 돌아가기">←<span> 일정<i class="bkd">창</i></span></button><div class="ftitle"><span>청구 서류 · ${c.who}</span><small>눌러서 열람</small></div><div class="files" id="files"></div><div class="dpane" id="dpane" aria-label="서류 보기"></div></section>${policyHTML(c,res)}</main><div id="store" hidden>${c.docsH||(c.docsH=ndDocs(c,fraudDocs(c,bigDocs(c,docsHTML(c)))))}</div><div class="floatActions"><button class="floatDoc" id="dvb">📂 서류<br>보기</button><button class="floatFinish" id="go">${res?'일정창으로 돌아가기':'심사완료'}</button><button class="floatTool" id="toolToggle">🧰 심사<br>도구</button></div>`;
+  app.innerHTML=`<div class="cbar"><span class="cid"><i class="cidl">접수 </i>${it.id}</span><span class="clk2" id="clk2"></span></div><main><section class="folder" aria-label="청구 서류 폴더"><button class="bkb" id="back" aria-label="일정창으로 돌아가기">←<span> 일정<i class="bkd">창</i></span></button><div class="ftitle"><span>청구 서류 · ${c.who}</span><small>눌러서 열람</small></div><div class="files" id="files"></div><div class="dpane" id="dpane" aria-label="서류 보기"></div></section>${policyHTML(c,res)}</main><div id="store" hidden>${c.docsH||(c.docsH=ndDocs(c,fraudDocs(c,bigDocs(c,docsHTML(c)))))}</div>`;
   ediLoad().then(()=>{if(document.getElementById('caseEdiq'))ediRender('caseEdiq','caseEdil','caseEdin')}).catch(()=>{const n=document.getElementById('caseEdin');if(n)n.textContent='EDI 코드 목록을 불러오지 못했어요.'});
   setupFloatingDrag();
-  [['bottomDvb','dvb'],['bottomGo','go'],['bottomToolToggle','toolToggle']].forEach(([id,target])=>{
-    const proxy=document.getElementById(id),original=document.getElementById(target);
-    if(proxy&&original)proxy.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();original.click()});
-  });
   tiles();hud();paneInit(c);
   const D=0;if(D){const s0=document.getElementById('slides'),its=items(),ds=document.createElement('div');ds.className='slide dslide';ds.setAttribute('aria-label','청구 서류');
     const ms=its.filter(e=>e.classList.contains('missing')).map(e=>e.dataset.t);
@@ -2931,7 +2827,7 @@ function tutStart(){const c=tutPrep();st.tut=true;st.callAll=true;st.notice=true
    {sel:'#cctg',t:`어떤 건 문의인지 <b>[📋 이 건 심사 결과 보기]</b>를 눌러 확인하며 응대해요.`,done:()=>!!st.ccOpen,skip:()=>!c.call},
    {pos:'top',sel:'#copts',t:`고객 말이 끝나면 답변이 나와요. <b>사유·근거·다음 절차</b>를 정확하고 정중하게 안내하는 답을 고르세요.`,done:()=>!st.inCall||!!document.getElementById('cend'),skip:()=>!c.call},
    {sel:'#cend',t:`통화 결과가 나와요. <b>[통화 종료]</b>를 눌러요.`,done:()=>!st.inCall,skip:()=>!c.call},
-   {sel:null,t:`🎉 <b>튜토리얼 끝!</b> 실제 게임에서는<ul><li>시간이 계속 흘러요 (하루 = 실제 15분)</li><li>필요한 서류가 <b>미제출</b>이면 그 담보는 부지급</li><li>지급액이 0원이면 <b>부지급 사유</b> 선택</li><li>실손 담보가 있으면 담보 옆 <b>🧮 계산기</b>를 열어 영수증의 급여·비급여 항목을 입력하고 계산 결과를 적용해요. 계산기 사용은 <b>스토리 튜토리얼 8~10장(실손 데뷔·세대별 계산·비급여의 함정)</b>에서 직접 연습할 수 있어요.</li><li>일수형 담보는 <b>▾ 선택창</b>에서 실제 입원일수·지급일수를 선택하고, 선택형·등급형 담보는 표시된 선택지 중 서류와 지급기준에 맞는 항목을 골라요.</li><li><b>부지급 사유</b>는 미제출 서류, 보장 대상 아님, 면책기간 등 실제 서류와 약관 근거에 맞는 항목을 선택해야 해요. 근거가 불분명하면 임의로 고르지 말고 서류를 다시 확인해요.</li><li>서류끼리 이름·병원이 다르거나 날짜를 고친 흔적이 있으면 <b>🚩 사기 조사 의뢰</b></li><li>연속 정답 <b>🔥콤보</b>, 빠른 처리 <b>⚡보너스</b>, 매일 <b>🎯미션</b>으로 승진하세요!</li></ul>화면 가장자리의 <b>서류 보기·심사완료·심사도구</b>는 서류철 플래그 버튼이에요. 버튼을 각각 <b>0.5초 꾹 누른 채 원하는 화면 위치로 끌면</b> 개별 위치를 바꿀 수 있어요. 화면 밖으로 끌지 말고 원하는 곳에서 손을 떼세요. 이동 위치는 저장돼요. 메인 화면의 <b>⚙️ 설정 → 버튼 부착 위치</b>에서 왼쪽·오른쪽을 바꿀 수 있어요. 왼손잡이는 왼쪽, 오른손잡이는 오른쪽을 선택하면 편해요. 처음엔 <b>매우 쉬움 · 실손 제외</b>로 시작해 보세요. 서류가 어려우면 ⚙️ 설정에서 <b>간편 서류</b>로 바꿀 수 있어요.`,btn:'처음 화면으로',fin:true}];
+   {sel:null,t:`🎉 <b>튜토리얼 끝!</b> 실제 게임에서는<ul><li>시간이 계속 흘러요 (하루 = 실제 15분)</li><li>필요한 서류가 <b>미제출</b>이면 그 담보는 부지급</li><li>지급액이 0원이면 <b>부지급 사유</b> 선택</li><li>실손 담보가 있으면 담보 옆 <b>🧮 계산기</b>를 열어 영수증의 급여·비급여 항목을 입력하고 계산 결과를 적용해요. 계산기 사용은 <b>스토리 튜토리얼 8~10장(실손 데뷔·세대별 계산·비급여의 함정)</b>에서 직접 연습할 수 있어요.</li><li>일수형 담보는 <b>▾ 선택창</b>에서 실제 입원일수·지급일수를 선택하고, 선택형·등급형 담보는 표시된 선택지 중 서류와 지급기준에 맞는 항목을 골라요.</li><li><b>부지급 사유</b>는 미제출 서류, 보장 대상 아님, 면책기간 등 실제 서류와 약관 근거에 맞는 항목을 선택해야 해요. 근거가 불분명하면 임의로 고르지 말고 서류를 다시 확인해요.</li><li>서류끼리 이름·병원이 다르거나 날짜를 고친 흔적이 있으면 <b>🚩 사기 조사 의뢰</b></li><li>연속 정답 <b>🔥콤보</b>, 빠른 처리 <b>⚡보너스</b>, 매일 <b>🎯미션</b>으로 승진하세요!</li></ul>처음엔 <b>매우 쉬움 · 실손 제외</b>로 시작해 보세요. 서류가 어려우면 ⚙️ 설정에서 <b>간편 서류</b>로 바꿀 수 있어요.`,btn:'처음 화면으로',fin:true}];
   tsI=0;st.lv=0;inbox();window.scrollTo({top:0});startT();coach.hidden=false;tutRender();clearInterval(tsTimer);tsTimer=setInterval(tutPoll,250)}
 function tutEnd(go){clearInterval(tsTimer);tsTimer=null;coach.hidden=true;tspot.hidden=true;if(tsHl)tsHl.classList.remove('chl');tsHl=null;st.tut=false;st.callAll=false;st.ccOpen=false;
   if(go){st.lv=0;st.pick=false;st.newbie=!!CR.nb;st.vol=0}else if(st._keep)Object.assign(st,st._keep);start()}
@@ -3046,7 +2942,7 @@ function msgTick(){if(!st.msgs)return;if(st.evm)while(st.evm.length&&st.gm>=st.e
 
 /* ===== 게임 레이어: 콤보·도장·승진·미션·업적·사기·챌린지 ===== */
 const CK='claimCareer1';
-const CR={xp:0,ach:[],days:0,tot:{fraud:0,calls:0,sil:0},regs:null,ms:null,ch:{},snd:true,floatTabs:false};
+const CR={xp:0,ach:[],days:0,tot:{fraud:0,calls:0,sil:0},regs:null,ms:null,ch:{},snd:true};
 try{const s=JSON.parse(localStorage.getItem(CK));if(s)Object.assign(CR,s,{tot:Object.assign(CR.tot,s.tot||{})})}catch(e){}
 function saveCR(){try{localStorage.setItem(CK,JSON.stringify(CR))}catch(e){}}
 const RANKS=[['사원',0],['주임',600],['대리',1800],['과장',4000],['차장',8000],['부장',14000],['심사 장인',24000]];
@@ -5140,8 +5036,6 @@ function profHTML(){const r=rankOf(CR.xp),nx=RANKS[r+1],pc=nx?Math.round((CR.xp-
   return`<div class="prof"><div class="rk"><span class="rkb">${RANKS[r][0]}</span><div class="xpb" aria-hidden="true"><i style="width:${pc}%"></i></div><small>${nx?`${nx[0]}까지 ${nx[1]-CR.xp} XP`:'최고 직급'}</small><button id="snd" class="sndb" aria-pressed="${CR.snd}" aria-label="효과음">${CR.snd?'🔊':'🔇'}</button></div>
    <div class="pbtns"><button id="chb" class="chbtn">데일리 챌린지${chd?` <b>${chd.gr}</b>`:''}</button><button id="dexb" class="dexbtn" aria-label="수첩">수첩</button><button id="msb">일일미션</button><button id="acb" aria-label="업적">업적</button><button id="setb" class="setbtn" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6a.5.5 0 0 0 .1-.6l-2-3.5a.5.5 0 0 0-.6-.2l-2.5 1a7.4 7.4 0 0 0-1.7-1l-.4-2.6a.5.5 0 0 0-.5-.4h-4a.5.5 0 0 0-.5.4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1a.5.5 0 0 0-.6.2l-2 3.5a.5.5 0 0 0 .1.6L4.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6a.5.5 0 0 0-.1.6l2 3.5c.1.2.4.3.6.2l2.5-1c.5.4 1.1.7 1.7 1l.4 2.6c0 .2.3.4.5.4h4c.2 0 .5-.2.5-.4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1c.2.1.5 0 .6-.2l2-3.5a.5.5 0 0 0-.1-.6L19.4 13zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button></div></div>`}
 function openSet(){gOpen('⚙️ 설정',`<h4 class="gmh4">서류 형식</h4><div class="wzl"><button class="wzo" data-nb="0" aria-pressed="${!st.newbie}"><b>실제 양식</b><span>진짜 서류처럼 · 표와 도장까지</span></button><button class="wzo" data-nb="1" aria-pressed="${st.newbie}"><b>간편 서류</b><span>심사에 필요한 칸만 · 처음 할 때 추천</span></button></div>
-  <h4 class="gmh4">버튼 부착 위치</h4><p class="gmd">서류보기·심사완료·심사도구 플래그를 편한 엄지 쪽에 붙여요.</p><div class="wzl"><button class="wzo" data-fside="left" aria-pressed="${CR.floatSide==='left'}"><b>⬅ 왼쪽에 붙이기</b><span>왼손잡이에게 추천</span></button><button class="wzo" data-fside="right" aria-pressed="${CR.floatSide!=='left'}"><b>➡ 오른쪽에 붙이기</b><span>오른손잡이에게 추천</span></button></div>
-  <h4 class="gmh4">우측 탭 버튼</h4><p class="gmd">화면 가장자리의 서류보기·심사완료·심사도구 버튼을 표시할지 선택해요. 기본은 숨김이에요.</p><div class="wzl"><button class="wzo" data-ftabs="0" aria-pressed="${!CR.floatTabs}"><b>숨기기</b><span>기본 화면을 넓게 사용</span></button><button class="wzo" data-ftabs="1" aria-pressed="${CR.floatTabs}"><b>표시하기</b><span>화면 가장자리에서 빠르게 조작</span></button></div>
   <h4 class="gmh4">효과음</h4><div class="wzl"><button class="wzo" data-snd="1" aria-pressed="${CR.snd}"><b>🔊 켜기</b></button><button class="wzo" data-snd="0" aria-pressed="${!CR.snd}"><b>🔇 끄기</b></button></div>
   <h4 class="gmh4">기록</h4><div id="rstw"><button class="rstb" id="rst1">🗑 기록 초기화</button><p class="gmd">튜토리얼 진행, 시나리오, 최고 기록, 업적, 도감이 모두 지워져요.</p></div><button class="begin" id="gmx2s">닫기</button>`)}
 function rstAsk(){const w=document.getElementById('rstw');if(!w)return;w.innerHTML=`<div class="rstwarn" role="alert"><b>⚠️ 정말 초기화할까요?</b><p>아래 기록이 <b>전부 사라지고 되돌릴 수 없어요.</b></p><ul><li>튜토리얼 진행 (열린 장)</li><li>시나리오 모드 진행 상황</li><li>최고 기록 · 직급 · 경험치 · 미션</li><li>업적 · 햄스터 도감 · 콩벌레 도감</li></ul><div class="rstbtns"><button class="rstb" id="rstno">취소</button><button class="rstb danger" id="rstyes">네, 모두 지울게요</button></div></div>`;document.getElementById('rstno').focus()}
@@ -5156,8 +5050,6 @@ gmo.addEventListener('click',e=>{if(e.target===gmo||e.target.closest('#gmx'))ret
   if(b.id==='share2'){st.lastCh=CR.ch[today()];shareCh()}
   if(b.dataset.nb!==undefined){st.newbie=b.dataset.nb==='1';CR.nb=st.newbie;saveCR();openSet();return}
   if(b.dataset.snd!==undefined){if((b.dataset.snd==='1')!==CR.snd)togSnd();openSet();return}
-  if(b.dataset.ftabs!==undefined){CR.floatTabs=b.dataset.ftabs==='1';saveCR();document.body.classList.toggle('floatTabsOn',CR.floatTabs);openSet();return}
-  if(b.dataset.fside!==undefined){CR.floatSide=b.dataset.fside==='left'?'left':'right';saveCR();document.body.classList.toggle('floatLeft',CR.floatSide==='left');openSet();return}
   if(b.id==='gmxc'){gClose();return}if(b.id==='gmx2s'){gClose();if(st.scr==='start')start();return}
   if(b.dataset.sbt!==undefined){st.sbTab=+b.dataset.sbt;sbFill(st.sbTab);return}
   if(b.id==='nickSave'){const v=(document.getElementById('nickIn').value||'').replace(/[|]/g,'').trim().slice(0,10);CR.nick=v;saveCR();toast(v?`닉네임 저장: ${v}`:'닉네임을 지웠어요');const td=CR.ch[today()];if(v&&td)sbSubmit(today(),td).then(ok=>{if(ok)sbOpen()});return}
@@ -5423,43 +5315,39 @@ body.app.ingame .slide.list .cov:not(.wide) .nm .covName{display:inline!importan
 body.app.ingame .slide.list .cov:not(.wide) .nm .tg{display:inline-flex!important;vertical-align:middle!important;margin-left:3px!important}
 body.app.ingame .slide.list .cov:not(.wide) .nm .info{display:inline-flex!important;vertical-align:middle!important;margin:0 0 0 4px!important}
 
-/* ===== 응급실(3버튼 토글)·실손의료비도 한 줄로 =====
-   가장자리 탭(floatActions)은 기본적으로 숨겨져 있는데 탭을 피하는 오른쪽 여백(padding-right:104px 등)이 항상 남아 있었다.
-   탭이 숨겨진 기본 상태(:not(.floatTabsOn))에서만 그 여백을 없애고 한 줄 배치를 적용한다. 탭을 켜면 기존 배치 유지. */
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide .silin{padding-right:0!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .pfoot .total{padding-right:0!important}
+/* ===== 응급실(3버튼 토글)·실손의료비도 한 줄로 ===== */
 /* 응급실(3버튼)도 한 줄 */
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3)){grid-template-columns:minmax(0,1fr) auto!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{grid-column:2!important;grid-row:1!important;width:auto!important;justify-self:end!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{flex:none!important;padding:0 6px!important;font-size:12px!important;letter-spacing:-.4px}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.res{grid-row:2!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3)){grid-template-columns:minmax(0,1fr) auto!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{grid-column:2!important;grid-row:1!important;width:auto!important;justify-self:end!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{flex:none!important;padding:0 6px!important;font-size:12px!important;letter-spacing:-.4px}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.res{grid-row:2!important}
 /* 실손: 입력 행을 이름 옆으로, 안내 문구는 숨김 */
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:4px 8px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>:first-child{grid-column:1!important;grid-row:1!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>:first-child .am{display:none!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>.silin{grid-column:2!important;grid-row:1!important;width:auto!important;gap:4px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silv{width:92px!important;min-width:0!important;flex:none!important;font-size:15px!important;padding:0 8px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 7px!important;font-size:12px!important;min-height:44px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>.res{grid-column:1/-1!important;grid-row:2!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:4px 8px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin)>:first-child{grid-column:1!important;grid-row:1!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin)>:first-child .am{display:none!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin)>.silin{grid-column:2!important;grid-row:1!important;width:auto!important;gap:4px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silv{width:92px!important;min-width:0!important;flex:none!important;font-size:15px!important;padding:0 8px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 7px!important;font-size:12px!important;min-height:44px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin)>.res{grid-column:1/-1!important;grid-row:2!important}
 /* 보정: 3버튼 토글은 내용 폭만큼(잘리지 않게), 실손 이름 칸은 줄바꿈 */
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{width:max-content!important;max-width:none!important;min-width:0!important;overflow:visible!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{padding:0 5px!important;font-size:12px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3)){column-gap:6px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm{display:block!important;white-space:normal!important;word-break:keep-all!important;line-height:1.3!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .covName{display:inline!important;white-space:normal!important;font-size:clamp(11px,3.4vw,13.5px)!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .tg{display:inline-flex!important;vertical-align:middle!important;margin-left:3px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .info{display:inline-flex!important;vertical-align:middle!important;margin:0 0 0 3px!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{width:max-content!important;max-width:none!important;min-width:0!important;overflow:visible!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{padding:0 5px!important;font-size:12px!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3)){column-gap:6px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .nm{display:block!important;white-space:normal!important;word-break:keep-all!important;line-height:1.3!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .nm .covName{display:inline!important;white-space:normal!important;font-size:clamp(11px,3.4vw,13.5px)!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .nm .tg{display:inline-flex!important;vertical-align:middle!important;margin-left:3px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .nm .info{display:inline-flex!important;vertical-align:middle!important;margin:0 0 0 3px!important}
 /* 폭 강제 해제 */
-body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{width:auto!important;min-width:0!important;max-width:none!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm{min-width:0!important;max-width:100%!important;width:100%!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>:first-child{min-width:0!important}
+body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{width:auto!important;min-width:0!important;max-width:none!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .nm{min-width:0!important;max-width:100%!important;width:100%!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin)>:first-child{min-width:0!important}
 /* 실손 한 줄 다듬기: 입력 영역을 줄이고 이름 쪽 아이콘을 작게 */
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>.silin{gap:3px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silv{width:82px!important;font-size:14px!important;padding:0 6px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silin>span{font-size:13px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 5px!important;font-size:12px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .info{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important}
-body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:11px!important;white-space:nowrap!important;letter-spacing:-.3px}
+body.app.ingame .slide.list .cov.wide:has(>.silin)>.silin{gap:3px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silv{width:82px!important;font-size:14px!important;padding:0 6px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silin>span{font-size:13px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 5px!important;font-size:12px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .nm .info{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:11px!important;white-space:nowrap!important;letter-spacing:-.3px}
 </style>
 </body>
 </html>
