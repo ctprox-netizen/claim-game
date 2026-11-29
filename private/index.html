@@ -2348,26 +2348,34 @@ addEventListener('focus',()=>{if(st.tid)tick()});
 function hud(){const q=st.queue,dn=q.filter(x=>x.done&&x.by!=='ai').length;
   const set=(id,v)=>{const e=document.getElementById(id);if(e.textContent!==String(v))e.textContent=v};
   set('prog',`${dn} / ${q.length}`);set('score',st.score+(st.g&&st.g.combo>=2?' 🔥'+st.g.combo:''));document.body.classList.toggle('noscore',!(st.chR||st.vs));set('best',best?best.score:'-');
-  const bw=Math.floor(st.gm/540*200)/2+'%',bi=document.getElementById('barI');if(bi.style.width!==bw)bi.style.width=bw;
-  const k=document.getElementById('clk2');if(k){const w=q.filter(x=>!x.done).length,v=`<i class="clki">🕘 </i>${hm(st.gm)} · 대기 <b>${w}</b>건`;if(k.innerHTML!==v)k.innerHTML=v}}
+  const bw=Math.floor(st.gm/540*200)/2+'%',bi=document.getElementById('barI');if(bi.style.width!==bw)bi.style.width=bw;bi.dataset.l=prsLvl();
+  const k=document.getElementById('clk2');if(k){const w=q.filter(x=>!x.done).length,v=`<i class="clki">🕘 </i>${hm(st.gm)} · 대기 <b>${w}</b>건 ${dots(w,6)}`;if(k.innerHTML!==v)k.innerHTML=v}}
 function inbox(keep){st.scr='inbox';document.body.classList.add('app');document.body.classList.remove('ingame','startm','endm','subm');if(!keep){closeDoc(false);closeInfo(false)}
   const q=st.queue,wait=q.filter(x=>!x.done),done=q.filter(x=>x.done),left=540-st.gm;
   const row=it=>{const c=it.c,[cl,tx]=qst(it),stt=`<span class="qs ${cl}" id="qs${q.indexOf(it)}" data-t="${tx}">${tx}</span>`;
     return pxHTML(`<button class="qi${it.done?' dn':''}" data-q="${q.indexOf(it)}"><span class="qn">${it.id}</span><span class="qc">${it.urg&&!it.done?`<b class="urgb${it.urg.fail?' late':''}">⚡빠른지급 ${it.urg.fail?'기한 초과':'~'+hm(it.urg.dl)}</b> `:''}${it.reas?'<b class="reab">🔁담당 변경</b> ':''}${c.boss?'<b class="bossb">👑 주간 보스</b> ':''}${c.who} · ${c.groups.map(g=>g[0]).filter(n=>n!=='지급처').join('·')}</span><span class="qt">접수 ${hm(it.at)}</span>${stt}</button>`)};
   st.rowHTML=row;st.shown=q.length;
   app.innerHTML=`<section class="paper inbox"><div class="ibh"><h2>내 일정</h2><div class="clk" id="clkB">${hm(st.gm)}</div></div>
-   <p class="ibm" id="ibm">${ibmTxt()}</p>${vsHTML()}
+   <p class="ibm" id="ibm">${ibmTxt()}</p><div class="prs" id="prs" aria-hidden="true"><div class="prsb"><i id="prsI"></i></div><div class="prsd" id="prsD"></div></div>${vsHTML()}
    ${!st.tut?`<div class="mrow"><button class="mbox" id="cbox">${uiIc('phone')} 통화기록 <span>${cboxTxt()}</span></button><button class="mbox" id="mbox">${uiIc('mail')} 쪽지함 <span>${(st.msgAll||[]).length?mboxTxt():'0통'}</span></button></div>`:''}
    <div class="qscroll"><h3 class="qh">처리 대기</h3><div class="ql" id="qlw">${wait.length?wait.map(row).join(''):(()=>{const rem=(LS&&LS.time)?LS.arr.length:st.sched.length;return`<div class="qe" id="qe">${rem&&!st.tut?`<p>대기 중인 접수 건이 없어요.</p><button class="pull" id="pull">📥 다음 접수 미리 받기 <small>오늘 남은 ${rem}건</small></button>`:'대기 중인 접수 건이 없어요. 오늘 접수는 여기까지예요.'}</div>`})()}</div>
    ${done.length?`<h3 class="qh">처리 완료</h3><div class="ql">${done.slice().reverse().map(row).join('')}</div>`:''}</div>
    <button class="go ghost" id="quit">업무 종료하기</button></section>`;
-  hud()}
+  hud();pressUpd()}
 function qst(it){const cl=it.c.call;if(it.ai)return['ai',`🤖 AI 심사 중 ~${hm(it.ai.until)}`];if(it.by==='ai')return['ai',`🤖 AI 처리 ${it.right}/${it.items} · ${it.pts>=0?'+':''}${it.pts}`];return it.done?['ok',`완료${later()?'':` ${it.right}/${it.items} · +${it.pts}`}${cl?cl.state==='done'?(cl.end===1?' · 📞✓':' · 📞✗'):cl.state==='missed'?' · 📵':'':''}`]:it.req&&!it.arrived?['wait',`📨 보완 대기 ~${hm(it.arr)}`]:it.req?['new','📎 보완 서류 도착']:it.c.opened?['','심사 중']:['new','신규']}
 function ibmTxt(){const left=540-st.gm,w=st.queue.filter(x=>!x.done).length;return`근무 09:00~18:00 · 남은 시간 ${Math.floor(left/60)}시간 ${Math.floor(left%60)}분 · 대기 <b>${w}</b>건`}
+/* 압박 시각화: 남은 시간 막대(70%·90%에서 색 변화), 대기 도트, 오래 기다린 건 표시 */
+const WAIT1=45,WAIT2=90;
+function prsLvl(){const p=st.gm/540;return p>=.9?2:p>=.7?1:0}
+function dots(w,n=8){return`<span class="pdt">${'<i></i>'.repeat(Math.min(w,n))}${w>n?'<b>+</b>':''}</span>`}
+function pressUpd(){const q=st.queue,w=q.filter(x=>!x.done&&!x.ai);const I=document.getElementById('prsI'),D=document.getElementById('prsD'),P=document.getElementById('prs');
+  if(P){P.dataset.l=prsLvl();if(I)I.style.width=Math.max(0,100-st.gm/540*100)+'%';if(D)D.innerHTML=w.length?`대기 ${dots(w.length,12)}`:'대기 없음'}
+  q.forEach((it,i)=>{if(it.done)return;const b=document.querySelector(`.qi[data-q="${i}"]`);if(!b)return;const m=Math.max(0,Math.floor(st.gm-it.at)),l=m>=WAIT2?2:m>=WAIT1?1:0;b.dataset.w=l;const t=b.querySelector('.qt');if(t){const v=`접수 ${hm(it.at)}${m>=15?` · ${m>=60?Math.floor(m/60)+'시간 ':''}${m%60?m%60+'분 ':''}대기`.replace('  ',' '):''}`;if(t.textContent!==v)t.textContent=v}});
+  const lt=w.filter(it=>st.gm-it.at>=WAIT2).length;if(lt&&st.gm-(st.lateWarn||-999)>=60&&!st.tut){st.lateWarn=st.gm;toast(`⏰ 고객 ${lt}분이 오래 기다리고 있어요`)}}
 function inboxTick(){const q=st.queue,B=document.getElementById('clkB');if(!B)return;
-  B.textContent=hm(st.gm);document.getElementById('ibm').innerHTML=ibmTxt();
+  B.textContent=hm(st.gm);document.getElementById('ibm').innerHTML=ibmTxt();pressUpd();
   if(q.length>st.shown){const L=document.getElementById('qlw'),e=document.getElementById('qe');e&&e.remove();
-    for(let i=st.shown;i<q.length;i++)L.insertAdjacentHTML('beforeend',st.rowHTML(q[i]));st.shown=q.length}
+    for(let i=st.shown;i<q.length;i++){L.insertAdjacentHTML('beforeend',st.rowHTML(q[i]));L.lastElementChild.classList.add('qnew')}st.shown=q.length}
   q.forEach((it,i)=>{if(it.done)return;const s=document.getElementById('qs'+i);if(!s)return;const[cl,tx]=qst(it),nc='qs '+cl;if(s.className!==nc)s.className=nc;if(s.dataset.t!==tx){s.dataset.t=tx;s.textContent=tx;pxText(s)}})}
 function openQ(i){const it=st.queue[i];if(!it)return;st.xfo=false;if(st.scnRun&&st.scnBoost&&st.scnBoost.shy.length&&it.c.fraud&&!it.c._shy){it.c._shy=1;setTimeout(()=>toast(`🫣 ${nGa(st.scnBoost.shy[0])} 이 서류를 수상하게 쳐다봐요…`),400)}if(it.ai){toast('🤖 AI가 심사 중인 건이에요');return}if(it.by==='ai'){toast(`🤖 AI가 처리한 건이에요 (${it.right}/${it.items})`);return}it.mine=1;st.lastQ=i;st.cur=i;st.c=it.c;st.c._fresh=true;st.c.opened=1;st.c.sx=null;st.c.maxI=0;st.c.dsSeen=0;st.c.padTop=null;st.c.padTopN=null;st.done=it.done;st.scr='game';render(it.done);window.scrollTo({top:0})}
 function noticeHTML(c,res){
@@ -2654,6 +2662,7 @@ app.addEventListener('click',e=>{
   if(b.dataset.scd!=null){st.scdSel=+b.dataset.scd;scnPick();return}
   if(b.id==='scdGo'){CR.scn=scnNew(st.scdSel==null?1:st.scdSel);st.scdSel=null;saveCR();scnHub();return}
   if(b.id==='scnGo'){scnFlip(scnGo);return}
+  if(b.id==='roomTg'){const r=document.querySelector('.hbroom'),o=b.getAttribute('aria-expanded')==='true';r.hidden=o;b.setAttribute('aria-expanded',String(!o));b.querySelector('small').textContent=o?'3일차부터 열려요':'접기';if(!o)hubFit();return}
   if(b.dataset.hbi!=null||b.dataset.hbp||b.id==='hbRule'){const d=b.dataset.hbi!=null?b.nextElementSibling:document.getElementById(b.dataset.hbp?'hbpd':'hbrd'),open=b.getAttribute('aria-expanded')==='true';
     document.querySelectorAll('.hubc [aria-expanded="true"]').forEach(o=>o.setAttribute('aria-expanded','false'));document.querySelectorAll('.hubc .hbd').forEach(o=>{o.hidden=true});
     if(!open){const x=b.dataset.hbi!=null?(st.hbItems||[])[+b.dataset.hbi]:null;d.innerHTML=x?x.h:b.dataset.hbp?st.hbPets||'':scnRuleHTML(scnS());pxText(d);d.hidden=false;
@@ -4522,11 +4531,13 @@ function scnHub(){storyPrep();if(!scnHub.keep)rmPopX();document.body.classList.r
   const chip=(t,w,i)=>`<button class="hbc${w?' w':''}" data-hbp="1" aria-expanded="false">${t}</button>`,
     hamW=!H.gone&&(H.hu||H.di>=3||H.sick),isoW=I.dry,petW=p&&(p.hu||(p.k==='hog'&&p.ign));
   const act=items.filter(x=>x.act);
+  const fold=S.day<=2&&!S.pend&&!S.esc&&S.sick!==S.day;
+  if(S.day===3&&!S.pend&&!st.rmMsg){st.rmMsg=1;setTimeout(()=>toast('🐹 3일차부터 햄스터 방이 열렸어요. 컨디션과 햄스터도 돌봐 주세요'),700)}
   app.innerHTML=`<section class="paper end start wz scn hubc">
    <div class="hbtop"><h2 class="wzh">${uiIc('doc')} ${S.day}일차 <small>/ ${SCN_DAYS}</small></h2><span class="hbm">${S.rank?'👔 선임 · ':''}${scnDif(S).n} · <b>${f(S.money)}원</b>${S.arr?` · <b class="scw">⚠ 월세 ${S.arr}일 밀림</b>`:''}</span></div>
-   ${scnRoom(S)}
-   <div class="hbcond" title="방 안 물건을 눌러 보세요 (달력·우편함·PC·침대·창문·냉장고)"><b>${uiIc('batt')} ${c}</b><div class="cbar2" role="progressbar" aria-valuenow="${c}" aria-valuemin="0" aria-valuemax="100" aria-label="컨디션"><i style="width:${c}%" class="${c<45?'low':''}"></i></div><span>${condLab(c)} · ${WXN[S.wx||'sun']}</span></div>
-   <div class="hbchips" id="hbchips">${chip(`${uiIc('ham')} ${H.gone?'본가':`${H.n}마리`}${hamW?' '+uiIc('warn'):''}`,hamW)}${chip(`${uiIc('bug')} ${isoTotal(I)}마리${isoW?' '+uiIc('warn'):''}`,isoW)}${p?chip(`${D.ic} ${spOn(S)?'능력 ✨':'능력 꺼짐'}${petW?' ⚠':''}`,petW):''}</div><div class="hbd" id="hbpd" hidden></div>
+   ${fold?`<button class="wzb roomtg" id="roomTg" aria-expanded="false">${uiIc('home')} 방 보기 <small>3일차부터 열려요</small></button>`:''}<div class="hbroom"${fold?' hidden':''}>${scnRoom(S)}
+   <div class="hbcond" title=""방 안 물건을 눌러 보세요 (달력·우편함·PC·침대·창문·냉장고)"><b>${uiIc('batt')} ${c}</b><div class="cbar2" role="progressbar" aria-valuenow="${c}" aria-valuemin="0" aria-valuemax="100" aria-label="컨디션"><i style="width:${c}%" class="${c<45?'low':''}"></i></div><span>${condLab(c)} · ${WXN[S.wx||'sun']}</span></div>
+   <div class="hbchips" id="hbchips">${chip(`${uiIc('ham')} ${H.gone?'본가':`${H.n}마리`}${hamW?' '+uiIc('warn'):''}`,hamW)}${chip(`${uiIc('bug')} ${isoTotal(I)}마리${isoW?' '+uiIc('warn'):''}`,isoW)}${p?chip(`${D.ic} ${spOn(S)?'능력 ✨':'능력 꺼짐'}${petW?' ⚠':''}`,petW):''}</div><div class="hbd" id="hbpd" hidden></div></div>
    ${items.some(x=>!x.act)?`<div class="hbl">${items.map((x,i)=>x.act?'':`<button class="hbi${x.w?' w':''}${x.news?' n':''}" data-hbi="${i}" aria-expanded="false"><span>${x.t}</span><i aria-hidden="true">▾</i></button><div class="hbd" hidden></div>`).join('')}</div>`:''}
    ${act.map(x=>x.h).join('')}
    <div class="hbgo">${S.pend?`<button class="begin" id="scnSet">${uiIc('doc')} 퇴근 정산하기<small>${S.day}일차 근무 수입 ${f(S.pend.net)}원</small></button>`:S.esc&&hamAlive(S).length?`<button class="begin" id="scnGo" style="opacity:.55">${uiIc('ham')} 햄스터를 먼저 찾아요<small>방 그림에서 햄스터를 터치하세요</small></button>`:S.sick===S.day?`<button class="begin" id="scnSick">🛌 병가 쓰고 하루 쉬기<small>몸살 · ${S.day}일차 · 수입 0원 · 컨디션 +35</small></button>`:`<button class="begin" id="scnGo">${uiIc('sun')} ${S.day}일차 출근하기<small>${LV[lv].n}${sil?' · 실손 포함':''} · 접수 ${V.n} (${V.lo}~${V.hi}건) · 약 6분</small></button>`}
@@ -5369,6 +5380,31 @@ body.noscore .stats .stat:has(#score),body.noscore .stats .stat:has(#best){displ
 .erw span{font-weight:800}.erw em{font-style:normal;color:#5b544a;font-size:12px}
 .erw b.eo{color:#b45309}.erw b.eu{color:#1d4ed8}
 .errz{margin:10px 0 0;font-weight:700;color:#166534}
+
+/* ===== 첫날 허브 접기 / 압박 시각화 ===== */
+.roomtg{width:100%;min-height:44px;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800}
+.roomtg small{font-weight:600;color:#6b625a;font-size:12px}
+.hbroom[hidden]{display:none!important}
+.prs{margin:6px 0 10px}
+.prsb{height:10px;border:2px solid #1d1a17;border-radius:6px;background:#f2efe9;overflow:hidden}
+.prsb i{display:block;height:100%;background:#16a34a;transition:width .6s,background .4s}
+.prs[data-l="1"] .prsb i{background:#f59e0b}
+.prs[data-l="2"] .prsb i{background:#dc2626;animation:prsP 1s infinite alternate}
+@keyframes prsP{to{opacity:.55}}
+.prsd{margin-top:5px;font-size:12px;font-weight:800;color:#5b544a;display:flex;align-items:center;gap:6px}
+.pdt{display:inline-flex;align-items:center;gap:3px}
+.pdt i{width:8px;height:8px;border-radius:50%;background:#e08a00;box-shadow:0 0 0 1.5px #1d1a17}
+.pdt b{font-size:11px;line-height:1}
+.clk2 .pdt{margin-left:3px;vertical-align:middle}
+.clk2 .pdt i{width:6px;height:6px;box-shadow:0 0 0 1px #1d1a17}
+.bar i[data-l="1"]{background:#f59e0b}
+.bar i[data-l="2"]{background:#dc2626}
+.qi[data-w="1"]{border-color:#e08a00;box-shadow:inset 4px 0 0 #e08a00}
+.qi[data-w="2"]{border-color:#dc2626;box-shadow:inset 4px 0 0 #dc2626;background:#fff5f5}
+.qi[data-w="2"] .qt{color:#b91c1c;font-weight:800}
+.qi.qnew{animation:qnw .55s}
+@keyframes qnw{0%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.qi.qnew,.prs[data-l="2"] .prsb i{animation:none}}
 </style>
 </body>
 </html>
