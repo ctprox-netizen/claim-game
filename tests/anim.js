@@ -1,0 +1,10 @@
+const http=require('http'),fs=require('fs'),path=require('path');const {chromium}=require('playwright');
+const ROOT=path.resolve(__dirname,'..');
+const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.url.split('?')[0]));if(f.endsWith('/'))f+='index.html';fs.readFile(f,(e,d)=>{if(e){r.writeHead(404);r.end()}else{r.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});r.end(d)}})});
+(async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${srv.address().port}/private/`;const b=await chromium.launch();
+const ctx=await b.newContext({viewport:{width:390,height:780},hasTouch:true,isMobile:true});const p=await ctx.newPage();p.setDefaultTimeout(4000);
+await p.goto(base);await p.waitForTimeout(500);await p.locator('button',{hasText:'샌드박스 모드'}).first().click();await p.locator('button',{hasText:'출근하기'}).first().click();await p.locator('.qi').first().waitFor();await p.waitForTimeout(1200);
+await p.locator('.qi').first().click();await p.waitForTimeout(1200);
+await p.evaluate(()=>{window.__a=new Set();window.__t=()=>document.getAnimations().forEach(a=>{const t=a.effect&&a.effect.target;window.__a.add((a.animationName||a.transitionProperty||'?')+' @ '+(t?(t.tagName+'.'+String(t.className).slice(0,40)+(a.effect.pseudoElement||'')):'')+' dur='+a.effect.getTiming().duration)});const l=()=>{window.__t();requestAnimationFrame(l)};l()});
+await p.locator('.cov .seg button').first().click();await p.waitForTimeout(100);await p.locator('.cov .seg button').nth(1).click();await p.waitForTimeout(800);
+console.log((await p.evaluate(()=>[...window.__a])).join('\n'));await b.close();srv.close()})();
