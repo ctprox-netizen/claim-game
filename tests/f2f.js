@@ -22,20 +22,25 @@ const claim=async(tag)=>{await p.waitForFunction(()=>document.querySelectorAll('
  // 청구서를 맨 위로 가져온 뒤 도장을 끌어서 찍기
  let cc=await claimPt();for(let t=0;t<4&&!cc;t++){const o=await p.evaluate(()=>{const d=document.querySelector('.f2doc[data-t="청구서"]'),b=d.getBoundingClientRect();return{x:b.left+b.width/2,y:b.top+b.height/2}});const top=await p.evaluate(({x,y})=>{const t=document.elementFromPoint(x,y).closest('.f2doc');const r=t.getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}},o);await drag(top,{x:top.x+90,y:top.y+50});cc=await claimPt()}
  await drag(cc,{x:cc.x+6,y:cc.y+6});cc=await claimPt();
- if(run===0&&tag==='c1'){await p.locator('.f2doc[data-t="청구서"] .f2lens').click();await p.waitForTimeout(300);ok(await p.locator('.f2mod').count()===1,'청구서의 담보 이름 옆 돋보기로 규정 열림: '+await p.evaluate(()=>document.querySelector('.f2mod h4').textContent));await p.screenshot({path:OUT+`/f2f_${tag}_rule.png`});await p.locator('.f2cl').click()}
+ if(run===0&&tag==='c1'){await p.locator('.f2doc[data-t="청구서"] .f2lens').click();await p.waitForTimeout(300);ok(await p.locator('#f2rm').count()===1,'청구서의 담보 이름 옆 돋보기로 규정 열림: '+await p.evaluate(()=>document.querySelector('#f2rm h4').textContent));const rl=await p.evaluate(()=>[...document.querySelectorAll('#f2rm li')].map(x=>x.textContent));console.log('규정:',JSON.stringify(rl));ok(rl.length<=4&&rl.every(x=>x.length<=20),'규정이 짧고 핵심만');await p.screenshot({path:OUT+`/f2f_${tag}_rule.png`});await p.locator('#f2rm .f2cl').click();
+  // 서류를 크게 연 상태에서 돋보기를 눌러도 서류가 닫히지 않음
+  await p.locator('.f2doc[data-t="청구서"]').click({position:{x:14,y:14},force:true});await p.waitForTimeout(350);const big=await p.locator('#f2fm').count();if(big){await p.locator('#f2fm .f2lens').click();await p.waitForTimeout(300);ok(await p.locator('#f2fm').count()===1&&await p.locator('#f2rm').count()===1,'서류를 연 채 돋보기를 눌러도 서류가 닫히지 않음');await p.screenshot({path:OUT+`/f2f_${tag}_rule_over_doc.png`});await p.locator('#f2rm .f2cl').click();ok(await p.locator('#f2fm').count()===1,'규정을 닫으면 서류가 그대로 열려 있음');await p.locator('#f2fm .f2cl').click()}else console.log('(청구서 큰 서류 열기 건너뜀)')}
  const first=Math.random()<.5?0:1,second=1-first,SEL=['.f2sg','.f2sr'];
  const s0=await p.locator(SEL[first]).boundingBox();
- await drag(await center(SEL[first]),{x:cc.x,y:cc.y+34});
+ await drag(await center(SEL[first]),{x:cc.x-40,y:cc.y});
+ const dropMk=await p.locator('.f2mk').count();if(run===0)ok(dropMk===0,'청구서 위로 옮기기만 하면 바로 찍히지 않음');
  const s1=await p.locator(SEL[first]).boundingBox();
+ const tap=async sel=>{const c=await center(sel);await p.mouse.click(c.x,c.y);await p.waitForTimeout(300)};
+ await tap(SEL[first]);
  if(run===0)ok(Math.abs(s1.x-s0.x)>20||Math.abs(s1.y-s0.y)>20,'도장이 놓은 자리에 그대로 있음(제자리로 돌아가지 않음)');
  const st1=await p.evaluate(()=>({mk:document.querySelectorAll('.f2mk').length,dis:document.getElementById('f2ok').disabled}));
  if(run===0){ok(st1.mk===1&&!st1.dis,'도장 한 번 찍으면 자국이 생기고 심사 완료 활성화 '+JSON.stringify(st1));await p.screenshot({path:OUT+`/f2f_${tag}_stamp1.png`})}
- await drag(await center(SEL[second]),{x:cc.x-6,y:cc.y+40});
+ await drag(await center(SEL[second]),{x:cc.x+40,y:cc.y+4});await tap(SEL[second]);
  const st2=await p.evaluate(()=>({mk:document.querySelectorAll('.f2mk').length,old:document.querySelectorAll('.f2mk.old').length}));const lm=await lastMark();
  rec[rec.length-1].expect=second===0?'지급':'부지급';
  if(st2.mk!==2){const dbg=await p.evaluate(({cx,cy})=>{document.querySelectorAll('.f2stamp').forEach(s=>s.style.pointerEvents='none');const t=document.elementFromPoint(cx,cy);document.querySelectorAll('.f2stamp').forEach(s=>s.style.pointerEvents='');return{hit:t&&t.className+'|'+((t.closest('.f2doc')||{}).dataset||{}).t,stamps:[...document.querySelectorAll('.f2stamp')].map(x=>{const r=x.getBoundingClientRect();return[x.className,Math.round(r.left),Math.round(r.top)]}),docs:[...document.querySelectorAll('.f2doc')].map(d=>{const r=d.getBoundingClientRect();return[d.dataset.t,Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),d.style.zIndex]})}},{cx:cc.x-6,cy:cc.y+6});console.log('2번째 도장 실패',tag,JSON.stringify({cc,first,second,dbg}));await p.screenshot({path:OUT+'/dbg_fail.png'})}
  if(run===0){ok(st2.mk===2&&st2.old===1,'여러 번 찍을 수 있고 이전 도장은 흐려짐 '+JSON.stringify(st2));ok(lm===(second===0?'지급':'부지급'),'마지막 도장이 결정: '+lm);await p.screenshot({path:OUT+`/f2f_${tag}_stamp2.png`})}
- if(run===0){const n0=st2.mk,dk=await p.locator('#f2d').boundingBox(),sb=await center(SEL[0]);await drag(sb,{x:dk.x+30,y:dk.y+dk.height*.55});ok((await p.locator('.f2mk').count())===n0,'청구서 밖에 놓으면 도장이 찍히지 않고, 책상 어디든 놓을 수 있음');ok(!(await p.getByText('도장을 청구서').count()),'도장 안내 팝업 없음')}
+ if(run===0){const n0=st2.mk,dk=await p.locator('#f2d').boundingBox(),sb0=await center(SEL[second]),TOPSEL=await p.evaluate(({x,y})=>{const t=document.elementFromPoint(x,y);const st=t&&t.closest('.f2stamp');return st?(st.classList.contains('f2sg')?'.f2sg':'.f2sr'):null},sb0)||SEL[second],sb=await center(TOPSEL);const free=await p.evaluate(()=>{document.querySelectorAll('.f2stamp').forEach(x=>x.style.pointerEvents='none');const d=document.getElementById('f2d').getBoundingClientRect();let r=null;for(let y=d.bottom-110;y>d.top+20&&!r;y-=14)for(let x=d.left+30;x<d.right-30;x+=14){const t=document.elementFromPoint(x,y);if(t&&!t.closest('.f2doc')&&!t.closest('.f2ok')&&!t.closest('.f2stamp')){r={x,y};break}}document.querySelectorAll('.f2stamp').forEach(x=>x.style.pointerEvents='');return r});await drag(sb,free||{x:dk.x+30,y:dk.y+dk.height*.55});await tap(TOPSEL);ok((await p.locator('.f2mk').count())===n0,'청구서 밖에 놓으면 도장이 찍히지 않고, 책상 어디든 놓을 수 있음');ok(!(await p.getByText('도장을 청구서').count()),'도장 안내 팝업 없음')}
  await p.locator('#f2ok').click()};
 await claim('c1');
 await p.waitForFunction(()=>/창구 2 \/ 2/.test(document.getElementById('f2hd')?.textContent||''),null,{timeout:20000});

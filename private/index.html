@@ -4741,7 +4741,7 @@ const F2FPOOL=['상해수술비','질병수술비','골절진단비','대상포�
 const f2fPol=(con,cov,has)=>{const o=F2FPOOL.filter(x=>x!==cov).sort(()=>Math.random()-.5).slice(0,has?1:2),L=has?[cov,...o].sort(()=>Math.random()-.5):o;return F2FD('증권','계약일|'+fd(con),'가입 담보',...L)};
 const f2fPick=a=>a[Math.floor(Math.random()*a.length)],f2fR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const F2FK={
- flu:{n:'독감(인플루엔자) 치료비',rules:['<b>증권의 가입 담보</b>에 청구한 담보가 있어야 해요. 가입하지 않은 담보는 부지급이에요.','진단서에 <b>독감(인플루엔자) 진단</b>이 확인돼야 해요.','<b>독감 치료제(항바이러스제) 처방·투약</b>을 확인할 수 있는 서류가 있어야 해요.','진단코드가 <b>J11.1</b>(바이러스 미확인)이면 <b>양성 검사 소견</b>이 있어야 해요. J09·J10은 별도 검사서가 필요 없어요.'],
+ flu:{n:'독감(인플루엔자) 치료비',rules:['가입 담보인지 확인','진단서에 독감 진단','처방전에 항바이러스제','J11.1은 양성 검사 필요'],
   make(pay,who){const T=TODAY,con=addD(T,-f2fR(500,1500)),inc=addD(T,-f2fR(3,40)),cov=this.n;
    const claim=F2FD('청구서','이름|'+who,'청구 담보',cov),pol=f2fPol(con,cov,true);
    const code=f2fPick(['J09','J10.1','J11.1']),dx=F2FD('진단서','병명|인플루엔자','코드|'+code,'진단일|'+fd(inc)),rx=F2FD('처방전','약|오셀타미비르(항바이러스제)','처방일|'+fd(inc)),lab=F2FD('검사결과서','인플루엔자 항원 검사','결과|양성');
@@ -4752,7 +4752,7 @@ const F2FK={
    if(v==='nodoc')return{docs:[claim,pol,rx],ans:0,why:'진단서가 없어 독감 진단을 확인할 수 없어요'};
    if(v==='norx')return{docs:[claim,pol,dx],ans:0,why:'독감 치료제 처방·투약을 확인할 서류가 없어요'};
    return{docs:[claim,pol,F2FD('진단서','병명|인플루엔자(바이러스 미확인)','코드|J11.1','진단일|'+fd(inc)),rx],ans:0,why:'J11.1인데 양성 검사 소견이 없어요'}}},
- iHosp:{n:'상해입원일당',rules:['<b>증권의 가입 담보</b>에 청구한 담보가 있어야 해요. 가입하지 않은 담보는 부지급이에요.','진단서의 진단이 <b>상해</b>(코드 S·T)여야 해요. 질병 진단은 대상이 아니에요.','<b>입·퇴원확인서</b>로 입원 일수를 확인해야 해요.','<b>사고(상해) 경위</b>가 서류에서 확인돼야 해요. 경위가 없거나 확인이 불가하면 부지급이에요.'],
+ iHosp:{n:'상해입원일당',rules:['가입 담보인지 확인','진단서가 상해(S·T)','사고 경위 확인','입퇴원확인서 필요'],
   make(pay,who){const T=TODAY,con=addD(T,-f2fR(400,1500)),inc=addD(T,-f2fR(20,70)),days=f2fR(3,9),ad=addD(inc,1),di=addD(ad,days),cov=this.n;
    const claim=F2FD('청구서','이름|'+who,'청구 담보',cov),pol=f2fPol(con,cov,true),hos=F2FD('입퇴원확인서','입원|'+fd(ad),'퇴원|'+fd(di),'입원 일수|'+days+'일');
    const ij=f2fPick([['손목 골절','S62.60'],['쇄골 골절','S42.00'],['발목 염좌 및 긴장','S93.40'],['요추 골절','S32.00'],['무릎 인대 파열','S83.50']]),mech=f2fPick(['계단에서 넘어짐','빙판길에서 미끄러짐','자전거 타다 넘어짐','운동 중 부상']);
@@ -4764,7 +4764,7 @@ const F2FK={
    if(v==='nodoc')return{docs:[claim,pol,hos],ans:0,why:'진단서가 없어 상해 여부를 확인할 수 없어요'};
    if(v==='nocause')return{docs:[claim,pol,F2FD('진단서','병명|'+ij[0],'코드|'+ij[1],'진단일|'+fd(inc),'발생 경위|기재 없음'),hos],ans:0,why:'서류상 사고 경위가 없어 상해 여부를 확인할 수 없어요'};
    return{docs:[claim,pol,dx],ans:0,why:'입퇴원확인서가 없어 입원 일수를 확인할 수 없어요'}}},
- stone:{n:'요로결석진단비',rules:['<b>증권의 가입 담보</b>에 청구한 담보가 있어야 해요. 가입하지 않은 담보는 부지급이에요.','진단서에 <b>요로결석(N20~N23)</b> 진단이 확인돼야 해요.','진단일이 <b>계약일보다 앞서면</b> 계약 전 발생이라 부지급이에요.','계약일부터 <b>90일 이내</b> 진단은 면책기간이라 부지급이에요.'],
+ stone:{n:'요로결석진단비',rules:['가입 담보인지 확인','진단서에 요로결석(N20~N23)','진단일이 계약일 이후','계약 후 90일 이내는 면책'],
   make(pay,who){const T=TODAY,cov=this.n;let con=addD(T,-f2fR(400,1500)),inc=addD(T,-f2fR(5,60));const claim=()=>F2FD('청구서','이름|'+who,'청구 담보',cov),pol=()=>f2fPol(con,cov,true),dx=(nm,cd)=>F2FD('진단서','병명|'+nm,'코드|'+cd,'진단일|'+fd(inc)),rc=F2FD('진료비 영수증','진료과|비뇨의학과','진찰·검사료 포함');
    if(pay)return{docs:[claim(),pol(),dx('요로결석(신장결석)','N20.0')],ans:2,why:'요로결석 진단이 확인되고 계약일과 면책기간에도 문제가 없어요'};
    const v=f2fPick(['dx','nodoc','pre','wait','nopol']);
@@ -4810,7 +4810,7 @@ function f2fSpill(){const box=document.getElementById('f2docs');if(!box)return;s
 function f2fSync(){const cur=F2F.cur;if(!cur)return;const cl=cur.claims[cur.ci],m=document.getElementById('f2m0');if(m){m.textContent=cl.pick===2?'지급':cl.pick===0?'부지급':'미정';m.className='f2m'+(cl.pick===2?' g':cl.pick===0?' r':'')}
   const ok=document.getElementById('f2ok');if(ok)ok.disabled=!(cur.ready&&cl.pick>=0&&!cur.done)}
 function f2fModal(html){let m=document.getElementById('f2fm');if(m)m.remove();m=document.createElement('div');m.id='f2fm';m.className='f2mod';m.innerHTML=`<div class="f2mb">${html}<button class="f2cl" data-f2="close">닫기</button></div>`;document.body.appendChild(m)}
-function f2fRule(){const cl=F2F.cur.claims[F2F.cur.ci];f2fModal(`<h4>${cl.n} 지급 기준</h4><ul class="f2rl">${cl.rules.map(x=>`<li>${x}</li>`).join('')}</ul><p class="f2note">서류가 없거나 위 기준과 다르면 부지급이에요.</p>`)}
+function f2fRule(){const cl=F2F.cur.claims[F2F.cur.ci];document.getElementById('f2rm')?.remove();const m=document.createElement('div');m.id='f2rm';m.className='f2mod f2mod2';m.innerHTML=`<div class="f2mb f2rmb"><h4>${cl.n}</h4><ul class="f2rl">${cl.rules.map(x=>`<li>${x}</li>`).join('')}</ul><button class="f2cl" data-f2="closeRule">닫기</button></div>`;document.body.appendChild(m)}
 function f2fFinish(){const cur=F2F.cur;if(!cur||cur.done)return;const cl=cur.claims[cur.ci];if(cl.pick<0)return;sfx('stamp');
   cur.rows.push({n:cl.n,mine:cl.pick,cor:cl.ans,ok:cl.pick===cl.ans,w:cl.why,amt:cl.pick===cl.ans?0:cl.ans===2?-1:1});
   document.querySelectorAll('.f2stamp,.f2ok').forEach(e=>e.disabled=true);
@@ -4831,7 +4831,8 @@ function f2fResult(){f2fClear();const all=F2F.res.reduce((a,r)=>a+r.rows.length,
     <p class="f2af"><b>후일담</b> ${r.after}</p></div>`).join('')}
    <div class="f2btns"><button class="f2again" data-f2="again">다시 하기</button><button class="f2home" data-f2="exit2">처음 화면</button></div></div></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-f2]');if(!b)return;const a=b.dataset.f2,cur=F2F.cur;
-  if(a==='close'){document.getElementById('f2fm')?.remove();return}
+  if(a==='close'){document.getElementById('f2rm')?.remove();document.getElementById('f2fm')?.remove();return}
+  if(a==='closeRule'){document.getElementById('f2rm')?.remove();return}
   if(st.scr!=='f2f')return;
   if(a==='exit'){if(!F2F.exitArm){F2F.exitArm=1;b.textContent='한 번 더 누르면 나가요';f2fT(()=>{F2F.exitArm=0;if(b.isConnected)b.textContent='← 나가기'},2500);return}f2fExit();return}
   if(a==='exit2'){f2fExit();return}if(a==='again'){f2fStart();return}
@@ -4858,9 +4859,10 @@ function f2fStampAt(v,x,y,docEl){const cur=F2F.cur,cl=cur.claims[cur.ci],r=parse
   if(!drag.moved){drag.moved=true;drag.el.classList.add('drag')}
   const [l,t]=clampIn(drag.el,drag.l+dx,drag.t+dy);drag.el.style.left=l+'px';drag.el.style.top=t+'px';if(drag.k==='stamp'){drag.el.style.right='auto';drag.el.style.bottom='auto'}});
  const end=e=>{if(!drag||e.pointerId!==drag.id)return;const D=drag;drag=null;D.el.classList.remove('drag');
-  if(!D.moved)return;F2F.noClick=Date.now();if(D.k==='doc')return;
-  const el=D.el,r=el.getBoundingClientRect(),pts=[[r.left+r.width/2,r.top+r.height/2],[e.clientX,e.clientY]],all=[...document.querySelectorAll('.f2stamp')];all.forEach(x=>x.style.pointerEvents='none');
-  let dc=null,hx=0,hy=0;for(const [px,py] of pts){const t=document.elementFromPoint(px,py),d=t&&t.closest&&t.closest('.f2doc');if(d&&d.dataset.t==='청구서'){dc=d;hx=px;hy=py;break}}
+  if(D.moved){F2F.noClick=Date.now();return}
+  if(D.k!=='stamp')return;
+  const el=D.el,r=el.getBoundingClientRect(),all=[...document.querySelectorAll('.f2stamp')];all.forEach(x=>x.style.pointerEvents='none');
+  let dc=null,hx=0,hy=0;for(const [px,py] of [[r.left+r.width/2,r.top+r.height/2],[r.left+r.width/2,r.top+r.height*.72]]){const t=document.elementFromPoint(px,py),d=t&&t.closest&&t.closest('.f2doc');if(d&&d.dataset.t==='청구서'){dc=d;hx=px;hy=py;break}}
   all.forEach(x=>x.style.pointerEvents='');if(dc){f2fStampAt(D.v,hx,hy,dc);el.classList.remove('press');void el.offsetWidth;el.classList.add('press')}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  /* 키보드: 도장 버튼에서 Enter·Space → 청구서 가운데에 찍기 */
@@ -5655,6 +5657,11 @@ body.f2fm #app{flex:1;min-height:0;display:flex;justify-content:center;padding:0
 .f2lens{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:4px;vertical-align:middle;border:1.5px solid currentColor;border-radius:50%;background:rgba(255,255,255,.55);color:#2b2218;padding:0;cursor:pointer;touch-action:manipulation}
 .f2lens .pxi{width:15px;height:15px;margin:0}
 .f2big .f2lens{width:30px;height:30px}.f2big .f2lens .pxi{width:19px;height:19px}
+
+.f2mod2{z-index:330;background:rgba(10,7,5,.5)}
+.f2rmb{width:min(250px,100%);padding:12px 14px}
+.f2rmb h4{margin:0 0 6px;font-size:14px}
+.f2rl{gap:4px!important;font-size:13px!important;line-height:1.4!important}
 </style>
 </body>
 </html>
