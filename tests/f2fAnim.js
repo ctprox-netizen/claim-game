@@ -19,6 +19,6 @@ await p.screenshot({path:OUT+'/f2f_talk.png'});
 await p.evaluate(()=>{window.__bl=0;new MutationObserver(()=>{if(document.getElementById('f2c')?.classList.contains('blink'))window.__bl++}).observe(document.getElementById('f2c'),{attributes:true,attributeFilter:['class']})});
 await p.waitForTimeout(8000);ok((await p.evaluate(()=>window.__bl))>=1,'눈 깜빡임 발생: '+await p.evaluate(()=>window.__bl)+'회');
 // 혼잣말(20~30초)
-const t0=Date.now();await p.waitForFunction(()=>!document.getElementById('f2idle').hidden,null,{timeout:34000});const dt=(Date.now()-t0)/1000;
-const txt=await p.evaluate(()=>document.getElementById('f2idle').textContent);console.log('혼잣말:',txt,'(',Math.round(dt),'초 뒤 )');ok(true,'심사 중 혼잣말이 나옴');ok(await p.evaluate(()=>document.getElementById('f2c').classList.contains('talk')),'혼잣말 중 입이 움직임');await p.screenshot({path:OUT+'/f2f_idle.png'});
+const t0=Date.now();const before=await p.evaluate(()=>document.getElementById('f2say').textContent);await p.waitForFunction(b=>{const e=document.getElementById('f2say');return !e.hidden&&e.textContent!==b},before,{timeout:34000});const dt=(Date.now()-t0)/1000;
+const txt=await p.evaluate(()=>document.getElementById('f2say').textContent);console.log('혼잣말:',txt,'(',Math.round(dt),'초 뒤 )');ok(true,'심사 중 혼잣말이 나옴');ok(await p.evaluate(()=>document.getElementById('f2c').classList.contains('talk')),'혼잣말 중 입이 움직임');await p.screenshot({path:OUT+'/f2f_idle.png'});
 console.log('JS 오류:',errs.join('|')||'없음');await b.close();srv.close()})();

@@ -4832,7 +4832,7 @@ function f2fNext(){f2fClear();const who=F2F.order[F2F.n],nm=f2fPick(F2FP[who].na
   const claims=kinds.map(k=>{const pay=Math.random()<.5,m=F2FK[k].make(pay,nm);return{k,n:F2FK[k].n,rules:F2FK[k].rules,docs:m.docs,ans:m.ans,why:m.why,pick:-1}});
   const P=F2FP[who];F2F.cur={who,name:nm,claims,ci:0,ready:false,done:false,rows:[]};
   app.innerHTML=`<section class="f2f" id="f2f"><div class="f2h"><button class="f2x" data-f2="exit">← 나가기</button><span id="f2hd"></span><span class="f2b">BETA</span></div>
-  <div class="f2w" id="f2w"><div class="f2s l"></div><div class="f2s r"></div>${f2fFaceHtml(who)}<div class="f2idle" id="f2idle" hidden></div><div class="f2say" id="f2say" hidden></div></div>
+  <div class="f2w" id="f2w"><div class="f2s l"></div><div class="f2s r"></div>${f2fFaceHtml(who)}<div class="f2say" id="f2say" hidden></div></div>
   <div class="f2l"></div>
   <div class="f2d" id="f2d"><div class="f2docs" id="f2docs"></div>
    <button class="f2stamp f2sg" data-f2="stamp" data-v="2" aria-label="지급 도장"><b><span>지급</span></b></button><button class="f2stamp f2sr" data-f2="stamp" data-v="0" aria-label="부지급 도장"><b><span>부지급</span></b></button>
@@ -4841,7 +4841,7 @@ function f2fNext(){f2fClear();const who=F2F.order[F2F.n],nm=f2fPick(F2FP[who].na
   f2fT(()=>f2fLoad(P.open[Math.floor(Math.random()*P.open.length)](claims[0].n)),900+P.gait.d*1000+150)}
 function f2fLoad(line){const cur=F2F.cur,cl=cur.claims[cur.ci];cur.ready=false;
   document.getElementById('f2hd').textContent=`창구 ${F2F.n+1} / ${F2F.total}`+(cur.claims.length>1?` · 청구 ${cur.ci+1}/${cur.claims.length}`:'');
-  const s=document.getElementById('f2say');s.textContent=line;s.hidden=false;s.style.animation='none';void s.offsetWidth;s.style.animation='';f2fTalk(line.length*95);f2fIdleSchedule();
+  f2fSay(line);f2fIdleSchedule();
   const V=['v1','v2','v3'];let vi=Math.floor(Math.random()*3);
   document.getElementById('f2docs').innerHTML=cl.docs.map((d,i)=>`<div class="f2doc ${V[(vi+i)%3]}" role="button" tabindex="0" data-f2="doc" data-i="${i}" data-t="${d.t}" aria-label="${d.t}"><div class="f2in">${f2fHtml(d)}</div></div>`).join('');
   document.querySelectorAll('.f2stamp').forEach(b=>{b.disabled=false;b.style.left='';b.style.top='';b.style.right='';b.style.bottom=''});f2fSync();
@@ -4861,10 +4861,9 @@ function f2fFinish(){const cur=F2F.cur;if(!cur||cur.done)return;const cl=cur.cla
   document.querySelectorAll('.f2stamp,.f2ok').forEach(e=>e.disabled=true);
   if(cur.ci<cur.claims.length-1){const P=F2FP[cur.who];document.querySelectorAll('.f2doc').forEach((e,i)=>f2fT(()=>e.classList.add('sweep'),i*90));
     f2fT(()=>{cur.ci++;f2fLoad(P.more(cur.claims[cur.ci].n))},1200);return}
-  cur.done=true;const right=cur.rows.filter(x=>x.ok).length,tier=right===cur.rows.length?'perfect':right===0?'bad':'part',P=F2FP[cur.who],R=P.react[tier];
-  F2F.res.push({who:cur.who,name:cur.name,rows:cur.rows,tier,after:P.after[tier]});
-  const rl=R[Math.floor(Math.random()*R.length)],s=document.getElementById('f2say');s.textContent=rl;s.hidden=false;s.style.animation='none';void s.offsetWidth;s.style.animation='';f2fTalk(rl.length*95);
-  const idl=document.getElementById('f2idle');if(idl)idl.hidden=true;
+  cur.done=true;const right=cur.rows.filter(x=>x.ok).length,tier=right===cur.rows.length?'perfect':right===0?'bad':'part',P=F2FP[cur.who],paid=cur.rows.filter(x=>x.mine===2).length,ptier=paid===cur.rows.length?'perfect':paid===0?'bad':'part',R=P.react[ptier];
+  F2F.res.push({who:cur.who,name:cur.name,rows:cur.rows,tier,ptier,after:P.after[tier]});
+  const rl=R[Math.floor(Math.random()*R.length)];f2fSay(rl);const s=document.getElementById('f2say');
   f2fT(()=>{s.hidden=true;f2fWalk('out')},2200);
   f2fT(()=>document.getElementById('f2w')?.classList.remove('open'),2200+P.gait.d*1000+100);
   f2fT(()=>{F2F.n++;if(F2F.n>=F2F.total)f2fResult();else f2fNext()},2200+P.gait.d*1000+1000)}
@@ -4931,9 +4930,10 @@ function f2fWalk(dir){const c=document.getElementById('f2c');if(!c)return;const 
 function f2fTalk(ms){const c=document.getElementById('f2c');if(!c)return;c.classList.add('talk');clearTimeout(F2F.talkT);F2F.talkT=setTimeout(()=>c.classList.remove('talk'),Math.min(Math.max(ms,900),4200))}
 function f2fBlink(){const c=document.getElementById('f2c');if(!c||c.classList.contains('gone'))return;c.classList.remove('blink');void c.offsetWidth;c.classList.add('blink');if(Math.random()<.25)f2fT(()=>{c.classList.remove('blink');void c.offsetWidth;c.classList.add('blink')},320);f2fT(f2fBlink,f2fRnd(2400,5600))}
 function f2fIdleSchedule(){clearTimeout(F2F.idleT);F2F.idleT=setTimeout(f2fIdle,f2fRnd(20000,30000));F2F.tm.push(F2F.idleT)}
+function f2fSay(t){const b=document.getElementById('f2say');if(!b)return;clearTimeout(F2F.sayT);b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';f2fTalk(t.length*95)}
 function f2fIdle(){const cur=F2F.cur;if(!cur||cur.done||st.scr!=='f2f')return;if(document.getElementById('f2fm')){f2fIdleSchedule();return}
-  const L=F2FP[cur.who].idle,t=L[Math.floor(Math.random()*L.length)],b=document.getElementById('f2idle');if(!b)return;b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';f2fTalk(t.length*95);
-  f2fT(()=>{b.hidden=true},Math.max(3200,t.length*140));f2fIdleSchedule()}
+  const L=F2FP[cur.who].idle,t=L[Math.floor(Math.random()*L.length)],b=document.getElementById('f2say');if(!b)return;f2fSay(t);
+  F2F.sayT=setTimeout(()=>{if(!cur.done)b.hidden=true},Math.max(3600,t.length*160));F2F.tm.push(F2F.sayT);f2fIdleSchedule()}
 /* ===== 엔딩 (직장 + 햄스터 후일담 + 콩벌레 후일담) ===== */
 const ENDC=[['broke','💸 파산','월세가 3일 밀려서 원룸에서 쫓겨났어요. 햄스터는 본가로, 콩벌레 사육통은 친구 집으로 갔어요.','월세 3일 연체'],
  ['king','🏅 올해의 심사왕','20일 동안 정확도 <b>{acc}%</b>! 본사에서 표창장과 함께 정규직 전환 제안이 왔어요.','40건 이상 처리 · 20일 평균 정확도 95% 이상'],
@@ -5578,7 +5578,7 @@ body.f2fm #app{flex:1;min-height:0;display:flex;justify-content:center;padding:0
 .f2s{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#4a4030 0 4px,#3a3326 4px 8px);border:0 solid #1b1510;z-index:3;transition:transform .7s cubic-bezier(.6,0,.3,1)}
 .f2s.l{left:0;border-right-width:3px}.f2s.r{right:0;border-left-width:3px}
 .f2w.open .f2s.l{transform:translateX(-101%)}.f2w.open .f2s.r{transform:translateX(101%)}
-.f2say{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;padding:8px 11px;background:#0d0a08ee;border:2px solid #7b8458;color:#efe9d4;font-size:13.5px;line-height:1.45;font-weight:700;animation:f2in .3s}
+.f2say{position:absolute;left:10px;right:10px;bottom:10px;min-height:20px;z-index:4;padding:8px 11px;background:#0d0a08ee;border:2px solid #7b8458;color:#efe9d4;font-size:13.5px;line-height:1.45;font-weight:700;animation:f2in .3s}
 @keyframes f2in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .f2l{height:24px;flex:none;background:linear-gradient(#8a9264,#707a4e);border-top:3px solid #a3ab7a;border-bottom:4px solid #4d5535;position:relative}
 .f2l::before{content:"";position:absolute;left:50%;top:8px;width:36%;height:4px;background:#15110d;transform:translateX(-50%)}
