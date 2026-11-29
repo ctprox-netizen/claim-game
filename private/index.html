@@ -828,7 +828,7 @@ body.app .stw{padding:8px 0 2px}
 
 
 
-body.app.ingame .policy .pfoot{padding-bottom:90px!important}
+body.app.ingame .policy .pfoot{padding-bottom:24px!important}
 body.app.ingame .policy .pfoot .total{padding-bottom:5px}
 body.app.ingame .caseedi>summary{display:none!important}
 body.app.ingame .caseedi{display:none!important}
@@ -1346,7 +1346,7 @@ const pxObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterD
 pxObs.observe(document.body,{childList:true,subtree:true,characterData:true});pxText(document.body);
 (()=>{const vv=window.visualViewport;if(!vv)return;const set=()=>{const r=document.documentElement.style;r.setProperty('--kb',Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+'px');r.setProperty('--vvh',Math.round(vv.height)+'px')};vv.addEventListener('resize',set);vv.addEventListener('scroll',set);set()})();
 (()=>{const KEY='claimFootPad',root=document.documentElement,MINLIST=120;
-  const get=()=>{const v=parseFloat(root.style.getPropertyValue('--footpad'));return Number.isFinite(v)?v:90};
+  const get=()=>{const v=parseFloat(root.style.getPropertyValue('--footpad'));return Number.isFinite(v)?v:24};
   const set=v=>root.style.setProperty('--footpad',Math.round(v)+'px');
   const save=()=>{try{localStorage.setItem(KEY,String(get()))}catch(e){}};
   try{const v=parseFloat(localStorage.getItem(KEY));if(Number.isFinite(v))set(Math.max(0,Math.min(500,v)))}catch(e){}
@@ -5243,7 +5243,7 @@ body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:12px!impo
 /* ===== 심사창 높이 조절: 합계 위 구분선을 끌어 하단 영역(합계+버튼)의 위치를 조절 ===== */
 .pgrip{display:none}
 @media(max-width:700px){
-  body.app.ingame .policy .pfoot{position:relative!important;padding-bottom:var(--footpad,90px)!important}
+  body.app.ingame .policy .pfoot{position:relative!important;padding-bottom:var(--footpad,24px)!important}
   body.app.ingame .policy .pgrip{display:block;position:absolute;left:0;right:0;top:-15px;height:32px;z-index:6;cursor:row-resize;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
   body.app.ingame .policy .pgrip::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:5px;margin:-2px 0 0 -23px;border-radius:3px;background:#1d1a17;opacity:.5;transition:opacity .12s,background .12s,height .12s}
   body.app.ingame .policy .pgrip:hover::after,body.app.ingame .policy .pgrip:focus-visible::after{opacity:.85}
