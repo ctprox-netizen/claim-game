@@ -1,0 +1,189 @@
+<title>간편심사 UI 시안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 시안 4종을 세로로 나열, 각 시안은 허브·심사 화면 두 개의 폰 프레임 */
+:root{--bg:#f4f5f7;--fg:#1c2230;--sub:#5d6678;--line:#d9dde5;--card:#ffffff;--accent:#2f5fd0;
+ --f-ui:"Noto Sans KR",system-ui,sans-serif;--f-doc:"Nanum Myeongjo",serif;--f-cute:"Jua","Noto Sans KR",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171f;--fg:#e8ebf2;--sub:#9aa3b5;--line:#2c3342;--card:#1c212c;--accent:#7ea2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171f;--fg:#e8ebf2;--sub:#9aa3b5;--line:#2c3342;--card:#1c212c;--accent:#7ea2ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:40px}
+h1{font-size:26px;margin:0 0 6px;text-wrap:balance}
+.lead{color:var(--sub);margin:0;max-width:62ch}
+h2{font-size:20px;margin:0}
+.sec{display:grid;gap:14px;padding-top:28px;border-top:1px solid var(--line)}
+.sec header{display:grid;gap:4px}
+.sec header p{margin:0;color:var(--sub);max-width:62ch}
+.pts{display:flex;flex-wrap:wrap;gap:6px 8px;margin:2px 0 0;padding:0;list-style:none}
+.pts li{font-size:12.5px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;color:var(--sub);background:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.cap{font-size:12px;color:var(--sub);margin:6px 2px 0}
+.ph{width:292px;max-width:100%;height:600px;border-radius:30px;border:6px solid #1b1d24;overflow:hidden;position:relative;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.ph *{min-width:0}
+.cmp{display:grid;gap:10px;font-size:14px}
+.cmp table{border-collapse:collapse;width:100%}
+.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.cmp th{font-size:12px;color:var(--sub);font-weight:700}
+.tw{overflow-x:auto}
+
+/* ---------- 공통 목업 구조 ---------- */
+.m-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px}
+.m-body{flex:1;display:flex;flex-direction:column;gap:10px;padding:0 14px 12px;overflow:hidden}
+.m-room{height:150px;border-radius:14px;display:grid;place-items:center;position:relative;overflow:hidden}
+.m-room svg{width:96px;height:96px}
+.m-stat{display:flex;align-items:center;gap:10px}
+.m-bar{flex:1;height:8px;border-radius:99px;overflow:hidden}
+.m-bar i{display:block;height:100%;width:80%}
+.m-go{margin-top:auto;display:grid;place-items:center;font-weight:800;min-height:50px}
+.m-go small{display:block;font-weight:500;font-size:11px;opacity:.8}
+.m-sub{display:flex;gap:8px}.m-sub span{flex:1;text-align:center;font-size:12.5px;padding:9px 4px;font-weight:700}
+.m-claim{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:10px 14px}
+.m-tabs{display:flex;gap:6px;padding:0 14px 10px;font-size:12px}
+.m-tabs span{padding:5px 11px;font-weight:700}
+.m-pol{display:flex;flex-direction:column;gap:9px}
+.m-cov{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;font-weight:700;font-size:13.5px}
+.m-seg{display:flex;font-size:12.5px;flex:none}.m-seg span{padding:7px 11px;font-weight:700}
+.m-sum{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;font-size:12px;padding:0 2px}
+.m-sum b{font-size:19px}
+.m-acts{display:flex;gap:8px}.m-acts span{flex:1;text-align:center;font-size:13px;padding:10px 4px;font-weight:700}
+.m-fin{display:grid;place-items:center;font-weight:800;min-height:48px;font-size:15px}
+.m-q{font-size:11.5px;display:flex;align-items:center;gap:6px}
+.m-q i{display:inline-block;width:7px;height:7px;border-radius:50%}
+
+/* ---------- A 업무 도구 ---------- */
+.dA{background:#eef1f6;color:#1d2433}
+.dA .m-top{background:#fff;border-bottom:1px solid #dde2ec}
+.dA .m-top b{font-size:15px}
+.dA .m-top small{color:#6a7487;font-size:12px}
+.dA .m-room{background:#e3e9f4;border:1px solid #d3dbea}
+.dA .m-stat{background:#fff;border:1px solid #dde2ec;border-radius:8px;padding:9px 11px;font-size:12.5px}
+.dA .m-bar{background:#e3e7ef}.dA .m-bar i{background:#2f5fd0}
+.dA .m-go{background:#2f5fd0;color:#fff;border-radius:8px}
+.dA .m-sub span{background:#fff;border:1px solid #cfd6e3;border-radius:8px}
+.dA .m-claim{background:#fff;border-bottom:1px solid #dde2ec;color:#4a5468}
+.dA .m-tabs span{border-radius:6px;background:#fff;border:1px solid #cfd6e3;color:#4a5468}.dA .m-tabs span.on{background:#2f5fd0;color:#fff;border-color:#2f5fd0}
+.dA .m-cov{background:#fff;border:1px solid #dde2ec;border-radius:8px}
+.dA .m-cov.paid{box-shadow:inset 3px 0 0 #2f5fd0}
+.dA .m-seg{border:1px solid #cfd6e3;border-radius:6px;overflow:hidden}.dA .m-seg span.on{background:#2f5fd0;color:#fff}.dA .m-seg span.off{background:#e7eaf0}
+.dA .m-acts span{background:#fff;border:1px solid #cfd6e3;border-radius:8px}
+.dA .m-fin{background:#2f5fd0;color:#fff;border-radius:8px}
+.dA .m-q i{background:#e0a100}
+.dA .m-sum{color:#4a5468}
+
+/* ---------- B 서류철 ---------- */
+.dB{background:#c9b48f;color:#2b2218;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px)}
+.dB .m-top{font-family:var(--f-doc)}
+.dB .m-top b{font-size:17px}
+.dB .m-top small{color:#6b5a3e;font-size:12px}
+.dB .m-room{background:#efe3c8;border:1px solid #b09a6f;box-shadow:inset 0 0 0 5px #f7efd9}
+.dB .m-stat{font-size:12.5px;font-family:var(--f-doc);font-weight:700}
+.dB .m-bar{background:#b09a6f55}.dB .m-bar i{background:#6b8a4a}
+.dB .m-go{background:#7a2b22;color:#f9eed4;border-radius:3px;font-family:var(--f-doc);letter-spacing:.06em;box-shadow:0 3px 0 #4a1812}
+.dB .m-sub span{background:#f7efd9;border:1px solid #b09a6f;font-family:var(--f-doc)}
+.dB .m-claim{font-family:var(--f-doc);color:#5a4a31}
+.dB .m-tabs span{background:#e6d6b0;border:1px solid #b09a6f;border-bottom:0;border-radius:6px 6px 0 0;font-family:var(--f-doc)}.dB .m-tabs span.on{background:#fbf4e2}
+.dB .m-pol{background:#fbf4e2;border:1px solid #b09a6f;padding:10px;margin:0 -2px;box-shadow:2px 3px 0 #0002;position:relative}
+.dB .m-cov{background:#fffaf0;border:1px dashed #b09a6f;font-family:var(--f-doc)}
+.dB .m-seg{border:1px solid #6b5a3e}.dB .m-seg span.on{background:#2b2218;color:#fbf4e2}
+.dB .m-stampd{position:absolute;right:8px;top:-10px;transform:rotate(-8deg);border:2px solid #b3261e;color:#b3261e;font-weight:800;padding:0 8px;font-size:12px;font-family:var(--f-doc);background:#fbf4e2cc}
+.dB .m-acts span{background:#f7efd9;border:1px solid #b09a6f;font-family:var(--f-doc)}
+.dB .m-fin{background:#2b2218;color:#fbf4e2;border-radius:3px;font-family:var(--f-doc);letter-spacing:.08em}
+.dB .m-q{font-family:var(--f-doc)}.dB .m-q i{background:#b3261e}
+.dB .m-sum{font-family:var(--f-doc)}
+
+/* ---------- C 모바일 앱 ---------- */
+.dC{background:#f6f7f9;color:#17202e}
+.dC .m-top b{font-size:18px}
+.dC .m-top small{color:#7a8496;font-size:12px}
+.dC .m-room{background:linear-gradient(160deg,#d9f3ec,#cfe6fb);border-radius:22px}
+.dC .m-stat{background:#fff;border-radius:16px;padding:11px 13px;font-size:12.5px;box-shadow:0 2px 10px rgba(30,40,70,.07)}
+.dC .m-bar{background:#e6eaf0}.dC .m-bar i{background:#16b39a}
+.dC .m-go{background:#16b39a;color:#fff;border-radius:18px;box-shadow:0 8px 18px rgba(22,179,154,.35);min-height:54px}
+.dC .m-sub span{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(30,40,70,.07)}
+.dC .m-claim{color:#7a8496}
+.dC .m-tabs span{border-radius:99px;background:#e8ecf2;color:#4d586b}.dC .m-tabs span.on{background:#17202e;color:#fff}
+.dC .m-cov{background:#fff;border-radius:18px;box-shadow:0 2px 12px rgba(30,40,70,.08);padding:13px}
+.dC .m-seg{background:#eef1f5;border-radius:99px;padding:3px}.dC .m-seg span{border-radius:99px}.dC .m-seg span.on{background:#16b39a;color:#fff}
+.dC .m-acts span{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(30,40,70,.07)}
+.dC .m-fin{background:#17202e;color:#fff;border-radius:18px;min-height:54px}
+.dC .m-q i{background:#f59e0b}
+.dC .m-sum{color:#7a8496}
+
+/* ---------- D 따뜻한 캐릭터 ---------- */
+.dD{background:#fff4dc;color:#3b2a1a;font-family:var(--f-cute)}
+.dD .m-top b{font-size:19px;font-weight:400}
+.dD .m-top small{color:#9a7a52;font-size:12.5px}
+.dD .m-room{background:#ffe3b3;border-radius:24px;border:3px solid #3b2a1a}
+.dD .m-stat{background:#fff;border:3px solid #3b2a1a;border-radius:18px;padding:9px 12px;font-size:13px}
+.dD .m-bar{background:#f2dfbd;height:10px}.dD .m-bar i{background:#f59a3c}
+.dD .m-go{background:#ff8a4c;color:#fff;border:3px solid #3b2a1a;border-radius:22px;font-size:17px;font-weight:400;box-shadow:0 4px 0 #3b2a1a}
+.dD .m-sub span{background:#fff;border:3px solid #3b2a1a;border-radius:18px;font-weight:400}
+.dD .m-claim{color:#9a7a52}
+.dD .m-tabs span{border-radius:99px;background:#fff;border:2px solid #3b2a1a;font-weight:400}.dD .m-tabs span.on{background:#ffcf5a}
+.dD .m-bub{background:#fff;border:3px solid #3b2a1a;border-radius:18px;padding:9px 12px;font-size:13px;position:relative}
+.dD .m-bub::after{content:"";position:absolute;left:22px;bottom:-9px;width:14px;height:14px;background:#fff;border-right:3px solid #3b2a1a;border-bottom:3px solid #3b2a1a;transform:rotate(45deg)}
+.dD .m-cov{background:#fff;border:3px solid #3b2a1a;border-radius:18px;font-weight:400}
+.dD .m-seg{border:3px solid #3b2a1a;border-radius:99px;overflow:hidden}.dD .m-seg span{font-weight:400}.dD .m-seg span.on{background:#ff8a4c;color:#fff}
+.dD .m-acts span{background:#fff;border:3px solid #3b2a1a;border-radius:16px;font-weight:400}
+.dD .m-fin{background:#ff8a4c;color:#fff;border:3px solid #3b2a1a;border-radius:22px;box-shadow:0 4px 0 #3b2a1a;font-weight:400;font-size:17px}
+.dD .m-q i{background:#ff8a4c}
+.dD .m-sum{color:#9a7a52}
+@media (max-width:420px){.ph{width:100%}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>간편심사 UI 시안 네 가지</h1>
+  <p class="lead">아케이드풍이 아닌 방향으로 허브 화면과 심사 화면을 네 가지로 그려 봤습니다. 실제 게임 화면이 아니라 방향을 비교하기 위한 그림입니다. 마음에 드는 방향이나 섞고 싶은 부분을 알려 주세요.</p>
+</header>
+
+<div id="out"></div>
+
+<section class="sec">
+  <header><h2>네 방향 비교</h2></header>
+  <div class="cmp tw"><table>
+    <tr><th></th><th>A 업무 도구</th><th>B 서류철</th><th>C 모바일 앱</th><th>D 따뜻한 캐릭터</th></tr>
+    <tr><th>느낌</th><td>보험사 내부 시스템처럼 깔끔하고 빠름</td><td>종이 서류와 도장이 있는 사무실</td><td>요즘 금융 앱처럼 가볍고 부드러움</td><td>햄스터가 말을 걸어 주는 아기자기한 게임</td></tr>
+    <tr><th>강점</th><td>정보가 많아도 읽기 쉬움, 구현 부담 적음</td><td>이 게임의 소재(서류 심사)와 가장 잘 맞음</td><td>모바일에서 눌러 보기 편하고 세련됨</td><td>게임답고 정이 감, 기존 햄스터 요소와 연결</td></tr>
+    <tr><th>약점</th><td>게임 느낌이 약함</td><td>색이 다소 가라앉아 칙칙해 보일 수 있음</td><td>개성이 약해 다른 앱과 비슷해질 수 있음</td><td>업무 몰입감은 낮을 수 있음</td></tr>
+    <tr><th>작업량</th><td>작음 (색·선 정리)</td><td>중간 (질감·글꼴·도장)</td><td>중간 (카드·그림자·둥근 모서리)</td><td>큼 (캐릭터·말풍선·문구)</td></tr>
+  </table></div>
+</section>
+</div>
+
+<script>
+const hamster=c=>`<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="22" fill="${c[0]}"/><circle cx="16" cy="18" r="8" fill="${c[0]}"/><circle cx="48" cy="18" r="8" fill="${c[0]}"/><circle cx="16" cy="18" r="4" fill="${c[1]}"/><circle cx="48" cy="18" r="4" fill="${c[1]}"/><ellipse cx="32" cy="42" rx="12" ry="9" fill="${c[2]}"/><circle cx="24" cy="32" r="2.6" fill="#2b2218"/><circle cx="40" cy="32" r="2.6" fill="#2b2218"/><ellipse cx="32" cy="38" rx="3" ry="2" fill="#c0576b"/></svg>`;
+function phones(d,pal,opts){
+  const o=opts||{};
+  const hub=`<div><div class="ph d${d}">
+    <div class="m-top"><div><b>${o.day||'1일차'}</b> <small>/ 20 · 보통</small></div><small>${o.money||'20,000원'}</small></div>
+    <div class="m-body">
+      ${o.bubble?`<div class="m-bub">${o.bubble}</div>`:''}
+      <div class="m-room">${hamster(pal)}</div>
+      <div class="m-stat"><span>컨디션</span><div class="m-bar"><i></i></div><b>80</b></div>
+      <div class="m-sub"><span>방 보기</span><span>규칙</span></div>
+      <div class="m-go">${o.go||'1일차 출근하기'}<small>접수 4~8건 · 약 6분</small></div>
+    </div></div><p class="cap">허브 화면</p></div>`;
+  const rev=`<div><div class="ph d${d}">
+    <div class="m-claim"><span>2026-111973011</span><span class="m-q"><i></i>대기 2건 · 09:04</span></div>
+    <div class="m-tabs"><span>청구서</span><span class="on">증권</span><span>진단서</span></div>
+    <div class="m-body">
+      <div class="m-pol">${d==='B'?'<span class="m-stampd">검토중</span>':''}
+        <div class="m-cov paid"><span>요로결석진단비</span><div class="m-seg"><span class="off">부지급</span><span class="on">지급</span></div></div>
+        <div class="m-cov"><span>질병수술비</span><div class="m-seg"><span class="on">부지급</span><span>지급</span></div></div>
+      </div>
+      <div class="m-sum"><span>결정 지급액 합계</span><b>200,000원</b></div>
+      <div class="m-acts"><span>서류보기</span><span>심사도구</span></div>
+      <div class="m-fin">심사완료</div>
+    </div></div><p class="cap">심사 화면 (결과는 업무 종료 후에 안내)</p></div>`;
+  return hub+rev;
+}
+const S=[
+ {d:'A',t:'A. 업무 도구',p:'보험사 내부 시스템처럼 차분하고 선명한 화면. 흰 카드와 얇은 선, 파란색 한 가지로 상태를 구분합니다.',tags:['차분한 회청색 배경','파란 포인트 1색','얇은 1px 선','상태는 왼쪽 띠로'],pal:['#c8a77a','#e9b7a6','#f3dcc3']},
+ {d:'B',t:'B. 서류철',p:'종이 서류와 도장이 있는 사무실. 이 게임의 소재를 그대로 화면으로 가져옵니다. 제목은 명조체, 도장은 붉은 잉크색입니다.',tags:['크라프트 책상 위 서류','명조 제목','붉은 도장','점선 항목 구분'],pal:['#c8a77a','#e9b7a6','#f3dcc3']},
+ {d:'C',t:'C. 모바일 앱',p:'요즘 금융·생활 앱처럼 큰 둥근 카드와 부드러운 그림자. 민트색 포인트에 흰 바탕으로 가볍게 보입니다.',tags:['큰 둥근 카드','그림자로 구분','민트 포인트','알약형 토글'],pal:['#d7ad7f','#f0c4b4','#f8e2cf']},
+ {d:'D',t:'D. 따뜻한 캐릭터',p:'아케이드가 아니라 아기자기한 힐링 게임 쪽입니다. 햄스터가 말을 걸고, 버튼은 통통하고 윤곽선이 굵습니다.',tags:['크림색 바탕','주황 포인트','햄스터 말풍선','통통한 윤곽선 버튼'],pal:['#e8b36a','#f2c7a4','#fbe3c4'],o:{bubble:'오늘 첫 접수가 들어왔어요! 서류를 꼼꼼히 봐 주세요.',go:'출근하기'}},
+];
+document.getElementById('out').innerHTML=S.map(s=>`<section class="sec"><header><h2>${s.t}</h2><p>${s.p}</p><ul class="pts">${s.tags.map(t=>`<li>${t}</li>`).join('')}</ul></header><div class="row">${phones(s.d,s.pal,s.o)}</div></section>`).join('');
+</script>
