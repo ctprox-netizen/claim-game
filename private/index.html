@@ -75,8 +75,9 @@
 .cov.pop[data-st]:not([data-st=""])::after{animation:stp .28s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes stp{from{transform:rotate(-6deg) scale(2.2);opacity:0}60%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.cov.pop[data-st]::after{animation:none}}
+
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nanum+Myeongjo:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;800;900&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 사무실 책상 위 실무 게임 — 차분하지만 손에 잡히는 서류 감각
    IDEA: 청구 서류 더미와 보험증권을 나란히 놓고 담보마다 도장을 찍는 심사 데스크
@@ -1208,6 +1209,16 @@ body.app.ingame .floatActions button{
     justify-self:end!important;
   }
 }
+/* 서류는 인쇄물처럼 명조, 앱 UI는 고딕으로 분리 */
+.form,.doc,.form h3.ft,.doc h3,.form th,.form .fsub,.doc dl,.doc h3 em{font-family:"Nanum Myeongjo","Noto Serif KR","AppleMyungjo","Batang",serif}
+.form th,.form h3.ft,.doc h3{font-weight:800}
+.form td,.doc dd{font-weight:400}.form td b,.doc dd b{font-weight:800}
+.form{box-shadow:0 1px 0 rgba(0,0,0,.05),0 8px 16px -10px rgba(70,45,20,.4)}
+/* 채점 결과: 담보 카드 왼쪽 띠 (정답=파랑, 오답=호박색) — 색만으로 구분하지 않고 ✓/✗ 글자도 함께 표시 */
+.cov:has(.res .mk.ok),.cov:has(.res .mk.bad){position:relative}
+.cov:has(.res .mk.ok)::before,.cov:has(.res .mk.bad)::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;border-radius:0 3px 3px 0;pointer-events:none}
+.cov:has(.res .mk.ok)::before{background:var(--blue)}
+.cov:has(.res .mk.bad)::before{background:var(--amber)}
 </style>
 
 <style id="mobile-coverage-decision-layout-fix">
