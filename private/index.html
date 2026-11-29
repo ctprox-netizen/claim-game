@@ -1377,6 +1377,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const addD=(d,n)=>new Date(d.getTime()+n*DAY);
 const fd=d=>`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`;
 const won=n=>n>=1e4?(n/1e4).toLocaleString('ko-KR')+'만원':n.toLocaleString('ko-KR')+'원';
+const gLbl=t=>String(t).replace(/\s+[\d.,]+만?$/,'');
 const CG=[0,2e6,15e5,1e6,7e5,5e5,4e5,3e5,2e5,15e4,1e5,7e4,5e4,3e4,2e4],CGL=['부지급',...CG.slice(1).map((v,i)=>`${i+1}급 ${v>=1e4?(v/1e4)+'만':v}`)],GR=[0,1e5,2e5,5e5,1e6,2e6],GRL=['부지급','1종 10만','2종 20만','3종 50만','4종 100만','5종 200만'];
 const COV={shingles:{n:'대상포진진단비',amt:3e5,dx:1},gout:{n:'통풍진단비',amt:3e5,dx:1},infect:{n:'11대 특정감염병진단비',lv2:1,amt:2e5,dx:2},stone:{n:'요로결석진단비',amt:2e5,dx:1},elbow:{n:'엘보우(상과염)진단비',amt:1e5,dx:1},cpolyp:{n:'결장폴립진단비',amt:2e5,dx:1},gpolyp:{n:'위폴립진단비',amt:2e5,dx:1},wound:{n:'창상봉합술치료비',amt:1e5},flu:{n:'독감(인플루엔자) 치료비',amt:2e5},burn:{n:'화상진단비',amt:3e5},
   er:{n:'응급실내원비',opts:['부지급','비응급 2만','응급 10만'],vals:[0,2e4,1e5],am:'응급 10만원 · 비응급 2만원'},
@@ -2065,7 +2066,7 @@ function policyHTML(c,res){
   <p class="hint">청구 항목별로 <b>가입한 담보</b>만 보여요. 가입 조건과 금액은 폴더의 <b>보험증권</b>에서 확인하세요.</p></div>
   <div class="slides" id="slides">
   ${(()=>{const RW=c.covs.map((k,i)=>{const gh='',lk=k==='pay'&&!payShown(c,res);if(k==='pay')return '';if(lk&&res)return '';if(k==='sil')return gh+silRow(i);const C=COV[k],L=C.carG?CGL:C.grade?GRL:C.opts||['부지급','','지급'];
-    const dn=dGet(c,i),ctl=isDay(k)?`<button class="sel selb dayb" data-dp="${i}" aria-haspopup="dialog" aria-label="${C.n} 보상 ${dUnit(k)}수: ${dn?dn+dUnit(k):'부지급'}" ${res?'disabled':''}><span>${dn?`<b>${dn}${dUnit(k)}</b>`:'부지급'}</span><i aria-hidden="true">▾</i></button>`:C.grade||C.carG?`<button class="sel selb" data-gp="${i}" aria-haspopup="listbox" aria-label="${C.n} 결정: ${L[c.pick[i]]}" ${res?'disabled':''}><span>${L[c.pick[i]]}</span><i aria-hidden="true">▾</i></button>`
+    const dn=dGet(c,i),ctl=isDay(k)?`<button class="sel selb dayb" data-dp="${i}" aria-haspopup="dialog" aria-label="${C.n} 보상 ${dUnit(k)}수: ${dn?dn+dUnit(k):'부지급'}" ${res?'disabled':''}><span>${dn?`<b>${dn}${dUnit(k)}</b>`:'부지급'}</span><i aria-hidden="true">▾</i></button>`:C.grade||C.carG?`<button class="sel selb" data-gp="${i}" aria-haspopup="listbox" aria-label="${C.n} 결정: ${L[c.pick[i]]}" ${res?'disabled':''}><span>${gLbl(L[c.pick[i]])}</span><i aria-hidden="true">▾</i></button>`
       :`<div class="seg" role="group" aria-label="${C.n} 결정">${L.map((t,v)=>t?`<button data-i="${i}" data-v="${v}" aria-pressed="${c.pick[i]===v}" ${res?'disabled':''}>${t}</button>`:'').join('')}</div>`;
     return gh+`<div class="cov${k==='pay'?' wide':''}${lk?' locked':''}${c.pop===i?' stpop':''}" data-cov="${k}" data-st="${(c.tch&&c.tch[i]&&!res&&!lk&&!isDay(k)&&!C.grade&&!C.carG&&['부지급','지급'].includes(L[c.pick[i]]))?L[c.pick[i]]:''}" data-cg="${c.gi[i]}" style="background:${['#f3f7fb','#f5f7f1','#fbf5ef','#f5f2fa'][Math.abs(c.gi[i])%4]};border-color:${['#d9e5ef','#dfe8d5','#eee0d2','#e5dced'][Math.abs(c.gi[i])%4]}" ${lk?'aria-disabled="true"':''}><div><div class="nm"><span class="covName">${C.n}</span>${tag(k)}${lk?mag(k).replace('<button ','<button disabled tabindex="-1" '):mag(k)}</div></div>${lk?ctl.replace(/<button /g,'<button disabled tabindex="-1" '):ctl}
     ${res&&(c.flag||c.inv||c.nd||c.xfr||isBig(c))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
@@ -2224,7 +2225,7 @@ document.addEventListener('click',e=>{if(!calc.hidden&&!calc.contains(e.target)&
 const gpop=document.getElementById('gpop');let gpFrom=null;
 function openGp(i,btn){closeCalc();closeInfo(false);closeDoc(false);gpFrom=btn;const c=st.c,C=COV[c.covs[i]],L=C.carG?CGL:GRL;
   gpop.className='pop gpop'+(C.carG?' many':'');
-  gpop.innerHTML=`<div class="ph"><b>${C.n}</b><button id="gpx" aria-label="닫기">✕</button></div><div class="gpl">${L.map((t,v)=>`<button role="option" data-gv="${v}" data-gi="${i}" aria-selected="${c.pick[i]===v}">${t}</button>`).join('')}</div>`;
+  gpop.innerHTML=`<div class="ph"><b>${C.n}</b><button id="gpx" aria-label="닫기">✕</button></div><div class="gpl">${L.map((t,v)=>`<button role="option" data-gv="${v}" data-gi="${i}" aria-selected="${c.pick[i]===v}" aria-label="${t}">${gLbl(t)}</button>`).join('')}</div>`;
   gpop.hidden=false;btn.setAttribute('aria-expanded','true');place(btn,gpop);const s=gpop.querySelector('[aria-selected="true"]');s&&s.focus({preventScroll:true})}
 function openDp(i,btn){closeCalc();closeInfo(false);closeDoc(false);gpFrom=btn;const c=st.c,k=c.covs[i],C=COV[k],u=dUnit(k),MX=Math.max(30,dGet(c,i)+5),IH=44;
   gpop.className='pop gpop wpop';
@@ -5256,7 +5257,7 @@ body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:12px!impo
 }
 
 /* 일당·등급 드롭다운은 내용 폭만큼만, 이름 칸과 돋보기는 나란히(돋보기가 둘째 줄로 떨어지지 않음) */
-body.app.ingame .slide.list .cov:not(.wide)>.sel{width:auto!important;min-width:96px!important;max-width:158px!important;padding:0 8px!important;font-size:13px!important}
+body.app.ingame .slide.list .cov:not(.wide)>.sel{width:78px!important;min-width:78px!important;max-width:78px!important;padding:0 8px!important;font-size:13px!important}
 body.app.ingame .slide.list .cov:not(.wide)>.sel>span{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:13px!important;letter-spacing:-.2px}
 body.app.ingame .slide.list .cov:not(.wide) .nm{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:4px!important;white-space:normal!important}
 body.app.ingame .slide.list .cov:not(.wide) .nm .covName{display:block!important;flex:0 1 auto!important;min-width:0!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important}
