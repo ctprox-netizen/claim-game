@@ -1,0 +1,150 @@
+<title>대면 심사 컨셉</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* 레이아웃: 세 장면(접수·대조·도장)을 폰 프레임 3개로 나란히, 아래에 장단점과 절충안 */
+:root{--bg:#efe6d2;--fg:#2b2218;--sub:#6b5a3e;--line:#cdbd97;--card:#fbf4e2;--accent:#7a2b22;--f-ui:"Noto Sans KR",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#efe6d2;--sub:#b5a583;--line:#3b3224;--card:#272017;--accent:#e08a7e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1d1812;--fg:#efe6d2;--sub:#b5a583;--line:#3b3224;--card:#272017;--accent:#e08a7e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 var(--f-ui);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 56px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:30px}
+h1{font-size:24px;margin:0 0 6px;text-wrap:balance}
+h2{font-size:18px;margin:0 0 8px}
+.lead{margin:0;color:var(--sub);max-width:64ch}
+.row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.col{display:grid;gap:8px;justify-items:start}
+.cap{margin:0;font-weight:700;font-size:14px}
+.sub{margin:0;color:var(--sub);font-size:13px;max-width:300px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.box h3{margin:0 0 6px;font-size:15px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:14px}
+
+/* ---- 폰 프레임 ---- */
+.ph{position:relative;width:300px;max-width:100%;height:620px;border-radius:28px;border:6px solid #1b1d24;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.2);background:#d9c9a3;color:#2b2218;display:flex;flex-direction:column}
+.ph *{min-width:0}
+.hud{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:#f7efd9;border-bottom:1px solid #b09a6f;font-size:12px;font-weight:700}
+.dots{display:inline-flex;gap:3px;vertical-align:middle;margin-left:4px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#c9871f;box-shadow:0 0 0 1px #2b2218}
+/* 벽·창구 */
+.wall{position:relative;height:250px;background:linear-gradient(#e9dcc0,#e1d1ad);border-bottom:6px solid #8a7447;overflow:hidden}
+.wall::before{content:"";position:absolute;left:14px;top:14px;width:70px;height:92px;background:#b9d3e3;border:4px solid #8a7447;box-shadow:inset 0 0 0 3px #e9f3f8}
+.wall::after{content:"";position:absolute;right:16px;top:20px;width:46px;height:60px;background:#f7efd9;border:3px solid #8a7447;box-shadow:inset 0 14px 0 -8px #7a2b22}
+.cust{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%)}
+.cust svg{display:block;width:150px;height:auto;image-rendering:pixelated}
+.q{position:absolute;bottom:-2px;opacity:.5;filter:brightness(.7)}
+.q svg{width:70px;height:auto;display:block}
+.bub{position:absolute;z-index:3;left:12px;right:12px;top:12px;background:#fffdf7;border:2px solid #2b2218;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45;font-weight:600;box-shadow:0 2px 0 #2b2218}
+.bub::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fffdf7;border-right:2px solid #2b2218;border-bottom:2px solid #2b2218;transform:translateX(-50%) rotate(45deg)}
+.bub.t{top:auto;bottom:auto}
+/* 접수대 */
+.desk{flex:1;position:relative;background:repeating-linear-gradient(0deg,#c8b48c 0 2px,#cdb993 2px 6px);padding:12px;display:grid;gap:10px;align-content:start}
+.paper{background:#fbf4e2;border:1px solid #b09a6f;box-shadow:2px 3px 0 rgba(0,0,0,.18);padding:8px 10px;font-size:11.5px;line-height:1.5}
+.paper h4{margin:0 0 4px;font-size:12.5px;font-family:"Nanum Myeongjo",serif}
+.tray{display:flex;gap:8px}
+.tray .paper{flex:1;transform:rotate(-1.5deg)}
+.tray .paper:nth-child(2){transform:rotate(1deg)}
+.tray .paper:nth-child(3){transform:rotate(-.5deg)}
+.btn{display:grid;place-items:center;min-height:42px;border-radius:8px;font-weight:800;font-size:14px}
+.btn.p{background:#7a2b22;color:#fbf4e2;box-shadow:0 2px 0 #4a1812}
+.btn.s{background:#f7efd9;border:1px solid #b09a6f}
+.btnrow{display:flex;gap:8px}.btnrow .btn{flex:1}
+/* 대조 장면 */
+.doc{background:#fbf4e2;border:1px solid #b09a6f;box-shadow:2px 3px 0 rgba(0,0,0,.2);padding:10px 12px;font-size:12px;position:relative}
+.doc h4{margin:0 0 6px;font-family:"Nanum Myeongjo",serif;font-size:14px;text-align:center;letter-spacing:.3em}
+.doc table{width:100%;border-collapse:collapse;font-size:11.5px;font-family:"Nanum Myeongjo",serif}
+.doc td,.doc th{border:1px solid #cdbd97;padding:3px 5px;text-align:left}
+.doc th{background:#efe6d0;width:30%}
+.hl{background:#ffe48a;outline:2px solid #b3261e;outline-offset:1px}
+.lens{position:absolute;right:-6px;bottom:-22px;width:64px;height:64px;border-radius:50%;border:5px solid #2b2218;background:rgba(255,255,255,.35);box-shadow:inset 0 0 0 3px #fff}
+.lens::after{content:"";position:absolute;right:-20px;bottom:-14px;width:30px;height:7px;background:#2b2218;transform:rotate(45deg);border-radius:3px}
+.tabs{display:flex;gap:6px;font-size:11.5px;font-weight:700}
+.tabs span{padding:3px 9px;border:1px solid #b09a6f;border-radius:6px 6px 0 0;background:#e6d6b0}.tabs span.on{background:#fbf4e2}
+.cov{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fffaf0;border:1px solid #cdbd97;padding:7px 9px;font-size:12.5px;font-weight:700}
+.seg{display:flex;border:1px solid #2b2218;border-radius:5px;overflow:hidden;font-size:11.5px}.seg span{padding:4px 9px}.seg .on{background:#2b2218;color:#fbf4e2}
+/* 도장 장면 */
+.stampbig{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%) rotate(-10deg);border:5px double #b3261e;color:#b3261e;font:900 30px/1 var(--f-ui);padding:8px 16px;letter-spacing:.1em;background:rgba(251,244,226,.78);box-shadow:0 0 0 3px rgba(251,244,226,.7)}
+.ink{position:absolute;right:14px;bottom:14px;width:54px;height:36px;background:#7a2b22;border:3px solid #2b2218;border-radius:6px;box-shadow:inset 0 0 0 4px #9c3b30}
+.next{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:700;color:#6b5a3e}
+@media (max-width:420px){.ph{width:100%}}
+</style>
+
+<div class="wrap">
+<header>
+  <h1>대면 심사 컨셉</h1>
+  <p class="lead">Papers, Please처럼 고객이 접수대 앞에 직접 와서 서류를 내밀고, 그 자리에서 대조해 도장을 찍는 방식을 모바일 세로 화면으로 그려 봤습니다. 방향을 보기 위한 컨셉 이미지이고, 실제 게임 화면이 아닙니다.</p>
+</header>
+
+<div class="row" id="scenes"></div>
+
+<section class="cols">
+  <div class="box"><h3>잘 맞는 점</h3><ul>
+    <li>이 게임의 소재인 서류 심사와 가장 잘 어울립니다. 지금은 일정창에서 건을 골라 여는 식이라 사람이 안 보입니다.</li>
+    <li>고객이 한 명씩 찾아와서 이야기와 압박이 자연스럽게 생깁니다. 줄 선 사람 그림만으로도 대기 압박이 전달됩니다.</li>
+    <li>같은 고객이 다시 찾아오는 후일담(환수, 민원)을 연출하기 좋습니다.</li>
+    <li>"서류를 받아서 책상에 펴고 대조하는" 동작이 발견의 쾌감을 만들어 줍니다.</li>
+  </ul></div>
+  <div class="box"><h3>어려운 점</h3><ul>
+    <li>모바일 세로 화면이 좁습니다. 그림과 서류를 동시에 크게 보여줄 공간이 부족합니다.</li>
+    <li>실손 계산, 급수·일수 선택처럼 입력이 많은 심사를 대면 흐름에 어떻게 넣을지가 과제입니다.</li>
+    <li>한 건마다 접수와 대화 연출이 들어가면 반복이 길어져 지루해질 수 있습니다.</li>
+    <li>지금 만든 일정창, 쪽지, 전화 시스템과 구조가 달라져 작업량이 큽니다.</li>
+  </ul></div>
+  <div class="box"><h3>절충안 (권장)</h3><ul>
+    <li><b>접수 연출만 대면으로</b> 바꿉니다. 고객이 도착해 한마디 하고 서류를 내밀면, 기존 심사 화면(서류 탭, 담보 판단)으로 넘어갑니다.</li>
+    <li>심사 중에도 상단에 고객 얼굴을 작게 남겨 "사람을 상대하고 있다"는 느낌을 유지합니다.</li>
+    <li>도장을 찍을 때 고객이 짧게 반응합니다. 정오답은 업무 종료 후에만 알려줍니다.</li>
+    <li>연출 길이는 1~2초로 줄이고, 연속 접수에서는 생략할 수 있게 합니다.</li>
+  </ul></div>
+</section>
+</div>
+
+<script>
+/* 도트 인물: 16×16 격자 문자열을 SVG로 그린다 */
+const PAL={k:'#2b2218',s:'#f0c9a2',S:'#d9a67c',w:'#ffffff',e:'#2b2218',r:'#c0576b',h:'#3a2a1d',H:'#8a8a8a',b:'#3d5a80',B:'#2c4363',g:'#6b8a4a',G:'#4f6b36',y:'#d9a334',p:'#b86b8a',P:'#8c4a66'};
+const BUST=[
+"................",
+"....hhhhhhhh....",
+"...hhhhhhhhhh...",
+"..hhsssssssshh..",
+"..hssessssesshh.",
+"..hsssssssssshh.",
+"...sssSrrSsss...",
+"....ssssssss....",
+".....bbbbbb.....",
+"..bbbbbbbbbbbb..",
+".bbbbbwwwwbbbbb.",
+"bbbbbbwwwwbbbbbb",
+"bbbbbbbbbbbbbbbb",
+"bbbbbbbbbbbbbbbb"];
+function sprite(map,pal,over){const W=map[0].length,H=map.length;let r='';map.forEach((row,y)=>{for(let x=0;x<W;){const c=row[x];if(c==='.'){x++;continue}let e=x;while(e<W&&row[e]===c)e++;r+=`<rect x="${x}" y="${y}" width="${e-x}" height="1" fill="${(over&&over[c])||pal[c]}"/>`;x=e}});return`<svg viewBox="0 0 ${W} ${H}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`}
+const OLD={h:'#cfcfcf',b:'#7a5a8c',B:'#5a3f6a'},YNG={h:'#1d1a17',b:'#6b8a4a',B:'#4f6b36'},MID={};
+const cust=(o)=>sprite(BUST,PAL,o);
+const queue=(o,l)=>`<div class="q" style="left:${l}px">${sprite(BUST,PAL,o)}</div>`;
+
+const scenes=[
+ {cap:'1. 접수 — 고객이 찾아온다',sub:'줄 선 사람이 보이고, 고객이 짧게 사정을 말하며 서류를 내밉니다.',
+  html:`<div class="hud"><span>09:12 · 3일차</span><span>대기 <span class="dots"><i></i><i></i><i></i></span></span></div>
+  <div class="wall">${queue(OLD,-8)}${queue(YNG,236)}<div class="cust">${cust(MID)}</div>
+   <div class="bub">입원했다가 퇴원했는데요… 보험금 청구하려고요.</div></div>
+  <div class="desk">
+    <div class="tray"><div class="paper"><h4>청구서</h4>이름 김서연<br>청구 항목 입원비</div><div class="paper"><h4>증권</h4>가입일 2025.01<br>담보 3건</div><div class="paper"><h4>진단서</h4>진단일 2025.03</div></div>
+    <p style="margin:0;font-size:12px;color:#6b5a3e">서류 3장이 접수대에 놓였습니다.</p>
+    <div class="btn p">서류 가져오기</div></div>`},
+ {cap:'2. 대조 — 책상에서 서류를 펴서 본다',sub:'탭으로 서류를 넘기며 계약일과 진단일 같은 곳을 짚습니다. 돋보기로 의심 지점을 확대합니다.',
+  html:`<div class="hud"><span>09:14</span><span>대기 <span class="dots"><i></i><i></i><i></i></span></span></div>
+  <div class="wall" style="height:104px"><div class="cust" style="transform:translateX(-50%) scale(.7);transform-origin:bottom center">${cust(MID)}</div><div class="bub" style="top:8px;left:100px;right:8px;font-size:11.5px;padding:5px 8px">…잘 부탁드립니다.</div></div>
+  <div class="desk"><div class="tabs"><span>청구서</span><span>증권</span><span class="on">진단서</span></div>
+   <div class="doc"><h4>진단서</h4><table><tr><th>환자</th><td>김서연</td></tr><tr><th>상병</th><td>K35.8</td></tr><tr><th>진단일</th><td class="hl">2025.02.20</td></tr><tr><th>입원</th><td>3일</td></tr></table><div class="lens"></div></div>
+   <p style="margin:18px 0 0;font-size:12px;color:#6b5a3e">계약일 2025.01.09 → 진단일까지 42일</p>
+   <div class="cov"><span>질병입원일당</span><div class="seg"><span>부지급</span><span class="on">지급</span></div></div>
+   <div class="cov"><span>질병수술비</span><div class="seg"><span class="on">부지급</span><span>지급</span></div></div>
+   <div class="btn p">심사완료</div></div>`},
+ {cap:'3. 도장 — 결정하고 내보낸다',sub:'도장을 찍으면 고객이 중립적으로 반응합니다. 정오답은 퇴근 후 정산에서 알려줍니다.',
+  html:`<div class="hud"><span>09:16</span><span>대기 <span class="dots"><i></i><i></i></span></span></div>
+  <div class="wall">${queue(YNG,236)}<div class="cust">${cust(MID)}</div><div class="bub">네, 접수됐다니 다행이네요. 결과는 문자로 오는 거죠?</div></div>
+  <div class="desk" style="min-height:300px"><div class="paper" style="height:190px;position:relative"><h4>보험금 청구서</h4>이름 김서연<br>청구 항목 입원비<br>예금주 김서연<div class="stampbig">심사완료</div></div>
+   <div class="ink"></div><span class="next">다음 고객이 다가옵니다…</span></div>`}
+];
+document.getElementById('scenes').innerHTML=scenes.map(s=>`<div class="col"><p class="cap">${s.cap}</p><div class="ph">${s.html}</div><p class="sub">${s.sub}</p></div>`).join('');
+</script>
