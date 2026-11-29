@@ -5422,6 +5422,44 @@ body.app.ingame .slide.list .cov:not(.wide) .nm{display:block!important;white-sp
 body.app.ingame .slide.list .cov:not(.wide) .nm .covName{display:inline!important;white-space:normal!important;word-break:keep-all!important;overflow-wrap:anywhere!important;font-size:clamp(11px,3.4vw,13.5px)!important;letter-spacing:-.2px!important;line-height:1.3!important}
 body.app.ingame .slide.list .cov:not(.wide) .nm .tg{display:inline-flex!important;vertical-align:middle!important;margin-left:3px!important}
 body.app.ingame .slide.list .cov:not(.wide) .nm .info{display:inline-flex!important;vertical-align:middle!important;margin:0 0 0 4px!important}
+
+/* ===== 응급실(3버튼 토글)·실손의료비도 한 줄로 =====
+   가장자리 탭(floatActions)은 기본적으로 숨겨져 있는데 탭을 피하는 오른쪽 여백(padding-right:104px 등)이 항상 남아 있었다.
+   탭이 숨겨진 기본 상태(:not(.floatTabsOn))에서만 그 여백을 없애고 한 줄 배치를 적용한다. 탭을 켜면 기존 배치 유지. */
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide .silin{padding-right:0!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .pfoot .total{padding-right:0!important}
+/* 응급실(3버튼)도 한 줄 */
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3)){grid-template-columns:minmax(0,1fr) auto!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{grid-column:2!important;grid-row:1!important;width:auto!important;justify-self:end!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{flex:none!important;padding:0 6px!important;font-size:12px!important;letter-spacing:-.4px}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.res{grid-row:2!important}
+/* 실손: 입력 행을 이름 옆으로, 안내 문구는 숨김 */
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:4px 8px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>:first-child{grid-column:1!important;grid-row:1!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>:first-child .am{display:none!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>.silin{grid-column:2!important;grid-row:1!important;width:auto!important;gap:4px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silv{width:92px!important;min-width:0!important;flex:none!important;font-size:15px!important;padding:0 8px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 7px!important;font-size:12px!important;min-height:44px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>.res{grid-column:1/-1!important;grid-row:2!important}
+/* 보정: 3버튼 토글은 내용 폭만큼(잘리지 않게), 실손 이름 칸은 줄바꿈 */
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{width:max-content!important;max-width:none!important;min-width:0!important;overflow:visible!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{padding:0 5px!important;font-size:12px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3)){column-gap:6px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm{display:block!important;white-space:normal!important;word-break:keep-all!important;line-height:1.3!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .covName{display:inline!important;white-space:normal!important;font-size:clamp(11px,3.4vw,13.5px)!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .tg{display:inline-flex!important;vertical-align:middle!important;margin-left:3px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .info{display:inline-flex!important;vertical-align:middle!important;margin:0 0 0 3px!important}
+/* 폭 강제 해제 */
+body.app.ingame:not(.floatTabsOn) .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg button{width:auto!important;min-width:0!important;max-width:none!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm{min-width:0!important;max-width:100%!important;width:100%!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>:first-child{min-width:0!important}
+/* 실손 한 줄 다듬기: 입력 영역을 줄이고 이름 쪽 아이콘을 작게 */
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin)>.silin{gap:3px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silv{width:82px!important;font-size:14px!important;padding:0 6px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silin>span{font-size:13px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 5px!important;font-size:12px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .nm .info{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important}
+body.app.ingame:not(.floatTabsOn) .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:11px!important;white-space:nowrap!important;letter-spacing:-.3px}
 </style>
 </body>
 </html>
