@@ -5400,6 +5400,16 @@ body.app.ingame .caseedi[open] .caseedibody .dexn{order:1!important;margin:0!imp
 body.app.ingame .caseedi[open] .caseedibody .edil{order:2!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 body.app.ingame .caseedi[open] .caseedibody .dexq{order:3!important;flex:none!important;min-height:48px!important;font-size:16px!important}
 body.app.ingame .caseedi[open] .caseedibody .dexsrc{order:4!important;margin:0!important}
+
+/* 담보 카드 한 줄 압축: 왼쪽 이름+돋보기, 오른쪽 선택 버튼(지급/부지급 토글·일수/등급 드롭다운). 채점 설명(.res)은 아래 전체 폭 */
+body.app.ingame .slide.list .cov:not(.wide){grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:4px 10px!important;padding:6px 8px!important}
+body.app.ingame .slide.list .cov:not(.wide)>.seg{width:auto!important;flex:none!important}
+body.app.ingame .slide.list .cov:not(.wide)>.seg button{flex:none!important;padding:0 14px!important;min-height:44px!important;font-size:14px!important}
+body.app.ingame .slide.list .cov:not(.wide)>.sel{width:min(46vw,168px)!important;flex:none!important;min-width:0!important}
+body.app.ingame .slide.list .cov:not(.wide)>:first-child{grid-column:1!important;grid-row:1!important}
+body.app.ingame .slide.list .cov:not(.wide)>.seg,body.app.ingame .slide.list .cov:not(.wide)>.sel{grid-column:2!important;grid-row:1!important;justify-self:end!important}
+body.app.ingame .slide.list .cov:not(.wide)>.res{grid-column:1/-1!important;grid-row:2!important}
+body.app.ingame .slide.list .cov:not(.wide) .nm{line-height:1.25}
 </style>
 </body>
 </html>
