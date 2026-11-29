@@ -2064,13 +2064,13 @@ function policyHTML(c,res){
     const dn=dGet(c,i),ctl=isDay(k)?`<button class="sel selb dayb" data-dp="${i}" aria-haspopup="dialog" aria-label="${C.n} 보상 ${dUnit(k)}수: ${dn?dn+dUnit(k):'부지급'}" ${res?'disabled':''}><span>${dn?`<b>${dn}${dUnit(k)}</b>`:'부지급'}</span><i aria-hidden="true">▾</i></button>`:C.grade||C.carG?`<button class="sel selb" data-gp="${i}" aria-haspopup="listbox" aria-label="${C.n} 결정: ${L[c.pick[i]]}" ${res?'disabled':''}><span>${gLbl(L[c.pick[i]])}</span><i aria-hidden="true">▾</i></button>`
       :`<div class="seg" role="group" aria-label="${C.n} 결정">${L.map((t,v)=>t?`<button data-i="${i}" data-v="${v}" aria-pressed="${c.pick[i]===v}" aria-label="${t}" ${res?'disabled':''}>${gLbl(t)}</button>`:'').join('')}</div>`;
     return gh+`<div class="cov${k==='pay'?' wide':''}${lk?' locked':''}${c.pop===i?' stpop':''}" data-cov="${k}" data-st="${(c.tch&&c.tch[i]&&!res&&!lk&&!isDay(k)&&!C.grade&&!C.carG&&['부지급','지급'].includes(L[c.pick[i]]))?L[c.pick[i]]:''}" data-cg="${c.gi[i]}" ${lk?'aria-disabled="true"':''}><div><div class="nm"><span class="covName">${C.n}</span>${tag(k)}${lk?mag(k).replace('<button ','<button disabled tabindex="-1" '):mag(k)}</div></div>${lk?ctl.replace(/<button /g,'<button disabled tabindex="-1" '):ctl}
-    ${res&&(c.flag||c.inv||c.nd||c.xfr||isBig(c))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
+    ${res&&(c.flag||c.inv||c.nd||c.xfr||isBig(c))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res&&later()?'':res?(()=>{const a=c.ans[i],ok=okP(c,i),lab=isDay(k)?(a.d?aDays(c,i)+dUnit(k):'부지급'):C.grade||C.carG||C.opts?L[a.d]:['부지급','','지급'][a.d];return`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${lab}${a.amt&&!C.grade&&!C.carG&&!C.opts?' '+won(a.amt):''}</b> · ${a.w}</span></div>`})():''}
   </div>`});const em=c.groups.filter((g,j)=>g[0]!=='지급처'&&!c.covs.some((k,i)=>c.gi[i]===j)).map(g=>g[0]);
     return`<section class="slide list"><div class="gh">담보별 판단 <small>${c.covs.filter(k=>k!=='pay').length}개 담보</small></div><details class="caseedi" id="caseEdiPanel" ${caseEdiOpen?'open':''}><summary>🧰 심사 도구 <small>수술·처치 EDI 코드 검색</small></summary><div class="caseedibody"><input id="caseEdiq" class="dexq" type="search" value="${ediEsc(caseEdiQuery)}" placeholder="수가코드·수술명 검색 (예: Q3013, 치핵절제술)" autocomplete="off" aria-label="심사 중 EDI 코드 검색"><p class="dexn" id="caseEdin" aria-live="polite">EDI 코드 목록을 불러오는 중…</p><div class="edil" id="caseEdil"></div><p class="dexsrc">심평원 공개자료 기반 선별 데이터 · 전체 수가마스터 아님 · EDI 코드만으로 약관상 수술 해당 여부를 확정하지 않습니다.</p></div></details>${RW.join('')}${em.length?`<p class="nog">가입 담보가 없는 청구 항목: <b>${em.join(', ')}</b>${res&&st.notice?' (미가입)':''}</p>`:''}</section>`})()}
   </div>
   <div class="pfoot">
 <div class="pgrip" id="pgrip" role="separator" aria-orientation="horizontal" aria-label="심사창 높이 조절 (위아래로 끌기, 방향키 가능)" title="끌어서 위아래 조절" tabindex="0"></div><div class="snav"><button id="sp" aria-label="이전 항목">‹ 이전</button><span id="sn"></span><button id="snx" aria-label="다음 항목">다음 ›</button></div>
-  <div class="total"><span>${res?'내 결정 / 정답 지급액':'결정 지급액 합계'}</span><b id="sumV">${f(sum)}원${res?` / ${f(ans)}원`:''}</b></div>
+  <div class="total"><span>${res&&!later()?'내 결정 / 정답 지급액':res?'내 결정 지급액':'결정 지급액 합계'}</span><b id="sumV">${f(sum)}원${res&&!later()?` / ${f(ans)}원`:''}</b></div>
   <div class="bottomActions" aria-label="하단 심사 도구">
     <button type="button" class="bottomDoc" id="dvb">${uiIc('folder')} 서류보기</button>
     <button type="button" class="bottomFinish" id="go">${res?'일정창으로 돌아가기':'심사완료'}</button>
@@ -2362,7 +2362,7 @@ function inbox(keep){st.scr='inbox';document.body.classList.add('app');document.
    ${done.length?`<h3 class="qh">처리 완료</h3><div class="ql">${done.slice().reverse().map(row).join('')}</div>`:''}</div>
    <button class="go ghost" id="quit">업무 종료하기</button></section>`;
   hud()}
-function qst(it){const cl=it.c.call;if(it.ai)return['ai',`🤖 AI 심사 중 ~${hm(it.ai.until)}`];if(it.by==='ai')return['ai',`🤖 AI 처리 ${it.right}/${it.items} · ${it.pts>=0?'+':''}${it.pts}`];return it.done?['ok',`완료 ${it.right}/${it.items} · +${it.pts}${cl?cl.state==='done'?(cl.end===1?' · 📞✓':' · 📞✗'):cl.state==='missed'?' · 📵':'':''}`]:it.req&&!it.arrived?['wait',`📨 보완 대기 ~${hm(it.arr)}`]:it.req?['new','📎 보완 서류 도착']:it.c.opened?['','심사 중']:['new','신규']}
+function qst(it){const cl=it.c.call;if(it.ai)return['ai',`🤖 AI 심사 중 ~${hm(it.ai.until)}`];if(it.by==='ai')return['ai',`🤖 AI 처리 ${it.right}/${it.items} · ${it.pts>=0?'+':''}${it.pts}`];return it.done?['ok',`완료${later()?'':` ${it.right}/${it.items} · +${it.pts}`}${cl?cl.state==='done'?(cl.end===1?' · 📞✓':' · 📞✗'):cl.state==='missed'?' · 📵':'':''}`]:it.req&&!it.arrived?['wait',`📨 보완 대기 ~${hm(it.arr)}`]:it.req?['new','📎 보완 서류 도착']:it.c.opened?['','심사 중']:['new','신규']}
 function ibmTxt(){const left=540-st.gm,w=st.queue.filter(x=>!x.done).length;return`근무 09:00~18:00 · 남은 시간 ${Math.floor(left/60)}시간 ${Math.floor(left%60)}분 · 대기 <b>${w}</b>건`}
 function inboxTick(){const q=st.queue,B=document.getElementById('clkB');if(!B)return;
   B.textContent=hm(st.gm);document.getElementById('ibm').innerHTML=ibmTxt();
@@ -2561,6 +2561,19 @@ function firstTurn(c){
   const o=[[good,1],[why+' 우선 고객님께서 이의를 제기하셨으므로 기존 자료를 다시 확인하겠습니다. 다만 추가 자료가 없으면 현재 심사 결과를 유지할 수 있습니다.',0],[why+' 해당 담보의 지급 요건을 다시 확인할 수 있도록 진료기록을 보내 주시면 재검토하겠습니다. 서류가 접수되면 결과가 변경될 수 있는지 확인해 드리겠습니다.',0]].sort(()=>Math.random()-.5);
   return{q:Q[CR]||Q.cond,o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]),p:-1,pt:Math.round(15*LV[st.lv].mul)};
 }
+/* 오판정 금액: 줘야 하는데 안 준 금액(미지급) / 주지 말아야 하는데 준 금액(과지급) */
+const later=()=>!(st.tut||st.sty);
+function corAmt(c,i){const k=c.covs[i],a=c.ans[i];return k==='sil'?a.amt:isDay(k)?aDays(c,i)*COV[k].amt:val(k,c,a.d)}
+function errCalc(c,right,items){const pI=c.covs.indexOf('pay'),rows=[];let over=0,under=0;
+  const mineT=sumPick(c),corT=c.covs.reduce((a,k,i)=>a+(i===pI?0:corAmt(c,i)),0);
+  if(c.flag||c.inv||c.xfr){if(right!==items&&corT>0){under=corT;rows.push({n:'조사·이관 의뢰',why:'정상 건을 조사·이관으로 돌려 지급하지 못함',d:-corT})}}
+  else if(c.nd||isBig(c)||c.fraud){if(mineT>0){over=mineT;rows.push({n:c.fraud?'사기 의심 건':'심사 대상 아닌 건',why:'조사·이관 대상인데 그대로 지급함',d:mineT})}}
+  else c.covs.forEach((k,i)=>{if(i===pI)return;const d=pv(c,i)-corAmt(c,i);if(d===0)return;if(d>0)over+=d;else under-=d;rows.push({n:COV[k].n,why:d>0?'지급하지 말아야 하는데 지급':'지급해야 하는데 지급하지 않음',d})});
+  if(!rows.length&&right!==items)rows.push({n:'부지급 사유·계좌 확인',why:'금액 차이는 없지만 사유·확인 항목이 달랐어요',d:0});
+  return{over,under,rows}}
+function errHTML(){const o=st.errO||0,u=st.errU||0,L=st.errL||[];
+  const row=e=>`<li><b>${e.id}</b> ${e.who} 고객${e.rows.map(r=>`<div class="erw"><span>${r.n}</span><em>${r.why}</em>${r.d?`<b class="${r.d>0?'eo':'eu'}">${r.d>0?'+':'−'}${f(Math.abs(r.d))}원</b>`:''}</div>`).join('')}</li>`;
+  return`<div class="errb"><h3>오판정 금액</h3><div class="errs"><div class="eo"><small>과지급</small><b>${f(o)}원</b></div><div class="eu"><small>미지급</small><b>${f(u)}원</b></div></div>${L.length?`<ul class="errl">${L.map(row).join('')}</ul>`:'<p class="errz">틀린 금액 없이 모두 맞게 처리했어요.</p>'}</div>`}
 function submit(){
   const c=st.c;let right=0;
   const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&sumPick(c)===0;
@@ -2579,7 +2592,8 @@ function submit(){
   if(c.xfr)st.score+=isBig(c)?Math.round(25*mul):-15;else if(isBig(c)&&!c.flag&&!c.inv)st.score-=20;
   const fxl=afterSubmit(it,c,right,items,mul);
   it.done=true;it.right=right;it.items=items;it.pts=Math.round(right*10*mul)+(st.score-s0);
-  st.done=true;c.resetSx=1;render(true);stampFX(right===items,custReact(c,right===items,sumPick(c)>0),fxl,c.who);hud();
+  {const E=errCalc(c,right,items);it.err=E;if(!st.tut&&!st.sty){st.errO+=E.over;st.errU+=E.under;if(E.rows.length)st.errL.push({id:it.id,who:c.who,rows:E.rows})}}
+  st.done=true;c.resetSx=1;render(true);if(later())stampFX2();else stampFX(right===items,custReact(c,right===items,sumPick(c)>0),fxl,c.who);hud();
 }
 function end(){const scnDay=!!st.scnRun;stopT();callReset();st.scr='end';st.msgs=null;st.mq=[];{const e=document.getElementById('msgc');if(e)e.hidden=true}document.body.classList.remove('app','startm','ingame','subm');document.body.classList.add('endm');
   const un=st.queue.filter(x=>!x.done&&!x.ai).length,dn=st.queue.filter(x=>x.done&&x.by!=='ai').length;st.score-=un*15;
@@ -2591,15 +2605,15 @@ function end(){const scnDay=!!st.scnRun;stopT();callReset();st.scr='end';st.msgs
   document.getElementById('barI').style.width='100%';
   document.getElementById('best').textContent=best?best.score:'-';
   const VS=st.vs&&st.ai?(()=>{const A=st.ai,L=AIL[A.lv],w=st.score>A.score?1:st.score<A.score?-1:0;if(w>0){CR.vsW=(CR.vsW||0)+1;unlock('vsWin1');if(A.lv===2)unlock('vsAce')}else if(w<0)CR.vsL=(CR.vsL||0)+1;saveCR();return`<div class="vsr ${w>0?'win':w<0?'lose':''}"><b>${w>0?'🏆 승리!':w<0?'😵 패배':'🤝 무승부'}</b><span>🧑 나 <b>${st.score}</b>점 · ${dn}건 · 정확도 ${st.totalCov?Math.round(st.ok/st.totalCov*100):0}%</span><span>${L.ic} ${L.n} <b>${A.score}</b>점 · ${A.n}건 · 정확도 ${A.tot?Math.round(A.ok/A.tot*100):0}%</span><small>AI 대결 전적 ${CR.vsW||0}승 ${CR.vsL||0}패</small></div>`})():'';
-  if(scnDay){app.innerHTML=`<section class="paper end scnday"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}</h2>${scnEndHook()}${G.wn||''}${(G.nA||[]).length?`<div class="nach">${G.nA.map(id=>{const a=ACH.find(x=>x[0]===id);return`<span>${a[1]} ${a[2]}</span>`}).join('')}</div>`:''}</section>`;window.scrollTo({top:0});return}
-  app.innerHTML=`<section class="paper end"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}${G.ch||G.chF?' · 🗓 데일리 챌린지':''}${VS?' · 🤖 AI 대결':''}${st.sty?` · 📖 ${st.sty.ch+1}장`:''}</h2>${VS}${scnEndHook()}${storyEndHTML(acc,dn,G.gr)}<div class="grd g${G.gr}" aria-label="등급 ${G.gr}">${G.gr}</div><div class="big">${st.score}점</div>
-   <p>접수 <b>${st.queue.length}건</b> · 처리 <b>${dn}건</b> · 미처리 <b>${un}건</b>${un?` (−${un*15}점)`:''}</p>
+  if(scnDay){app.innerHTML=`<section class="paper end scnday"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}</h2>${errHTML()}${scnEndHook()}${G.wn||''}${(G.nA||[]).length?`<div class="nach">${G.nA.map(id=>{const a=ACH.find(x=>x[0]===id);return`<span>${a[1]} ${a[2]}</span>`}).join('')}</div>`:''}</section>`;window.scrollTo({top:0});return}
+  app.innerHTML=`<section class="paper end"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}${G.ch||G.chF?' · 🗓 데일리 챌린지':''}${VS?' · 🤖 AI 대결':''}${st.sty?` · 📖 ${st.sty.ch+1}장`:''}</h2>${VS}${scnEndHook()}${storyEndHTML(acc,dn,G.gr)}<div class="grd g${G.gr}" aria-label="등급 ${G.gr}">${G.gr}</div>${st.chR||st.vs||st.sty?`<div class="big">${st.score}점</div>`:errHTML()}
+   <p>접수 <b>${st.queue.length}건</b> · 처리 <b>${dn}건</b> · 미처리 <b>${un}건</b>${un&&(st.chR||st.vs)?` (−${un*15}점)`:''}</p>
    <p>담보 판단 정확도 <b>${acc}%</b> (${st.ok}/${st.totalCov}) · 완벽 처리 <b>${st.okClaims}건</b></p>
-   <p>${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'} · 접수량 ${VOL[st.vol].n}${G.ch||scnDay?'':isBest?' · 🏆 최고 기록 경신!':best?` · 최고 기록 ${best.score}점`:''}</p><p style="color:#6b625a">${msg}</p>
+   <p>${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'} · 접수량 ${VOL[st.vol].n}${G.ch||scnDay||!(st.chR||st.vs)?'':isBest?' · 🏆 최고 기록 경신!':best?` · 최고 기록 ${best.score}점`:''}</p><p style="color:#6b625a">${msg}</p>
    <p>최고 콤보 <b>🔥${st.g.maxC}</b> · 사기 적발 <b>${st.g.fraud}건</b> · 전화 응대 성공 <b>${st.g.callOk}통</b></p>
    ${G.html}
    ${!scnDay&&!st.tut?'<button class="go ghost" id="shareC">📤 결과 카드 공유</button>':''}<button class="go" id="again">처음 화면으로</button></section>`;
-  st.shareD={mode:G.ch?`🗓 데일리 챌린지 · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`:VS?'🤖 AI 대결':st.sty?`📖 튜토리얼 ${st.sty.ch+1}장`:'📋 샌드박스',title:`${G.gr} 등급`,big:`${st.score}점`,lines:[`처리 ${dn}건 · 담보 정확도 ${acc}%`,`최고 콤보 🔥${st.g.maxC} · 사기 적발 ${st.g.fraud}건`,G.ch&&st.lastCh?st.lastCh.row:`${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'}`],tx:G.ch?chText():null};
+  st.shareD={mode:G.ch?`🗓 데일리 챌린지 · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`:VS?'🤖 AI 대결':st.sty?`📖 튜토리얼 ${st.sty.ch+1}장`:'📋 샌드박스',title:`${G.gr} 등급`,big:(st.chR||st.vs||st.sty)?`${st.score}점`:`오판정 ${f((st.errO||0)+(st.errU||0))}원`,lines:[`처리 ${dn}건 · 담보 정확도 ${acc}%`,`최고 콤보 🔥${st.g.maxC} · 사기 적발 ${st.g.fraud}건`,G.ch&&st.lastCh?st.lastCh.row:`${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'}`],tx:G.ch?chText():null};
   if(G.fan)setTimeout(()=>sfx('fan'),300);
 }
 app.addEventListener('click',e=>{
@@ -2704,7 +2718,7 @@ function tutPrep(){st._keep={lv:st.lv,newbie:st.newbie,vol:st.vol,pick:st.pick};
     if(no.length===1&&yes.length===1&&!x.ans.some(a=>a.r==='doc')&&!x.fr){x._t0=no[0];x._t1=yes[0];c=x}}
   if(!c){c=gen();c._t0=-1}return c}
 function tutStart(){const c=tutPrep();st.tut=true;st.callAll=true;st.notice=true;st.vol=0;TOTAL=1;best=null;
-  Object.assign(st,{i:0,score:0,ok:0,okClaims:0,totalCov:0,queue:[{id:c.regno,c,at:0,done:false}],gm:30,lateN:0,cur:-1,sched:[]});st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.chR=null;
+  Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[{id:c.regno,c,at:0,done:false}],gm:30,lateN:0,cur:-1,sched:[]});st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.chR=null;
   const t0=c._t0,t1=c._t1,N=i=>COV[c.covs[i]].n,row=i=>()=>{const b=document.querySelector(`[data-i="${i}"],[data-dp="${i}"]`);return b&&b.closest('.cov')};
   const fileBy=w=>()=>[...document.querySelectorAll('.file')].find(f=>f.textContent.includes(w));
   TS=[
@@ -2901,7 +2915,11 @@ function custReact(c,ok,paid){const A={pp:['감사합니다. 빨리 처리해 �
   wp:['금액이 이상한데요? 다시 확인해 주세요.','이 금액이 맞게 나온 건가요?','팀장님께 문의해 보겠습니다.'],
   wn:['왜 지급이 안 되나요? 항의하겠습니다.','분명 대상인 줄 알았는데요…','민원 접수하겠습니다.']};
   const k=ok?(paid?'pp':'pn'):(paid?'wp':'wn'),a=A[k];return a[Math.floor(Math.random()*a.length)]}
-/* 판정 연출: 도장 + 고객 반응 말풍선 (점수 숫자는 보여주지 않음) */
+/* 심사 직후엔 정오답을 알리지 않는 중립 도장 (결과는 업무 종료 후 오판정 금액으로 안내) */
+function stampFX2(){const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.fxo,.fxdim').forEach(x=>x.remove());
+  const d=document.createElement('div');d.className='fxo neu';d.setAttribute('aria-hidden','true');d.innerHTML='<div class="fxs neu">심사 완료</div>';document.body.appendChild(d);sfx('stamp');
+  setTimeout(()=>d.classList.add('out'),900);setTimeout(()=>d.remove(),1400)}
+/* 판정 연출: 도장 + 고객 반응 말풍선 */
 function stampFX(ok,react,lines,who){const RMo=matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.fxo,.fxdim').forEach(x=>x.remove());
   const dm=document.createElement('div');dm.className='fxdim';dm.setAttribute('aria-hidden','true');document.body.appendChild(dm);
   const d=document.createElement('div');d.className='fxo '+(ok?'ok':'ng');d.setAttribute('aria-hidden','true');
@@ -2950,7 +2968,7 @@ function cmpNext(it,good){const c=it&&it.c;if(!c||!st.scnRun||st.cmpIt!==c)retur
 function callDone(it,k){if(!it||st.tut)return;cmpNext(it,k.end===1);(st.callLog=st.callLog||[]).push({at:st.gm,it,k});if(k.end===1){st.g.callOk++;CR.tot.calls++;mProg('callOk');if(CR.tot.calls>=10)unlock('calls10')}saveCR()}
 /* 근무 시작 */
 function beginDay(){if(!st.scnRun){st.wBoss=0;st.wnMode=null;st.scnRule=st.scnFr=null;st.evm=null;st.scnEvK=null}st.sil=st.pick;st.ai=st.vs&&!st.chR?{lv:st.aiLv||1,score:0,n:0,ok:0,tot:0,cur:null,next:R(3,8)}:null;if(!st.ai)st.vs=false;st.notice=true;TOTAL=LV[st.lv].total;best=st.chR?null:bests[mk()]||null;st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
-  Object.assign(st,{i:0,score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:0,lateN:0,cur:-1,lastQ:null});
+  Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:0,lateN:0,cur:-1,lastQ:null});
   st.sched=seeded(()=>Array.from({length:st.scnRun&&st.scnCnt?Math.max(0,st.scnCnt-2):Math.max(1,VOL[st.vol].k+R(-2,2))},()=>R(3,528)).sort((a,b)=>a-b));
   msgPlan();arrive();arrive();inbox();window.scrollTo({top:0});startT()}
 /* AI 대결 */
@@ -3110,7 +3128,7 @@ function lesClaim(L){const M=Math.random,lv=st.lv,sl=st.sil,sy=st.sty;let c=null
   if(!c){st.lv=L.lv;try{c=gen()}finally{st.lv=lv}}return c}
 function lesPush(n){const c=LS.cs[n];if(!c||st.queue.some(x=>x.c===c))return;c._les=n;st.queue.push({id:c.regno,c,at:st.gm,done:false})}
 function lessonBegin(ch,skipGuide){const L=LESSONS[ch];st.sil=!!STORY[ch].pick;st.ai=null;st.vs=false;st.notice=true;TOTAL=L.specs.length;best=null;st.g={combo:0,maxC:0,perfect:0,fraud:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
-  Object.assign(st,{i:0,score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:30,lateN:0,cur:-1,lastQ:null,sched:[]});msgPlan();st.msgs=[];
+  Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:30,lateN:0,cur:-1,lastQ:null,sched:[]});msgPlan();st.msgs=[];
   const cs=L.specs.map(lesClaim);
   LS={ch,cs,i:0,o:skipGuide?{wh:1}:{},time:!!L.time,arr:(skipGuide&&!L.time?cs.map((_,idx)=>[0,idx]):(L.arr||[[0,0]]).map(x=>x.slice()))};
   LS.beats=skipGuide?[]:L.beats(lesKit());lesArr(true);inbox();window.scrollTo({top:0});startT();sgGo()}function lesArr(init){let n=0;LS.arr=LS.arr.filter(([t,i])=>{if(init?t<=0:(LS.time&&st.gm>=t)){lesPush(i);n++;return false}return true});if(n&&!init){sfx('ding');if(st.scr==='inbox')inbox(true);else toast(`📥 새 접수 ${n}건`)}}
@@ -5335,6 +5353,22 @@ body{font-variant-numeric:tabular-nums}
 @media(prefers-reduced-motion:reduce){.fxdim,.fxc,.fxsp i{animation:none}}
 /* 점수 HUD는 경쟁 모드(챌린지·AI 대결)에서만 */
 body.noscore .stats .stat:has(#score),body.noscore .stats .stat:has(#best){display:none}
+
+/* 오판정 금액 */
+.fxs.neu{color:#2a2f4a;border-color:#2a2f4a;box-shadow:0 0 0 3px #fff,0 6px 0 #11162e}
+.errb{margin:10px 0 12px;padding:12px;border:2px solid #1d1a17;border-radius:8px;background:#fff}
+.errb h3{margin:0 0 8px;font:400 18px "Black Han Sans","Noto Sans KR",sans-serif}
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.errs>div{padding:8px 10px;border-radius:6px;border:2px solid #1d1a17}
+.errs small{display:block;font-size:12px;font-weight:700;color:#5b544a}
+.errs b{font:900 22px "Noto Sans KR",sans-serif}
+.errs .eo{background:#fff1e0}.errs .eu{background:#e8f0ff}
+.errl{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;font-size:13px}
+.errl>li{padding:8px 10px;border:1px solid #cdc5b6;border-radius:6px;background:#fffdf7}
+.erw{display:grid;grid-template-columns:auto 1fr auto;gap:2px 8px;align-items:baseline;margin-top:4px}
+.erw span{font-weight:800}.erw em{font-style:normal;color:#5b544a;font-size:12px}
+.erw b.eo{color:#b45309}.erw b.eu{color:#1d4ed8}
+.errz{margin:10px 0 0;font-weight:700;color:#166534}
 </style>
 </body>
 </html>
