@@ -4737,33 +4737,38 @@ const F2FP={
   after:{perfect:'절 지붕을 고치는 데 보험금을 보탰습니다. 신도들에게 감사 법문을 올렸다고 합니다.',part:'"인연이 거기까지인가 보오" 하며 합장하고 돌아갔지만, 며칠째 마음이 편치 않다고 합니다.',bad:'허탈한 얼굴로 염주를 굴리며 돌아갔습니다. 주지 스님께 하소연했다는 소문이 돕니다.'}}};
 /* 담보별 심사 바리에이션: 지급 1가지 + 부지급 4가지 안팎. 서류가 모자라거나 내용이 규정과 다른 점을 찾아내는 구조 */
 const F2FD=(t,...l)=>({t,l});
+const F2FPOOL=['상해수술비','질병수술비','골절진단비','대상포진진단비','통풍진단비','질병입원일당','화상진단비','깁스치료비'];
+const f2fPol=(con,cov,has)=>{const o=F2FPOOL.filter(x=>x!==cov).sort(()=>Math.random()-.5).slice(0,has?1:2),L=has?[cov,...o].sort(()=>Math.random()-.5):o;return F2FD('증권','계약일|'+fd(con),'가입 담보',...L)};
 const f2fPick=a=>a[Math.floor(Math.random()*a.length)],f2fR=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const F2FK={
- flu:{n:'독감(인플루엔자) 치료비',rules:['진단서에 <b>독감(인플루엔자) 진단</b>이 확인돼야 해요.','<b>독감 치료제(항바이러스제) 처방·투약</b>을 확인할 수 있는 서류가 있어야 해요.','진단코드가 <b>J11.1</b>(바이러스 미확인)이면 <b>양성 검사 소견</b>이 있어야 해요. J09·J10은 별도 검사서가 필요 없어요.'],
+ flu:{n:'독감(인플루엔자) 치료비',rules:['<b>증권의 가입 담보</b>에 청구한 담보가 있어야 해요. 가입하지 않은 담보는 부지급이에요.','진단서에 <b>독감(인플루엔자) 진단</b>이 확인돼야 해요.','<b>독감 치료제(항바이러스제) 처방·투약</b>을 확인할 수 있는 서류가 있어야 해요.','진단코드가 <b>J11.1</b>(바이러스 미확인)이면 <b>양성 검사 소견</b>이 있어야 해요. J09·J10은 별도 검사서가 필요 없어요.'],
   make(pay,who){const T=TODAY,con=addD(T,-f2fR(500,1500)),inc=addD(T,-f2fR(3,40)),cov=this.n;
-   const claim=F2FD('청구서','이름|'+who,'청구 담보',cov),pol=F2FD('증권','계약일|'+fd(con),'가입 담보',cov);
+   const claim=F2FD('청구서','이름|'+who,'청구 담보',cov),pol=f2fPol(con,cov,true);
    const code=f2fPick(['J09','J10.1','J11.1']),dx=F2FD('진단서','병명|인플루엔자','코드|'+code,'진단일|'+fd(inc)),rx=F2FD('처방전','약|오셀타미비르(항바이러스제)','처방일|'+fd(inc)),lab=F2FD('검사결과서','인플루엔자 항원 검사','결과|양성');
    if(pay)return{docs:[claim,pol,dx,rx,...(code==='J11.1'?[lab]:[])],ans:2,why:'독감 진단과 치료제 처방이 확인돼 지급 대상이에요'+(code==='J11.1'?' (J11.1이라 양성 검사 소견도 확인됨)':'')};
-   const v=f2fPick(['dx','nodoc','norx','nopos']);
+   const v=f2fPick(['dx','nodoc','norx','nopos','nopol']);
+   if(v==='nopol')return{docs:[claim,f2fPol(con,cov,false),F2FD('진단서','병명|인플루엔자','코드|J10.1','진단일|'+fd(inc)),rx],ans:0,why:'증권의 가입 담보에 독감 치료비가 없어요(가입하지 않은 담보)'};
    if(v==='dx')return{docs:[claim,pol,F2FD('진단서','병명|급성 상기도감염(감기)','코드|J06.9','진단일|'+fd(inc)),F2FD('처방전','약|종합감기약','처방일|'+fd(inc))],ans:0,why:'진단서가 독감이 아니라 감기(J06.9)라 부지급이에요'};
    if(v==='nodoc')return{docs:[claim,pol,rx],ans:0,why:'진단서가 없어 독감 진단을 확인할 수 없어요'};
    if(v==='norx')return{docs:[claim,pol,dx],ans:0,why:'독감 치료제 처방·투약을 확인할 서류가 없어요'};
    return{docs:[claim,pol,F2FD('진단서','병명|인플루엔자(바이러스 미확인)','코드|J11.1','진단일|'+fd(inc)),rx],ans:0,why:'J11.1인데 양성 검사 소견이 없어요'}}},
- iHosp:{n:'상해입원일당',rules:['진단서의 진단이 <b>상해</b>(코드 S·T)여야 해요. 질병 진단은 대상이 아니에요.','<b>입·퇴원확인서</b>로 입원 일수를 확인해야 해요.','<b>사고(상해) 경위</b>가 서류에서 확인돼야 해요. 경위가 없거나 확인이 불가하면 부지급이에요.'],
+ iHosp:{n:'상해입원일당',rules:['<b>증권의 가입 담보</b>에 청구한 담보가 있어야 해요. 가입하지 않은 담보는 부지급이에요.','진단서의 진단이 <b>상해</b>(코드 S·T)여야 해요. 질병 진단은 대상이 아니에요.','<b>입·퇴원확인서</b>로 입원 일수를 확인해야 해요.','<b>사고(상해) 경위</b>가 서류에서 확인돼야 해요. 경위가 없거나 확인이 불가하면 부지급이에요.'],
   make(pay,who){const T=TODAY,con=addD(T,-f2fR(400,1500)),inc=addD(T,-f2fR(20,70)),days=f2fR(3,9),ad=addD(inc,1),di=addD(ad,days),cov=this.n;
-   const claim=F2FD('청구서','이름|'+who,'청구 담보',cov),pol=F2FD('증권','계약일|'+fd(con),'가입 담보',cov),hos=F2FD('입퇴원확인서','입원|'+fd(ad),'퇴원|'+fd(di),'입원 일수|'+days+'일');
+   const claim=F2FD('청구서','이름|'+who,'청구 담보',cov),pol=f2fPol(con,cov,true),hos=F2FD('입퇴원확인서','입원|'+fd(ad),'퇴원|'+fd(di),'입원 일수|'+days+'일');
    const ij=f2fPick([['손목 골절','S62.60'],['쇄골 골절','S42.00'],['발목 염좌 및 긴장','S93.40'],['요추 골절','S32.00'],['무릎 인대 파열','S83.50']]),mech=f2fPick(['계단에서 넘어짐','빙판길에서 미끄러짐','자전거 타다 넘어짐','운동 중 부상']);
    const dx=F2FD('진단서','병명|'+ij[0],'코드|'+ij[1],'사고일|'+fd(inc),'발생 경위|'+mech);
    if(pay)return{docs:[claim,pol,dx,hos],ans:2,why:'상해 진단, 사고 경위, 입퇴원확인서가 모두 확인돼 지급 대상이에요'};
-   const v=f2fPick(['dis','nodoc','nocause','nohos']);
+   const v=f2fPick(['dis','nodoc','nocause','nohos','nopol']);
+   if(v==='nopol')return{docs:[claim,f2fPol(con,cov,false),dx,hos],ans:0,why:'증권의 가입 담보에 상해입원일당이 없어요(가입하지 않은 담보)'};
    if(v==='dis'){const d=f2fPick([['급성 충수염','K35.8'],['폐렴','J18.9'],['요로결석','N20.0']]);return{docs:[claim,pol,F2FD('진단서','병명|'+d[0],'코드|'+d[1],'진단일|'+fd(inc)),hos],ans:0,why:`진단명(${d[0]}, ${d[1]})이 질병이라 상해입원일당 대상이 아니에요`}}
    if(v==='nodoc')return{docs:[claim,pol,hos],ans:0,why:'진단서가 없어 상해 여부를 확인할 수 없어요'};
    if(v==='nocause')return{docs:[claim,pol,F2FD('진단서','병명|'+ij[0],'코드|'+ij[1],'진단일|'+fd(inc),'발생 경위|기재 없음'),hos],ans:0,why:'서류상 사고 경위가 없어 상해 여부를 확인할 수 없어요'};
    return{docs:[claim,pol,dx],ans:0,why:'입퇴원확인서가 없어 입원 일수를 확인할 수 없어요'}}},
- stone:{n:'요로결석진단비',rules:['진단서에 <b>요로결석(N20~N23)</b> 진단이 확인돼야 해요.','진단일이 <b>계약일보다 앞서면</b> 계약 전 발생이라 부지급이에요.','계약일부터 <b>90일 이내</b> 진단은 면책기간이라 부지급이에요.'],
-  make(pay,who){const T=TODAY,cov=this.n;let con=addD(T,-f2fR(400,1500)),inc=addD(T,-f2fR(5,60));const claim=()=>F2FD('청구서','이름|'+who,'청구 담보',cov),pol=()=>F2FD('증권','계약일|'+fd(con),'가입 담보',cov),dx=(nm,cd)=>F2FD('진단서','병명|'+nm,'코드|'+cd,'진단일|'+fd(inc)),rc=F2FD('진료비 영수증','진료과|비뇨의학과','진찰·검사료 포함');
+ stone:{n:'요로결석진단비',rules:['<b>증권의 가입 담보</b>에 청구한 담보가 있어야 해요. 가입하지 않은 담보는 부지급이에요.','진단서에 <b>요로결석(N20~N23)</b> 진단이 확인돼야 해요.','진단일이 <b>계약일보다 앞서면</b> 계약 전 발생이라 부지급이에요.','계약일부터 <b>90일 이내</b> 진단은 면책기간이라 부지급이에요.'],
+  make(pay,who){const T=TODAY,cov=this.n;let con=addD(T,-f2fR(400,1500)),inc=addD(T,-f2fR(5,60));const claim=()=>F2FD('청구서','이름|'+who,'청구 담보',cov),pol=()=>f2fPol(con,cov,true),dx=(nm,cd)=>F2FD('진단서','병명|'+nm,'코드|'+cd,'진단일|'+fd(inc)),rc=F2FD('진료비 영수증','진료과|비뇨의학과','진찰·검사료 포함');
    if(pay)return{docs:[claim(),pol(),dx('요로결석(신장결석)','N20.0')],ans:2,why:'요로결석 진단이 확인되고 계약일과 면책기간에도 문제가 없어요'};
-   const v=f2fPick(['dx','nodoc','pre','wait']);
+   const v=f2fPick(['dx','nodoc','pre','wait','nopol']);
+   if(v==='nopol')return{docs:[claim(),f2fPol(con,cov,false),dx('요로결석(신장결석)','N20.0')],ans:0,why:'증권의 가입 담보에 요로결석진단비가 없어요(가입하지 않은 담보)'};
    if(v==='dx')return{docs:[claim(),pol(),dx('급성 방광염','N30.0')],ans:0,why:'진단명이 요로결석이 아니라 급성 방광염(N30.0)이에요'};
    if(v==='nodoc')return{docs:[claim(),pol(),rc],ans:0,why:'진단서가 없어 요로결석 진단을 확인할 수 없어요'};
    if(v==='pre'){con=addD(T,-f2fR(60,200));inc=addD(con,-f2fR(30,120));return{docs:[claim(),pol(),dx('요로결석(신장결석)','N20.0')],ans:0,why:'진단일이 계약일보다 앞서 계약 전 발생이에요'}}
@@ -4772,7 +4777,7 @@ const F2F={n:0,total:2,res:[],cur:null,tm:[],exitArm:0};
 const f2fT=(fn,ms)=>{const t=setTimeout(fn,ms);F2F.tm.push(t);return t};
 const f2fClear=()=>{F2F.tm.forEach(clearTimeout);F2F.tm=[]};
 const f2fRnd=(a,b)=>a+Math.random()*(b-a);
-const f2fHtml=d=>`<b>${d.t}</b>${d.l.map(x=>{const [a,b]=String(x).split('|');return b===undefined?`<p>${a}</p>`:`<p>${a} <em>${b}</em></p>`}).join('')}`;
+const f2fHtml=d=>`<b>${d.t}</b>${d.l.map((x,i)=>{const [a,b]=String(x).split('|');if(b!==undefined)return`<p>${a} <em>${b}</em></p>`;return d.t==='청구서'&&i>=2?`<p>${a}<button class="f2lens" data-f2="rule" aria-label="${a} 지급 기준 보기">${uiIc('search')}</button></p>`:`<p>${a}</p>`}).join('')}`;
 function f2fStart(){f2fClear();F2F.n=0;F2F.res=[];F2F.exitArm=0;F2F.kinds=['flu','iHosp','stone'].sort(()=>Math.random()-.5);st.scr='f2f';
   document.body.classList.remove('startm','ingame','scene','endm','subm');document.body.classList.add('app','f2fm');window.scrollTo({top:0});f2fNext()}
 function f2fExit(){f2fClear();document.getElementById('f2fm')&&document.getElementById('f2fm').remove();document.body.classList.remove('app','f2fm');start()}
@@ -4784,8 +4789,8 @@ function f2fNext(){f2fClear();const who=F2F.n===0?'knight':'monk',names=F2F.n===
   app.innerHTML=`<section class="f2f" id="f2f"><div class="f2h"><button class="f2x" data-f2="exit">← 나가기</button><span id="f2hd"></span><span class="f2b">BETA</span></div>
   <div class="f2w" id="f2w"><div class="f2s l"></div><div class="f2s r"></div>${f2fFaceHtml(who)}<div class="f2idle" id="f2idle" hidden></div><div class="f2say" id="f2say" hidden></div></div>
   <div class="f2l"></div>
-  <div class="f2d"><div class="f2docs" id="f2docs"></div>
-   <div class="f2p"><div class="f2it" id="f2it"></div><div class="f2st"><small class="f2hint">도장을 끌어서<br>청구서에 찍어요</small><button class="f2sg" data-f2="stamp" data-v="2" aria-label="지급 도장 (끌어서 청구서에 찍기)"><b><span>지급</span></b></button><button class="f2sr" data-f2="stamp" data-v="0" aria-label="부지급 도장 (끌어서 청구서에 찍기)"><b><span>부지급</span></b></button></div></div>
+  <div class="f2d" id="f2d"><div class="f2docs" id="f2docs"></div>
+   <button class="f2stamp f2sg" data-f2="stamp" data-v="2" aria-label="지급 도장"><b><span>지급</span></b></button><button class="f2stamp f2sr" data-f2="stamp" data-v="0" aria-label="부지급 도장"><b><span>부지급</span></b></button>
    <button class="f2ok" id="f2ok" data-f2="finish" disabled>심사 완료</button></div></section>`;
   const w=document.getElementById('f2w');f2fT(()=>w.classList.add('open'),250);f2fT(()=>f2fWalk('in'),900);
   f2fT(()=>f2fLoad(P.open[Math.floor(Math.random()*P.open.length)](claims[0].n)),900+2700)}
@@ -4793,14 +4798,13 @@ function f2fLoad(line){const cur=F2F.cur,cl=cur.claims[cur.ci];cur.ready=false;
   document.getElementById('f2hd').textContent=`창구 ${F2F.n+1} / ${F2F.total}`+(cur.claims.length>1?` · 청구 ${cur.ci+1}/${cur.claims.length}`:'');
   const s=document.getElementById('f2say');s.textContent=line;s.hidden=false;s.style.animation='none';void s.offsetWidth;s.style.animation='';f2fTalk(line.length*95);f2fIdleSchedule();
   const V=['v1','v2','v3'];let vi=Math.floor(Math.random()*3);
-  document.getElementById('f2docs').innerHTML=cl.docs.map((d,i)=>`<button class="f2doc ${V[(vi+i)%3]}" data-f2="doc" data-i="${i}" data-t="${d.t}" aria-label="${d.t} (끌어서 옮길 수 있어요)"><div class="f2in">${f2fHtml(d)}</div></button>`).join('');
-  document.getElementById('f2it').innerHTML=`<div class="f2i on"><span class="f2n">${cl.n}</span><button class="f2r" data-f2="rule" aria-label="${cl.n} 규정 보기">규정</button><span class="f2m" id="f2m0">미정</span></div>`;
-  document.querySelectorAll('.f2st button').forEach(b=>b.disabled=false);f2fSync();
+  document.getElementById('f2docs').innerHTML=cl.docs.map((d,i)=>`<div class="f2doc ${V[(vi+i)%3]}" role="button" tabindex="0" data-f2="doc" data-i="${i}" data-t="${d.t}" aria-label="${d.t}"><div class="f2in">${f2fHtml(d)}</div></div>`).join('');
+  document.querySelectorAll('.f2stamp').forEach(b=>{b.disabled=false;b.style.left='';b.style.top='';b.style.right='';b.style.bottom=''});f2fSync();
   f2fT(()=>f2fSpill(),700)}
-function f2fSpill(){const box=document.getElementById('f2docs');if(!box)return;sfx('paper');const W=box.clientWidth,H=box.clientHeight,els=[...box.children],N=els.length,cols=N>=5?3:2,cw=W/cols;
+function f2fSpill(){const box=document.getElementById('f2docs');if(!box)return;sfx('paper');const W=box.clientWidth,H=box.clientHeight*.6,els=[...box.children],N=els.length,cols=N>=5?3:2,cw=(W-16)/cols;
   els.forEach((e,i)=>{e.style.width=Math.min(150,cw*(e.classList.contains('v2')?.86:1.02))+'px'});
   const rows=Math.ceil(N/cols),hs=els.map(e=>e.offsetHeight),rh=Array.from({length:rows},(_,r)=>Math.max(...hs.filter((_,i)=>Math.floor(i/cols)===r)));
-  els.forEach((e,i)=>{const c=i%cols,r=Math.floor(i/cols),left=Math.max(0,Math.min(W-e.offsetWidth,c*cw+f2fRnd(-8,8))),top=rows===1?0:r===0?f2fRnd(0,8):Math.max(0,H-rh[r]-f2fRnd(0,6)),rot=f2fRnd(-12,12);
+  els.forEach((e,i)=>{const c=i%cols,r=Math.floor(i/cols),left=Math.max(4,Math.min(W-e.offsetWidth-4,8+c*cw+f2fRnd(-8,8))),top=(rows===1?10:r===0?f2fRnd(8,16):Math.max(8,H-rh[r]-f2fRnd(0,6))),rot=f2fRnd(-12,12);
     e.style.left=left+'px';e.style.top=top+'px';e.style.setProperty('--r',rot+'deg');e.style.setProperty('--dx',f2fRnd(-90,90)+'px');f2fT(()=>e.classList.add('spill'),i*220)});
   f2fT(()=>{F2F.cur.ready=true;f2fSync()},N*220+800)}
 function f2fSync(){const cur=F2F.cur;if(!cur)return;const cl=cur.claims[cur.ci],m=document.getElementById('f2m0');if(m){m.textContent=cl.pick===2?'지급':cl.pick===0?'부지급':'미정';m.className='f2m'+(cl.pick===2?' g':cl.pick===0?' r':'')}
@@ -4809,7 +4813,7 @@ function f2fModal(html){let m=document.getElementById('f2fm');if(m)m.remove();m=
 function f2fRule(){const cl=F2F.cur.claims[F2F.cur.ci];f2fModal(`<h4>${cl.n} 지급 기준</h4><ul class="f2rl">${cl.rules.map(x=>`<li>${x}</li>`).join('')}</ul><p class="f2note">서류가 없거나 위 기준과 다르면 부지급이에요.</p>`)}
 function f2fFinish(){const cur=F2F.cur;if(!cur||cur.done)return;const cl=cur.claims[cur.ci];if(cl.pick<0)return;sfx('stamp');
   cur.rows.push({n:cl.n,mine:cl.pick,cor:cl.ans,ok:cl.pick===cl.ans,w:cl.why,amt:cl.pick===cl.ans?0:cl.ans===2?-1:1});
-  document.querySelectorAll('.f2st button,.f2ok').forEach(e=>e.disabled=true);
+  document.querySelectorAll('.f2stamp,.f2ok').forEach(e=>e.disabled=true);
   if(cur.ci<cur.claims.length-1){const P=F2FP[cur.who];document.querySelectorAll('.f2doc').forEach((e,i)=>f2fT(()=>e.classList.add('sweep'),i*90));
     f2fT(()=>{cur.ci++;f2fLoad(P.more(cur.claims[cur.ci].n))},1200);return}
   cur.done=true;const right=cur.rows.filter(x=>x.ok).length,tier=right===cur.rows.length?'perfect':right===0?'bad':'part',P=F2FP[cur.who],R=P.react[tier];
@@ -4832,38 +4836,35 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   if(a==='exit'){if(!F2F.exitArm){F2F.exitArm=1;b.textContent='한 번 더 누르면 나가요';f2fT(()=>{F2F.exitArm=0;if(b.isConnected)b.textContent='← 나가기'},2500);return}f2fExit();return}
   if(a==='exit2'){f2fExit();return}if(a==='again'){f2fStart();return}
   if(!cur)return;
-  if(a==='doc'){if(!cur.ready||Date.now()-(F2F.noClick||0)<350)return;sfx('paper');const d=cur.claims[cur.ci].docs[+b.dataset.i],cls=[...b.classList].find(c=>/^v\d$/.test(c));f2fModal(`<div class="f2big f2doc ${cls}"><div class="f2in">${f2fHtml(d)}</div></div>`);return}
+  if(a==='doc'){if(!cur.ready||Date.now()-(F2F.noClick||0)<350||e.target.closest('.f2lens'))return;sfx('paper');const d=cur.claims[cur.ci].docs[+b.dataset.i],cls=[...b.classList].find(c=>/^v\d$/.test(c));f2fModal(`<div class="f2big f2doc ${cls}"><div class="f2in">${f2fHtml(d)}</div></div>`);return}
   if(a==='rule'){f2fRule();return}
   if(!cur.ready||cur.done)return;
-  if(a==='stamp'){toast('도장을 청구서 위로 끌어서 찍어요');return}
+  if(a==='stamp')return;
   if(a==='finish'){f2fFinish();return}});
 
 
-/* 드래그: 책상 위 서류 옮기기, 도장을 끌어서 청구서에 찍기 (마지막으로 찍은 도장이 최종 결정) */
+/* 드래그: 서류와 도장은 책상 위 어디로든 옮길 수 있고, 도장을 청구서 위에 놓으면 찍힙니다 (마지막으로 찍은 도장이 최종 결정) */
 function f2fStampAt(v,x,y,docEl){const cur=F2F.cur,cl=cur.claims[cur.ci],r=parseFloat(docEl.style.getPropertyValue('--r'))||0,b=docEl.getBoundingClientRect(),vx=x-(b.left+b.width/2),vy=y-(b.top+b.height/2),a=-r*Math.PI/180,lx=vx*Math.cos(a)-vy*Math.sin(a),ly=vx*Math.sin(a)+vy*Math.cos(a),w=docEl.offsetWidth,h=docEl.offsetHeight;
   docEl.querySelectorAll('.f2mk').forEach(m=>m.classList.add('old'));
   const mk=document.createElement('i');mk.className='f2mk '+(v===2?'g':'r');mk.textContent=v===2?'지급':'부지급';mk.style.left=Math.max(26,Math.min(w-26,w/2+lx))+'px';mk.style.top=Math.max(26,Math.min(h-26,h/2+ly))+'px';mk.style.setProperty('--mr',(Math.random()*30-15)+'deg');docEl.appendChild(mk);
   cl.pick=v;sfx('stamp');f2fSync()}
 (()=>{let drag=null;
- const clampDoc=(el,l,t)=>{const box=el.parentElement,W=box.clientWidth,H=box.clientHeight;return[Math.max(-6,Math.min(W-el.offsetWidth+6,l)),Math.max(-6,Math.min(H-el.offsetHeight+6,t))]};
- document.addEventListener('pointerdown',e=>{if(st.scr!=='f2f'||!F2F.cur||!F2F.cur.ready||F2F.cur.done)return;
-  const d=e.target.closest&&e.target.closest('.f2doc:not(.f2big)'),sb=e.target.closest&&e.target.closest('.f2st button');
+ const clampIn=(el,l,t)=>{const box=el.parentElement,W=box.clientWidth,H=box.clientHeight;return[Math.max(-6,Math.min(W-el.offsetWidth+6,l)),Math.max(-6,Math.min(H-el.offsetHeight+6,t))]};
+ document.addEventListener('pointerdown',e=>{if(st.scr!=='f2f'||!F2F.cur||!F2F.cur.ready||F2F.cur.done)return;if(e.target.closest&&e.target.closest('.f2lens'))return;
+  const d=e.target.closest&&e.target.closest('.f2doc:not(.f2big)'),sb=e.target.closest&&e.target.closest('.f2stamp');
   if(d&&d.closest('#f2docs')){drag={k:'doc',el:d,x:e.clientX,y:e.clientY,l:parseFloat(d.style.left)||0,t:parseFloat(d.style.top)||0,moved:false,id:e.pointerId};d.style.zIndex=(F2F.z=(F2F.z||10)+1);try{d.setPointerCapture(e.pointerId)}catch(_){}}
-  else if(sb){drag={k:'stamp',el:sb,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId,v:+sb.dataset.v};try{sb.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
+  else if(sb){drag={k:'stamp',el:sb,x:e.clientX,y:e.clientY,l:sb.offsetLeft,t:sb.offsetTop,moved:false,id:e.pointerId,v:+sb.dataset.v};try{sb.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()}});
  document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;
   if(!drag.moved){drag.moved=true;drag.el.classList.add('drag')}
-  if(drag.k==='doc'){const [l,t]=clampDoc(drag.el,drag.l+dx,drag.t+dy);drag.el.style.left=l+'px';drag.el.style.top=t+'px'}
-  else drag.el.style.transform=`translate(${dx}px,${dy-34}px) scale(1.12) rotate(-5deg)`});
+  const [l,t]=clampIn(drag.el,drag.l+dx,drag.t+dy);drag.el.style.left=l+'px';drag.el.style.top=t+'px';if(drag.k==='stamp'){drag.el.style.right='auto';drag.el.style.bottom='auto'}});
  const end=e=>{if(!drag||e.pointerId!==drag.id)return;const D=drag;drag=null;D.el.classList.remove('drag');
-  if(D.moved){F2F.noClick=Date.now();if(D.k==='doc')return;
-   const el=D.el,r=el.getBoundingClientRect(),pts=[[r.left+r.width/2,r.top+r.height/2],[e.clientX,e.clientY]];el.style.pointerEvents='none';
-   let dc=null,hx=0,hy=0,cover=null;for(const [px,py] of pts){const t=document.elementFromPoint(px,py),d=t&&t.closest&&t.closest('.f2doc');if(d&&d.dataset.t==='청구서'){dc=d;hx=px;hy=py;break}if(d&&!cover)cover=d}
-   el.style.pointerEvents='';el.style.transition='transform .22s';el.style.transform='';setTimeout(()=>{el.style.transition=''},260);
-   if(dc)f2fStampAt(D.v,hx,hy,dc);
-   else toast(cover?'청구서가 다른 서류에 가려져 있어요':'도장을 청구서 위에 찍어야 해요')}};
+  if(!D.moved)return;F2F.noClick=Date.now();if(D.k==='doc')return;
+  const el=D.el,r=el.getBoundingClientRect(),pts=[[r.left+r.width/2,r.top+r.height/2],[e.clientX,e.clientY]],all=[...document.querySelectorAll('.f2stamp')];all.forEach(x=>x.style.pointerEvents='none');
+  let dc=null,hx=0,hy=0;for(const [px,py] of pts){const t=document.elementFromPoint(px,py),d=t&&t.closest&&t.closest('.f2doc');if(d&&d.dataset.t==='청구서'){dc=d;hx=px;hy=py;break}}
+  all.forEach(x=>x.style.pointerEvents='');if(dc){f2fStampAt(D.v,hx,hy,dc);el.classList.remove('press');void el.offsetWidth;el.classList.add('press')}};
  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
  /* 키보드: 도장 버튼에서 Enter·Space → 청구서 가운데에 찍기 */
- document.addEventListener('keydown',e=>{if(st.scr!=='f2f'||!F2F.cur||!F2F.cur.ready||F2F.cur.done)return;const sb=e.target.closest&&e.target.closest('.f2st button');if(!sb||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
+ document.addEventListener('keydown',e=>{if(st.scr!=='f2f'||!F2F.cur||!F2F.cur.ready||F2F.cur.done)return;const sb=e.target.closest&&e.target.closest('.f2stamp');if(!sb||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();
   const dc=document.querySelector('.f2doc[data-t="청구서"]');if(!dc)return;dc.style.zIndex=(F2F.z=(F2F.z||10)+1);const b=dc.getBoundingClientRect();f2fStampAt(+sb.dataset.v,b.left+b.width/2,b.top+b.height/2,dc)})})();
 
 /* 살아있는 인물: 걸어서 입장·퇴장, 눈 깜빡임, 말할 때 입 움직임, 심사 중 20~30초마다 혼잣말 */
@@ -5631,6 +5632,25 @@ body.f2fm #app{flex:1;min-height:0;display:flex;justify-content:center;padding:0
 .f2idle{position:absolute;left:14px;right:14px;top:10px;z-index:4;padding:6px 10px;background:#fffdf7f2;color:#2b2218;border:2px solid #2b2218;border-radius:8px;font-size:12.5px;line-height:1.4;font-weight:700;box-shadow:0 2px 0 #2b2218;animation:f2in .3s}
 .f2idle::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fffdf7;border-right:2px solid #2b2218;border-bottom:2px solid #2b2218;transform:translateX(-50%) rotate(45deg)}
 @media (prefers-reduced-motion:reduce){.f2cw.idle .f2cb,.f2cw.walkin .f2cb,.f2cw.walkout .f2cb{animation:none}.f2cw.walkin,.f2cw.walkout{animation-duration:.6s}}
+
+/* 책상 전체가 서류판, 도장은 책상 위 자유 물체 */
+.f2d{padding:0}
+.f2docs{position:absolute;inset:0;flex:none}
+.f2doc{cursor:grab}
+.f2stamp{position:absolute;z-index:55;right:auto;bottom:auto;left:calc(100% - 176px);top:calc(100% - 128px);touch-action:none;user-select:none;-webkit-user-select:none;border:0;background:none;padding:16px 0 0;cursor:grab;display:block}
+.f2stamp.f2sr{left:calc(100% - 90px)}
+.f2stamp b{display:grid;place-items:center;width:76px;height:44px;border-radius:8px 8px 5px 5px;position:relative}
+.f2stamp b::before{content:"";position:absolute;left:23px;top:-15px;width:30px;height:18px;border-radius:10px 10px 3px 3px;background:inherit;filter:brightness(1.15)}
+.f2sg b{background:#3d8a4a;box-shadow:inset 0 -6px 0 #2a6a36,0 3px 0 #15110d}.f2sr b{background:#a33a2e;box-shadow:inset 0 -6px 0 #7a2b22,0 3px 0 #15110d}
+.f2stamp b span{font:900 15px "Noto Sans KR",sans-serif;color:rgba(0,0,0,.55);text-shadow:0 1px 0 rgba(255,255,255,.28)}
+.f2stamp.drag{z-index:120;cursor:grabbing;transform:scale(1.12) rotate(-5deg);filter:drop-shadow(3px 6px 0 rgba(0,0,0,.35))}
+.f2stamp.press{animation:f2press .22s}
+@keyframes f2press{0%{transform:translateY(0)}50%{transform:translateY(6px) scale(.94)}100%{transform:none}}
+.f2stamp:disabled{opacity:.5}
+.f2ok{position:absolute;left:10px;right:10px;bottom:10px;z-index:60}
+.f2lens{display:inline-grid;place-items:center;width:24px;height:24px;margin-left:4px;vertical-align:middle;border:1.5px solid currentColor;border-radius:50%;background:rgba(255,255,255,.55);color:#2b2218;padding:0;cursor:pointer;touch-action:manipulation}
+.f2lens .pxi{width:15px;height:15px;margin:0}
+.f2big .f2lens{width:30px;height:30px}.f2big .f2lens .pxi{width:19px;height:19px}
 </style>
 </body>
 </html>
