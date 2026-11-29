@@ -1467,6 +1467,7 @@ const pxText=root=>{if(!root)return;const w=document.createTreeWalker(root,NodeF
 const emx=t=>String(t).replace(/🐹\uFE0F?(?= 햄스터 터널)/,()=>uiIc('tunnel')).replace(/(📒|☕|🪑|💺|🌿|🌬|🌡|🐹|🪵|🖼|🧶|💡|🧾|✅|📚|🎓|🛒)\uFE0F?/g,(m,e)=>uiIc(EMX[e]));
 const pxObs=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){const p=m.target.parentNode;if(p&&p.nodeType===1&&p.closest&&!p.closest('svg'))pxText(p)}else for(const n of m.addedNodes){if(n.nodeType===3){const p=n.parentNode;if(p&&p.nodeType===1&&!p.closest('svg'))pxText(p)}else if(n.nodeType===1&&n.nodeName.toLowerCase()!=='svg')pxText(n)}}});
 pxObs.observe(document.body,{childList:true,subtree:true,characterData:true});pxText(document.body);
+(()=>{const vv=window.visualViewport;if(!vv)return;const set=()=>{const r=document.documentElement.style;r.setProperty('--kb',Math.max(0,Math.round(innerHeight-vv.height-vv.offsetTop))+'px');r.setProperty('--vvh',Math.round(vv.height)+'px')};vv.addEventListener('resize',set);vv.addEventListener('scroll',set);set()})();
 const TODAY=new Date(2026,10,19),DAY=864e5;let TOTAL=8;
 const LV=[
  {n:'매우 쉬움',d:'함정 없는 청구 · 서류 누락 없음',arr:320,sla:240,total:5,pre:0,ex:0,red:.06,miss:0,rx:0,rider:0,enr:.92,trap:0,tag:0,time:0,mul:.6},
@@ -5383,6 +5384,22 @@ body.app.ingame:not(.floatMoveMode) .bottomActions .bottomDragPlaceholder:nth-ch
   body.app.ingame:not(.floatMoveMode) .bottomActions button:not(.bottomDetached){font-size:13px!important;padding:6px 6px!important}
   body.app.ingame:not(.floatMoveMode) .bottomActions .bottomFinish:not(.bottomDetached){font-size:16px!important}
 }
+
+/* 심사도구(EDI 검색): 화면 위가 아니라 아래에서 올라오는 시트. 검색창은 시트 맨 아래(엄지 바로 위), 키보드가 올라오면 그 위로 따라 올라간다 */
+body.app.ingame .caseedi[open]{background:#0006!important;margin:0!important}
+body.app.ingame .caseedi[open]>.caseedibody{
+  top:auto!important;left:0!important;right:0!important;bottom:var(--kb,0px)!important;
+  display:flex!important;flex-direction:column!important;gap:8px!important;
+  max-height:min(72dvh,calc(var(--vvh,100dvh) - 16px))!important;
+  border-radius:18px 18px 0 0!important;border:0!important;border-top:2px solid #1d1a17!important;
+  padding:18px 12px calc(12px + env(safe-area-inset-bottom))!important;
+  box-shadow:0 -10px 30px #0005!important;overflow:hidden!important;
+}
+body.app.ingame .caseedi[open]>.caseedibody::before{content:"";position:absolute;top:7px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:3px;background:#cfc6b8}
+body.app.ingame .caseedi[open] .caseedibody .dexn{order:1!important;margin:0!important}
+body.app.ingame .caseedi[open] .caseedibody .edil{order:2!important;flex:1 1 auto!important;min-height:0!important;max-height:none!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.app.ingame .caseedi[open] .caseedibody .dexq{order:3!important;flex:none!important;min-height:48px!important;font-size:16px!important}
+body.app.ingame .caseedi[open] .caseedibody .dexsrc{order:4!important;margin:0!important}
 </style>
 </body>
 </html>
