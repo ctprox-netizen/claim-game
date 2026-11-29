@@ -2566,14 +2566,14 @@ const later=()=>!(st.tut||st.sty);
 function corAmt(c,i){const k=c.covs[i],a=c.ans[i];return k==='sil'?a.amt:isDay(k)?aDays(c,i)*COV[k].amt:val(k,c,a.d)}
 function errCalc(c,right,items){const pI=c.covs.indexOf('pay'),rows=[];let over=0,under=0;
   const mineT=sumPick(c),corT=c.covs.reduce((a,k,i)=>a+(i===pI?0:corAmt(c,i)),0);
-  if(c.flag||c.inv||c.xfr){if(right!==items&&corT>0){under=corT;rows.push({n:'조사·이관 의뢰',why:'정상 건을 조사·이관으로 돌려 지급하지 못함',d:-corT})}}
-  else if(c.nd||isBig(c)||c.fraud){if(mineT>0){over=mineT;rows.push({n:c.fraud?'사기 의심 건':'심사 대상 아닌 건',why:'조사·이관 대상인데 그대로 지급함',d:mineT})}}
-  else c.covs.forEach((k,i)=>{if(i===pI)return;const d=pv(c,i)-corAmt(c,i);if(d===0)return;if(d>0)over+=d;else under-=d;rows.push({n:COV[k].n,why:d>0?'지급하지 말아야 하는데 지급':'지급해야 하는데 지급하지 않음',d})});
-  if(!rows.length&&right!==items)rows.push({n:'부지급 사유·계좌 확인',why:'금액 차이는 없지만 사유·확인 항목이 달랐어요',d:0});
+  if(c.flag||c.inv||c.xfr){if(right!==items&&corT>0){under=corT;rows.push({n:'조사·이관 의뢰',why:'과소지급',d:-corT})}}
+  else if(c.nd||isBig(c)||c.fraud){if(mineT>0){over=mineT;rows.push({n:c.fraud?'사기 의심 건':'심사 대상 아닌 건',why:'과대지급',d:mineT})}}
+  else c.covs.forEach((k,i)=>{if(i===pI)return;const d=pv(c,i)-corAmt(c,i);if(d===0)return;if(d>0)over+=d;else under-=d;rows.push({n:COV[k].n,why:d>0?'과대지급':'과소지급',d})});
+  if(!rows.length&&right!==items)rows.push({n:'부지급 사유·계좌 확인',why:'사유·확인 오류',d:0});
   return{over,under,rows}}
 function errHTML(){const o=st.errO||0,u=st.errU||0,L=st.errL||[];
   const row=e=>`<li><b>${e.id}</b> ${e.who} 고객${e.rows.map(r=>`<div class="erw"><span>${r.n}</span><em>${r.why}</em>${r.d?`<b class="${r.d>0?'eo':'eu'}">${r.d>0?'+':'−'}${f(Math.abs(r.d))}원</b>`:''}</div>`).join('')}</li>`;
-  return`<div class="errb"><h3>오판정 금액</h3><div class="errs"><div class="eo"><small>과지급</small><b>${f(o)}원</b></div><div class="eu"><small>미지급</small><b>${f(u)}원</b></div></div>${L.length?`<ul class="errl">${L.map(row).join('')}</ul>`:'<p class="errz">틀린 금액 없이 모두 맞게 처리했어요.</p>'}</div>`}
+  return`<div class="errb"><h3>오판정 금액</h3><div class="errs"><div class="eo"><small>과대지급</small><b>${f(o)}원</b></div><div class="eu"><small>과소지급</small><b>${f(u)}원</b></div></div>${L.length?`<ul class="errl">${L.map(row).join('')}</ul>`:'<p class="errz">틀린 금액 없이 모두 맞게 처리했어요.</p>'}</div>`}
 function submit(){
   const c=st.c;let right=0;
   const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&sumPick(c)===0;
