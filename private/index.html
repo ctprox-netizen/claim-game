@@ -5430,6 +5430,11 @@ body.app .bottomActions #dvb,body.app .bottomActions #toolToggle{background:#f7e
 .errb h3,.paper.end>h2,.paper.end .grd{font-family:"Noto Sans KR",sans-serif;font-weight:800}
 .errb h3{font-size:16px}
 .paper.end .grd{border-width:4px}
+
+/* 증권 가입금액 표: 긴 보장 설명(예: 급여·비급여 본인부담 보상)이 오른쪽으로 튀어나가지 않게 줄바꿈 */
+.form table.mt,.doc table.mt{table-layout:fixed;width:100%}
+.form table.mt th,.form table.mt td,.doc table.mt th,.doc table.mt td{white-space:normal;overflow-wrap:anywhere;word-break:keep-all;min-width:0}
+.form table.mt th:first-child,.form table.mt td:first-child{width:52%}
 </style>
 </body>
 </html>
