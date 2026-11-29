@@ -735,7 +735,6 @@ body.app .slide.list .cov .seg button{flex:1;min-height:42px;padding:0 8px;font-
 body.app .slide.list .cov .sel{width:100%;min-height:42px;border-radius:8px}
 body.app .slide.list .cov.wide .silin{display:flex;align-items:center;gap:7px;width:100%}
 body.app .slide.list .cov.wide .silv{min-width:0;flex:1;min-height:42px;border-radius:8px}
-body.app .slide.list .cov.wide .silin>button[data-z]{min-height:38px;padding:0 10px}
 body.app .slide.list .cov .res{margin-top:1px;border-radius:8px;font-size:12px;line-height:1.45}
 body.app .caseedi{margin:7px 0 9px;border-color:#d8cbb8;border-radius:10px}
 body.app .caseedi summary{padding:10px 11px;font-size:13px}
@@ -2036,7 +2035,7 @@ function policyHTML(c,res){
   const rsel=i=>st.notice&&needR(c,i)?`<label class="rsn"><span>부지급·감액 사유</span><select class="sel" data-r="${i}" ${res?'disabled':''}><option value="">사유 선택</option>${Object.entries(RS).map(([k,t])=>`<option value="${k}" ${c.rs[i]===k?'selected':''}>${t}</option>`).join('')}</select></label>`:'';
   const rres=i=>st.notice&&c.ans[i].r?` · 사유: <b>${RS[c.ans[i].r]}</b>`:'';
   const silRow=(i)=>{const a=c.ans[i],ok=okP(c,i);return`<div class="cov wide" data-cg="${c.gi[i]}" style="background:${['#f3f7fb','#f5f7f1','#fbf5ef','#f5f2fa'][Math.abs(c.gi[i])%4]};border-color:${['#d9e5ef','#dfe8d5','#eee0d2','#e5dced'][Math.abs(c.gi[i])%4]}"><div><div class="nm"><span class="covName">실손의료비</span>${tag('sil')}${mag('sil')}${res?'':`<button class="info calcb" data-calc="${i}" aria-label="계산기 열기">${CALCI}</button>`}</div><div class="am">영수증 기준 지급액 입력</div></div>
-    <div class="silin"><button class="silv calcb" data-calc="${i}" aria-label="실손의료비 지급액 입력 (현재 ${f(c.pick[i]||0)}원)" ${res?'disabled':''}>${c.pick[i]?f(c.pick[i]):'<span class="ph">눌러서 입력</span>'}</button><span>원</span>${res?'':`<button data-z="${i}">0원</button>`}</div>
+    <div class="silin"><button class="silv calcb" data-calc="${i}" aria-label="실손의료비 지급액 입력 (현재 ${f(c.pick[i]||0)}원)" ${res?'disabled':''}>${c.pick[i]?f(c.pick[i]):'<span class="ph">눌러서 입력</span>'}</button><span>원</span></div>
     ${res&&(c.flag||c.inv||c.nd||c.xfr||isBig(c))?`<div class="res"><span class="mk">— ${c.inv?'현장조사 의뢰로 심사 생략':c.flag?'조사 의뢰로 심사 생략':c.xfr?'표준부서 이관으로 심사 생략':isBig(c)?'표준부서 이관 대상 · 간편심사 대상 아님':'현장조사 대상 건 · 지급 심사 대상 아님'}</span></div>`:res?`<div class="res"><span class="mk ${ok?'ok':'bad'}">${ok?'✓ 정답':'✗ 오답'}</span><span>정답: <b>${a.amt?f(a.amt)+'원 지급':'부지급'}</b> · ${a.w}</span></div>`:''}</div>`};
   return `<aside class="paper policy" aria-label="보험금 심사표">
   ${res?`<div class="stamp">심사완료</div>`:''}
@@ -2592,7 +2591,6 @@ app.addEventListener('click',e=>{
   if(b.dataset.info!==undefined){if(!inf.hidden&&infFrom===b){closeInfo();return}closeInfo(false);openInfo(b.dataset.info,b);return}
   if(b.dataset.f!==undefined){if(b.classList.contains('miss'))return;if(!ov.hidden&&cur===+b.dataset.f){userCloseDoc();return}openDoc(+b.dataset.f);return}
   if(b.dataset.i!==undefined&&!st.done){st.c.pick[+b.dataset.i]=+b.dataset.v;(st.c.tch=st.c.tch||{})[+b.dataset.i]=1;st.c.pop=+b.dataset.i;render(false);st.c.pop=-1;document.querySelector(`[data-i="${b.dataset.i}"][data-v="${b.dataset.v}"]`)?.focus({preventScroll:true});return}
-  if(b.dataset.z!==undefined&&!st.done){st.c.pick[+b.dataset.z]=0;render(false);return}
   if(b.dataset.frp!==undefined&&!st.done){if(!gpop.hidden&&gpFrom===b){closeGp();return}openFr(b);return}
   if(b.dataset.dp!==undefined&&!st.done){if(!gpop.hidden&&gpFrom===b){closeGp();return}openDp(+b.dataset.dp,b);return}
   if(b.dataset.gp!==undefined&&!st.done){if(!gpop.hidden&&gpFrom===b){closeGp();return}openGp(+b.dataset.gp,b);return}
@@ -4530,7 +4528,7 @@ document.addEventListener('keydown',e=>{if(!DESKQ()||st.scr!=='game'||!st.c||st.
   else if(/^Digit[1-9]$/.test(c)){const a=avail(),j=a[+c.slice(5)-1];if(j!=null)openDoc(j);else done=false}
   else if(c==='ArrowLeft')step(-1);else if(c==='ArrowRight')step(1);
   else if(c==='ArrowUp'||c==='ArrowDown'){PC.ks+=c==='ArrowUp'?-1:1;pcSel();const r=R();r&&r.scrollIntoView({block:'nearest',behavior:'smooth'})}
-  else if(c==='KeyZ'||c==='KeyX'){const r=R();if(!r||st.done){done=false}else{const sg=[...r.querySelectorAll('.seg button:not([disabled])')];if(sg.length)sg[c==='KeyZ'?0:sg.length-1].click();else if(r.querySelector('.silin'))(c==='KeyZ'?r.querySelector('[data-z]'):r.querySelector('.silv'))?.click();else r.querySelector('.selb')?.click()}}
+  else if(c==='KeyZ'||c==='KeyX'){const r=R();if(!r||st.done){done=false}else{const sg=[...r.querySelectorAll('.seg button:not([disabled])')];if(sg.length)sg[c==='KeyZ'?0:sg.length-1].click();else if(r.querySelector('.silin')){const sv=r.querySelector('.silv');if(c==='KeyZ'){if(sv&&sv.dataset.calc!==undefined){st.c.pick[+sv.dataset.calc]=0;render(false)}}else sv?.click()}else r.querySelector('.selb')?.click()}}
   else if(c==='KeyI'){const r=R(),b=r&&r.querySelector('[data-info]');if(b)b.click()}
   else if(c==='KeyF'){document.getElementById('flag')?.click()}
   else if(c==='KeyS'){document.getElementById('pcsb')?.click()}
@@ -5206,7 +5204,6 @@ body.app.ingame .slide.list .cov.wide:has(>.silin)>:first-child{grid-column:1!im
 body.app.ingame .slide.list .cov.wide:has(>.silin)>:first-child .am{display:none!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin)>.silin{grid-column:2!important;grid-row:1!important;width:auto!important;gap:4px!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin) .silv{width:92px!important;min-width:0!important;flex:none!important;font-size:15px!important;padding:0 8px!important}
-body.app.ingame .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 7px!important;font-size:12px!important;min-height:44px!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin)>.res{grid-column:1/-1!important;grid-row:2!important}
 /* 보정: 3버튼 토글은 내용 폭만큼(잘리지 않게), 실손 이름 칸은 줄바꿈 */
 body.app.ingame .slide.list .cov:not(.wide):has(>.seg button:nth-child(3))>.seg{width:max-content!important;max-width:none!important;min-width:0!important;overflow:visible!important}
@@ -5222,11 +5219,10 @@ body.app.ingame .slide.list .cov.wide:has(>.silin) .nm{min-width:0!important;max
 body.app.ingame .slide.list .cov.wide:has(>.silin)>:first-child{min-width:0!important}
 /* 실손 한 줄 다듬기: 입력 영역을 줄이고 이름 쪽 아이콘을 작게 */
 body.app.ingame .slide.list .cov.wide:has(>.silin)>.silin{gap:3px!important}
-body.app.ingame .slide.list .cov.wide:has(>.silin) .silv{width:82px!important;font-size:14px!important;padding:0 6px!important}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silv{width:112px!important;font-size:15px!important;padding:0 8px!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin) .silin>span{font-size:13px!important}
-body.app.ingame .slide.list .cov.wide:has(>.silin) .silin button[data-z]{padding:0 5px!important;font-size:12px!important}
 body.app.ingame .slide.list .cov.wide:has(>.silin) .nm .info{flex:0 0 26px!important;width:26px!important;min-width:26px!important;max-width:26px!important;height:26px!important;min-height:26px!important;max-height:26px!important;aspect-ratio:1/1!important}
-body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:11px!important;white-space:nowrap!important;letter-spacing:-.3px}
+body.app.ingame .slide.list .cov.wide:has(>.silin) .silv .ph{font-size:12px!important;white-space:nowrap!important;letter-spacing:-.3px}
 </style>
 </body>
 </html>
