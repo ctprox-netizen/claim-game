@@ -2338,7 +2338,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 addEventListener('focus',()=>{if(st.tid)tick()});
 function hud(){const q=st.queue,dn=q.filter(x=>x.done&&x.by!=='ai').length;
   const set=(id,v)=>{const e=document.getElementById(id);if(e.textContent!==String(v))e.textContent=v};
-  set('prog',`${dn} / ${q.length}`);set('score',st.score+(st.g&&st.g.combo>=2?' 🔥'+st.g.combo:''));document.body.classList.toggle('noscore',!(st.chR||st.vs));set('best',best?best.score:'-');
+  set('prog',`${dn} / ${q.length}`);set('score',st.score+(st.g&&st.g.combo>=2?' 🔥'+st.g.combo:''));document.body.classList.add('noscore');set('best',best&&best.err!=null?f(best.err):'-');
   const bw=Math.floor(st.gm/540*200)/2+'%',bi=document.getElementById('barI');if(bi.style.width!==bw)bi.style.width=bw;bi.dataset.l=prsLvl();
   const k=document.getElementById('clk2');if(k){const w=q.filter(x=>!x.done).length,v=`<i class="clki">🕘 </i>${hm(st.gm)} · 대기 <b>${w}</b>건 ${dots(w,6)}`;if(k.innerHTML!==v)k.innerHTML=v}}
 function inbox(keep){st.scr='inbox';document.body.classList.add('app');document.body.classList.remove('ingame','startm','endm','subm');if(!keep){closeDoc(false);closeInfo(false)}
@@ -2353,7 +2353,7 @@ function inbox(keep){st.scr='inbox';document.body.classList.add('app');document.
    ${done.length?`<h3 class="qh">처리 완료</h3><div class="ql">${done.slice().reverse().map(row).join('')}</div>`:''}</div>
    <button class="go ghost" id="quit">업무 종료하기</button></section>`;
   hud();pressUpd()}
-function qst(it){const cl=it.c.call;if(it.ai)return['ai',`🤖 AI 심사 중 ~${hm(it.ai.until)}`];if(it.by==='ai')return['ai',`🤖 AI 처리 ${it.right}/${it.items} · ${it.pts>=0?'+':''}${it.pts}`];return it.done?['ok',`완료${later()?'':` ${it.right}/${it.items} · +${it.pts}`}${cl?cl.state==='done'?(cl.end===1?' · 📞✓':' · 📞✗'):cl.state==='missed'?' · 📵':'':''}`]:it.req&&!it.arrived?['wait',`📨 보완 대기 ~${hm(it.arr)}`]:it.req?['new','📎 보완 서류 도착']:it.c.opened?['','심사 중']:['new','신규']}
+function qst(it){const cl=it.c.call;if(it.ai)return['ai',`🤖 AI 심사 중 ~${hm(it.ai.until)}`];if(it.by==='ai')return['ai',`🤖 AI 처리 완료`];return it.done?['ok',`완료${later()?'':` ${it.right}/${it.items} · +${it.pts}`}${cl?cl.state==='done'?(cl.end===1?' · 📞✓':' · 📞✗'):cl.state==='missed'?' · 📵':'':''}`]:it.req&&!it.arrived?['wait',`📨 보완 대기 ~${hm(it.arr)}`]:it.req?['new','📎 보완 서류 도착']:it.c.opened?['','심사 중']:['new','신규']}
 function ibmTxt(){const left=540-st.gm,w=st.queue.filter(x=>!x.done).length;return`근무 09:00~18:00 · 남은 시간 ${Math.floor(left/60)}시간 ${Math.floor(left%60)}분 · 대기 <b>${w}</b>건`}
 /* 압박 시각화: 남은 시간 막대(70%·90%에서 색 변화), 대기 도트, 오래 기다린 건 표시 */
 const WAIT1=45,WAIT2=90;
@@ -2585,28 +2585,29 @@ function submit(){
   const it=st.queue[st.cur];
   const fxl=afterSubmit(it,c,right,items,mul);
   it.done=true;it.right=right;it.items=items;it.pts=Math.round(right*10*mul)+(st.score-s0);
-  {const E=errCalc(c,right,items);it.err=E;if(!st.tut&&!st.sty){st.errO+=E.over;st.errU+=E.under;if(E.rows.length)st.errL.push({id:it.id,who:c.who,rows:E.rows})}}
+  {const E=errCalc(c,right,items);it.err=E;if(!st.tut){st.errO+=E.over;st.errU+=E.under;if(E.rows.length)st.errL.push({id:it.id,who:c.who,rows:E.rows})}}
   st.done=true;c.resetSx=1;render(true);if(later())stampFX2();else stampFX(right===items,custReact(c,right===items,sumPick(c)>0),fxl,c.who);hud();
 }
 function end(){const scnDay=!!st.scnRun;stopT();callReset();st.scr='end';st.msgs=null;st.mq=[];{const e=document.getElementById('msgc');if(e)e.hidden=true}document.body.classList.remove('app','startm','ingame','subm');document.body.classList.add('endm');
   const un=st.queue.filter(x=>!x.done&&!x.ai).length,dn=st.queue.filter(x=>x.done&&x.by!=='ai').length;st.score-=un*15;
+  if(!st.tut)st.queue.forEach(x=>{if(!x.done&&!x.ai&&x.by!=='ai'){const a=ansPay(x.c);if(a>0){st.errU=(st.errU||0)+a;(st.errL=st.errL||[]).push({id:x.id,who:x.c.who,rows:[{n:'미처리',why:'과소지급',d:-a}]})}}});
   const acc=st.totalCov?Math.round(st.ok/st.totalCov*100):0;
-  best=bests[mk()]||null;const isBest=dn>0&&!scnDay&&(!best||st.score>best.score);
-  if(isBest&&!st.chR&&!st.vs&&!st.sty&&!st.scnRun){best={score:st.score};bests[mk()]=best;try{localStorage.setItem('claimBest2',JSON.stringify(bests))}catch(e){}}
+  best=bests[mk()]||null;const errTot=(st.errO||0)+(st.errU||0),isBest=dn>0&&!scnDay&&(!best||best.err==null||errTot<best.err);
+  if(isBest&&!st.chR&&!st.vs&&!st.sty&&!st.scnRun){best={err:errTot};bests[mk()]=best;try{localStorage.setItem('claimBest2',JSON.stringify(bests))}catch(e){}}
   const G=dayEnd(acc,un,dn);
   const msg=acc>=95?'민원 0건 예상, 완벽한 심사였습니다.':acc>=80?'꼼꼼한 심사였어요. 놓친 담보 사유만 다시 보세요.':acc>=60?'지침을 한 번 더 펼쳐보고 내일 다시 도전!':'과대지급·과소지급이 많았어요. 심사 지침부터 확인해 보세요.';
   document.getElementById('barI').style.width='100%';
-  document.getElementById('best').textContent=best?best.score:'-';
-  const VS=st.vs&&st.ai?(()=>{const A=st.ai,L=AIL[A.lv],w=st.score>A.score?1:st.score<A.score?-1:0;if(w>0){CR.vsW=(CR.vsW||0)+1;unlock('vsWin1');if(A.lv===2)unlock('vsAce')}else if(w<0)CR.vsL=(CR.vsL||0)+1;saveCR();return`<div class="vsr ${w>0?'win':w<0?'lose':''}"><b>${w>0?'🏆 승리!':w<0?'😵 패배':'🤝 무승부'}</b><span>🧑 나 <b>${st.score}</b>점 · ${dn}건 · 정확도 ${st.totalCov?Math.round(st.ok/st.totalCov*100):0}%</span><span>${L.ic} ${L.n} <b>${A.score}</b>점 · ${A.n}건 · 정확도 ${A.tot?Math.round(A.ok/A.tot*100):0}%</span><small>AI 대결 전적 ${CR.vsW||0}승 ${CR.vsL||0}패</small></div>`})():'';
+  document.getElementById('best').textContent=best&&best.err!=null?f(best.err):'-';
+  const VS=st.vs&&st.ai?(()=>{const A=st.ai,L=AIL[A.lv],me=(st.errO||0)+(st.errU||0),w=me<A.err?1:me>A.err?-1:0;if(w>0){CR.vsW=(CR.vsW||0)+1;unlock('vsWin1');if(A.lv===2)unlock('vsAce')}else if(w<0)CR.vsL=(CR.vsL||0)+1;saveCR();return`<div class="vsr ${w>0?'win':w<0?'lose':''}"><b>${w>0?'🏆 승리!':w<0?'😵 패배':'🤝 무승부'}</b><span>🧑 나 오판정 <b>${f(me)}원</b> · ${dn}건 · 정확도 ${st.totalCov?Math.round(st.ok/st.totalCov*100):0}%</span><span>${L.ic} ${L.n} 오판정 <b>${f(A.err)}원</b> · ${A.n}건 · 정확도 ${A.tot?Math.round(A.ok/A.tot*100):0}%</span><small>AI 대결 전적 ${CR.vsW||0}승 ${CR.vsL||0}패</small></div>`})():'';
   if(scnDay){app.innerHTML=`<section class="paper end scnday"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}</h2>${errHTML()}${scnEndHook()}${G.wn||''}${(G.nA||[]).length?`<div class="nach">${G.nA.map(id=>{const a=ACH.find(x=>x[0]===id);return`<span>${a[1]} ${a[2]}</span>`}).join('')}</div>`:''}</section>`;window.scrollTo({top:0});return}
-  app.innerHTML=`<section class="paper end"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}${G.ch||G.chF?' · 🗓 데일리 챌린지':''}${VS?' · 🤖 AI 대결':''}${st.sty?` · 📖 ${st.sty.ch+1}장`:''}</h2>${VS}${scnEndHook()}${storyEndHTML(acc,dn,G.gr)}<div class="grd g${G.gr}" aria-label="등급 ${G.gr}">${G.gr}</div>${st.chR||st.vs||st.sty?`<div class="big">${st.score}점</div>`:errHTML()}
+  app.innerHTML=`<section class="paper end"><h2>${st.gm>=540?'18:00 퇴근!':'업무 종료'}${G.ch||G.chF?' · 🗓 데일리 챌린지':''}${VS?' · 🤖 AI 대결':''}${st.sty?` · 📖 ${st.sty.ch+1}장`:''}</h2>${VS}${scnEndHook()}${storyEndHTML(acc,dn,G.gr)}<div class="grd g${G.gr}" aria-label="등급 ${G.gr}">${G.gr}</div>${errHTML()}
    <p>접수 <b>${st.queue.length}건</b> · 처리 <b>${dn}건</b> · 미처리 <b>${un}건</b>${un&&(st.chR||st.vs)?` (−${un*15}점)`:''}</p>
    <p>담보 판단 정확도 <b>${acc}%</b> (${st.ok}/${st.totalCov}) · 완벽 처리 <b>${st.okClaims}건</b></p>
-   <p>${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'} · 접수량 ${VOL[st.vol].n}${G.ch||scnDay||!(st.chR||st.vs)?'':isBest?' · 🏆 최고 기록 경신!':best?` · 최고 기록 ${best.score}점`:''}</p><p style="color:#6b625a">${msg}</p>
+   <p>${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'} · 접수량 ${VOL[st.vol].n}${G.ch||scnDay||st.vs||st.sty?'':isBest?' · 🏆 최저 오판정 기록 경신!':(best&&best.err!=null)?` · 최저 오판정 ${f(best.err)}원`:''}</p><p style="color:#6b625a">${msg}</p>
    <p>최고 콤보 <b>🔥${st.g.maxC}</b> · 전화 응대 성공 <b>${st.g.callOk}통</b></p>
    ${G.html}
    ${!scnDay&&!st.tut?'<button class="go ghost" id="shareC">📤 결과 카드 공유</button>':''}<button class="go" id="again">처음 화면으로</button></section>`;
-  st.shareD={mode:G.ch?`🗓 데일리 챌린지 · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`:VS?'🤖 AI 대결':st.sty?`📖 튜토리얼 ${st.sty.ch+1}장`:'📋 샌드박스',title:`${G.gr} 등급`,big:(st.chR||st.vs||st.sty)?`${st.score}점`:`오판정 ${f((st.errO||0)+(st.errU||0))}원`,lines:[`처리 ${dn}건 · 담보 정확도 ${acc}%`,`최고 콤보 🔥${st.g.maxC}`,G.ch&&st.lastCh?st.lastCh.row:`${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'}`],tx:G.ch?chText():null};
+  st.shareD={mode:G.ch?`🗓 데일리 챌린지 · ${new Date().getMonth()+1}월 ${new Date().getDate()}일`:VS?'🤖 AI 대결':st.sty?`📖 튜토리얼 ${st.sty.ch+1}장`:'📋 샌드박스',title:`${G.gr} 등급`,big:`오판정 ${f((st.errO||0)+(st.errU||0))}원`,lines:[`처리 ${dn}건 · 담보 정확도 ${acc}%`,`최고 콤보 🔥${st.g.maxC}`,G.ch&&st.lastCh?st.lastCh.row:`${LV[st.lv].n} · ${st.sil?'실손 포함':'실손 제외'}`],tx:G.ch?chText():null};
   if(G.fan)setTimeout(()=>sfx('fan'),300);
 }
 app.addEventListener('click',e=>{
@@ -2771,7 +2772,7 @@ function start(){document.body.classList.remove('ingame','scene','endm','subm');
   st.done=true;stopT();TOTAL=LV[st.lv].total;
   document.getElementById('prog').textContent='0 / 0';document.getElementById('score').textContent='0';
   document.getElementById('best').textContent='-';document.getElementById('barI').style.width='0';
-  const bb=sil=>{const x=bests[mk(sil,st.lv,st.vol)];return x?x.score+'점':'기록 없음'},b1=bb(true),b0=bb(false),L=LV[st.lv];
+  const bb=sil=>{const x=bests[mk(sil,st.lv,st.vol)];return x&&x.err!=null?'최저 '+f(x.err)+'원':'기록 없음'},b1=bb(true),b0=bb(false),L=LV[st.lv];
   const W=st.wz||0;st.wzCur=W;const back='';
   const vsRec=CR.vsW||CR.vsL?` · AI 대결 ${CR.vsW||0}승 ${CR.vsL||0}패`:'';
   if(W===0)app.innerHTML=`<section class="paper end start hmain"><h2>오늘의 심사 시작</h2>${profHTML()}
@@ -2781,7 +2782,7 @@ function start(){document.body.classList.remove('ingame','scene','endm','subm');
    <button class="begin sbbtn" id="sbbeg">샌드박스 모드<small>난이도 · 실손 · 접수량 · AI 대결을 직접 골라요${vsRec}</small></button><p class="mobnote">Optimized for mobile · 모바일 세로 화면 기준으로 제작</p><p class="fictnote">이 게임은 가상의 보험금 심사 시뮬레이션으로, 등장하는 인물·기관·상품·심사 기준은 모두 게임용 가상 설정이며 실제 보험사 및 약관·실무와는 무관합니다.</p><p class="bldline"><span class="bld" id="bld">build 252 · 2026.11.27</span></p></section>`;
   else app.innerHTML=`<section class="paper end start wz"><h2 class="wzh">${uiIc('flask')} 샌드박스 모드</h2><p class="wzp">조건을 고르고 아래 버튼을 누르세요.</p>
    <h3 class="wzs">진행 방식</h3>
-   <div class="lvs two" role="group" aria-label="진행 방식"><button data-vsm="0" aria-pressed="${!st.vs}">👤 혼자 심사 <small>최고 기록 도전</small></button><button data-vsm="1" aria-pressed="${!!st.vs}">🤖 AI 대결 <small>${CR.vsW||CR.vsL?`전적 ${CR.vsW||0}승 ${CR.vsL||0}패`:'AI 동료와 점수 대결'}</small></button></div>
+   <div class="lvs two" role="group" aria-label="진행 방식"><button data-vsm="0" aria-pressed="${!st.vs}">👤 혼자 심사 <small>최저 오판정 금액 도전</small></button><button data-vsm="1" aria-pressed="${!!st.vs}">🤖 AI 대결 <small>${CR.vsW||CR.vsL?`전적 ${CR.vsW||0}승 ${CR.vsL||0}패`:'AI 동료와 오판정 금액 대결'}</small></button></div>
    ${st.vs?`<p class="lvd">AI 동료가 대기 중인 건을 먼저 가져가요. 내가 연 건은 AI가 못 가져가요.</p><h3 class="wzs">AI 상대</h3><div class="lvs ai3" role="group" aria-label="AI 상대">${AIL.map((a,j)=>`<button data-ail="${j}" aria-pressed="${(st.aiLv??1)===j}">${a.ic} ${a.n} <small>정확도 ${Math.round(a.acc*100)}% · ${['느림','보통','빠름'][j]}</small></button>`).join('')}</div>`:''}
    <h3 class="wzs">난이도</h3>
    <div class="lvs" role="group" aria-label="난이도">${LV.map((x,j)=>`<button data-lv="${j}" aria-pressed="${j===st.lv}">${x.n}</button>`).join('')}</div>
@@ -2922,7 +2923,7 @@ function afterSubmit(it,c,right,items,mul){const g=st.g,L=[],perfect=right===ite
 function cmpNext(it,good){const c=it&&it.c;if(!c||!st.scnRun||st.cmpIt!==c)return;if(good||!spOn(scnS(),'hog'))st.evc[good?'ok':'bad']++;if(c.cmpN>=3)return;c.cmpN++;(st.evm=st.evm||[]).push({at:st.gm+R(35,70),fn:()=>{const ca=st.callAll;st.callAll=true;const nc=makeCall(c);st.callAll=ca;if(nc){c.call=nc;nc.state='pending';nc.at=st.gm;toast('😤 그 고객이 또 전화할 것 같아요…')}}});st.evm.sort((a,b)=>a.at-b.at)}
 function callDone(it,k){if(!it||st.tut)return;cmpNext(it,k.end===1);(st.callLog=st.callLog||[]).push({at:st.gm,it,k});if(k.end===1){st.g.callOk++;CR.tot.calls++;mProg('callOk');if(CR.tot.calls>=10)unlock('calls10')}saveCR()}
 /* 근무 시작 */
-function beginDay(){if(!st.scnRun){st.wBoss=0;st.wnMode=null;st.scnRule=st.scnFr=null;st.evm=null;st.scnEvK=null}st.sil=st.pick;st.ai=st.vs&&!st.chR?{lv:st.aiLv||1,score:0,n:0,ok:0,tot:0,cur:null,next:R(3,8)}:null;if(!st.ai)st.vs=false;st.notice=true;TOTAL=LV[st.lv].total;best=st.chR?null:bests[mk()]||null;st.otFlag=0;st.otDay=0;st.g={combo:0,maxC:0,perfect:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
+function beginDay(){if(!st.scnRun){st.wBoss=0;st.wnMode=null;st.scnRule=st.scnFr=null;st.evm=null;st.scnEvK=null}st.sil=st.pick;st.ai=st.vs&&!st.chR?{lv:st.aiLv||1,score:0,err:0,n:0,ok:0,tot:0,cur:null,next:R(3,8)}:null;if(!st.ai)st.vs=false;st.notice=true;TOTAL=LV[st.lv].total;best=st.chR?null:bests[mk()]||null;st.otFlag=0;st.otDay=0;st.g={combo:0,maxC:0,perfect:0,callOk:0,silOk:0};st.gXp=0;st.newAch=[];
   Object.assign(st,{i:0,errO:0,errU:0,errL:[],score:0,ok:0,okClaims:0,totalCov:0,queue:[],gm:0,lateN:0,cur:-1,lastQ:null});
   st.sched=seeded(()=>Array.from({length:st.scnRun&&st.scnCnt?Math.max(0,st.scnCnt-2):Math.max(1,VOL[st.vol].k+R(-2,2))},()=>R(3,528)).sort((a,b)=>a-b));
   msgPlan();arrive();arrive();inbox();window.scrollTo({top:0});startT()}
@@ -2937,13 +2938,13 @@ function aiTick(){if(!st.vs||st.tut||!st.ai)return;const A=st.ai,L=AIL[A.lv];
 function aiFinish(it){const A=st.ai,L=AIL[A.lv],c=it.c,mul=LV[st.lv].mul,hard=['excl','exempt','pre','auto','assault','moto','doc'];
   let right=0,items=0;const ok=p=>Math.random()<p;
   {const pI=c.covs.indexOf('pay'),pSkip=pI>=0&&c.ans.reduce((a,x)=>a+x.amt,0)===0;
-    c.ans.forEach((a,i)=>{if(i===pI&&pSkip)return;items++;if(ok(hard.includes(a.r)?L.acc*.85:L.acc))right++});
+    c.ans.forEach((a,i)=>{if(i===pI&&pSkip)return;items++;if(ok(hard.includes(a.r)?L.acc*.85:L.acc))right++;else{const ca=corAmt(c,i);A.err+=ca>0?ca:(c.covs[i]==='sil'?R(2,10)*1e4:isDay(c.covs[i])?COV[c.covs[i]].amt*R(1,3):(val(c.covs[i],c,2)||100000))}});
     if(c.fr){items++;if(ok(L.acc))right++}}
   let pts=Math.round(right*10*mul);if(right===items)pts+=Math.round(20*mul);
   it.done=true;it.by='ai';it.right=right;it.items=items;it.pts=pts;delete it.ai;A.cur=null;A.next=st.gm+R(...L.re);A.score+=pts;A.n++;A.ok+=right;A.tot+=items;
-  toast(`${L.ic} ${L.n}가 ${it.id} 처리 · ${right}/${items} · ${pts>=0?'+':''}${pts}점`);if(st.scr==='inbox')inbox(true);else vsUpd()}
-function vsHTML(){if(!st.vs||!st.ai)return'';const L=AIL[st.ai.lv],me=mineDone(),lead=st.score-st.ai.score;
-  return`<div class="vsb" id="vsb"><span class="vme">🧑 나 <b>${st.score}</b>점 <small>${me}건</small></span><span class="vvs">${lead>0?'◀ 앞섬':lead<0?'뒤짐 ▶':'동점'}</span><span class="vai">${L.ic} ${L.n} <b>${st.ai.score}</b>점 <small>${st.ai.n}건</small></span></div>`}
+  toast(`${L.ic} ${L.n}가 ${it.id} 처리를 마쳤어요`);if(st.scr==='inbox')inbox(true);else vsUpd()}
+function vsHTML(){if(!st.vs||!st.ai)return'';const L=AIL[st.ai.lv],me=mineDone(),lead=0;
+  return`<div class="vsb" id="vsb"><span class="vme">🧑 나 <b>${me}</b>건 처리</span><span class="vvs">VS</span><span class="vai">${L.ic} ${L.n} <b>${st.ai.n}</b>건 처리</span></div>`}
 function vsUpd(){const e=document.getElementById('vsb');if(e)e.outerHTML=vsHTML()}
 /* ===== 스토리 모드 ===== */
 const PXP={"K": "#1d1a17", "S": "#f6d2ae", "s": "#dba67e", "W": "#ffffff", "E": "#1d1a17", "M": "#9a4a32", "m": "#5a2418", "B": "#f0a88a", "T": "#f4f1ea", "t": "#cfc8bb", "G": "#2b2622", "g": "#cfe3ff", "L": "#e08a00", "l": "#ffd27a"},PXC={"oh": {"H": "#2b2622", "h": "#6b645c", "C": "#3b3f48", "c": "#272a31", "N": "#7a2b22", "n": "#123a9e"}, "han": {"H": "#5a3825", "h": "#8a5a3a", "C": "#1f3a78", "c": "#152a58", "N": "#e08a00", "n": "#b06a00"}, "kim": {"H": "#7a5232", "h": "#a9774c", "C": "#e8b04a", "c": "#c48a2a", "N": "#f4f1ea", "n": "#cfc8bb"}},PXS={"oh":["........................","........................",".........KKKKKK.........",".......KKHHHHHHKK.......","......KHHHhhHHHHHK......",".....KHHHHHHHHHHHHK.....",".....KHHHHHHHHHHHHK.....","....KHHSSSSSSSSSSHHK....","....KHSSSSSSSSSSSSHK....","....KHSKKKSSSSKKKSHK....","...KKSSSSSSSSSSSSSSKK...","...KsGGGGGSSSSGGGGGsK...","...KsGgWEGGGGGGgWEGsK...","...KSGGGGGSSSSGGGGGSK...","....KSSSSSSsSSSSSSSK....","....KSSSSSSSSSSSSSSK....",".....KSSSSSSSSSSSSK.....",".....KSSSSKMMKSSSSK.....","......KSSSSSSSSSSK......",".......KKsSSSSsKK.......",".........KSSSSK.........","......KKKCTTTTCKKK......","....KKCCCCTNNTCCCCKK....","...KCCCCCcTNNTcCCCCCK...","..KCCCCCCcTNnTcCCCCCCK..","..KCCCCCCcTnNTcCCCCCCK..","..KCCCCCCCcNNcCCCCCCCK..","..KCCCCCCCcNnCCCCCCCCK..","..KCCCCCCCCcNcCCCCCCCK..","..KCCCCCCCCCcCCCCCCCCK.."],"han":["........................","........KKKKKKKK........","......KKHHHHHHHHKK......",".....KHHHHhhhHHHHHK.....","....KHHHHHHHHHHHHHHK....","....KHHHHHHHHHHHHHHK....","...KHHHHHHHHHSSHHHHHK...","...KHHHHHHHHSSSSSSHHK...","...KHHSSSSSSSSSSSSSHK...","...KHSSKKSSSSSSKKSSHK...","...KHSSSSSSSSSSSSSSHK...","...KHSSSEESSSSSEESSHK...","...KHSSSEWSSSSSEWSSHK...","...KHSSSEESSSSSEESSHK...","...KHHBBSSSSsSSSSBBHHK..","...KHHSSSSSSSSSSSSSHHK..","..KHHHKSSSSSSSSSSSKHHHK.","..KHHHKSSSSKMMKSSSKHHHK.","..KHHHHKSSSSSSSSSKHHHHK.","..KHHHHHKKsSSSsKKHHHHHK.","..KHHHHHHHKSSSSKHHHHHHK.","..KHHHKKKCTTTTTTCKKHHHK.","...KKCCCCCTTTTTTCCCCKK..","...KCCCCCcTtTTtTcCCCCK..","..KCCCCCCcTTttTTcCCCCCK.","..KCCCCCCCcTTTTcCCCCCCK.","..KCCLCCCCcTTTTcCCCCCCK.","..KCClLCCCCcTTcCCCCCCCK.","..KCCLLCCCCCccCCCCCCCCK.","..KCCCCCCCCCCCCCCCCCCCK."],"kim":["........................","........K..K.K..........",".......KHKKHKHKK........","......KHHHHhHHHHKK......",".....KHHhHHHHHhHHHK.....","....KHHHHHHHHHHHHHHK....","....KHHHHHHHHHHHHHHK....","....KHHSHHHSSHHHHSHK....","....KHSSSSSSSSSSSSHK....","...KKSKKKSSSSSKKKSSKK...","...KsSSSSSSSSSSSSSSsK...","...KsSSEESSSSSSEESSsK...","...KSSSEWSSSSSSEWSSSK...","....KSSEESSSSSSEESSK....","....KSBBSSSSsSSSBBSK....","....KSSSSSSSSSSSSSSK....",".....KSSSSSSSSSSSSK.....",".....KSSSSSKMKSSSSK.....","......KSSSSSSSSSSK......",".......KKsSSSSsKK.......",".........KSSSSK.........","......KKKCNNNNCKKK......","....KKCCCCNNNNCCCCKK....","...KCCCCCCcNNcCCCCCCK...","..KCCCcCCCCcNcCCCcCCCK..","..KCCCCCCCCCcCCCCCCCCK..","..KCCcCCCCCCcCCCcCCCCK..","..KCCCCCCCCCcCCCCCCCCK..","..KCCCCcCCCCcCCCcCCCCK..","..KCCCCCCCCCcCCCCCCCCK.."]};
@@ -4838,7 +4839,7 @@ function dayEnd(acc,un,dn){const n=st.queue.filter(x=>x.by!=='ai'&&!x.ai).length
   if(dn>0)unlock('first');if(gr==='S')unlock('s');if(CR.days>=10)unlock('days10');if(dn>0&&!st.chR){CR.lvs=CR.lvs||[];if(!CR.lvs.includes(st.lv))CR.lvs.push(st.lv);if(CR.lvs.length>=5)unlock('allLv')}if(dn>=5&&acc===100&&un===0)unlock('flawless');if(st.vol===4&&un===0&&dn>0)unlock('rush');if(st.lv===4&&(gr==='S'||gr==='A'))unlock('hard');
   const r1=rankOf(CR.xp);if(r1>=3)unlock('promo');if(r1>=RANKS.length-1)unlock('rankMax');
   let ch=null,chF=false;if(st.chR&&dn<3){st.chR=null;chF=true}if(st.chR){const d=today(),row=st.queue.map(it=>!it.done?'⬛':it.right===it.items?'🟦':'🟧').join('');
-    const prev=CR.ch[d];ch={score:st.score,gr,acc,maxC:st.g.maxC,dn,n,row};if(!prev||st.score>prev.score)CR.ch[d]=ch;sbSubmit(d,CR.ch[d]).then(ok=>{if(ok)toast('🌐 온라인 순위에 기록했어요');else if(!CR.nick)toast('🏆 챌린지 창에서 닉네임을 정하면 온라인 순위에 올라가요')});unlock('ch');st.chR=null}
+    const prev=CR.ch[d];ch={score:st.score,err:(st.errO||0)+(st.errU||0),gr,acc,maxC:st.g.maxC,dn,n,row};if(!prev||prev.err==null||ch.err<prev.err)CR.ch[d]=ch;sbSubmit(d,CR.ch[d]).then(ok=>{if(ok)toast('🌐 온라인 순위에 기록했어요');else if(!CR.nick)toast('🏆 챌린지 창에서 닉네임을 정하면 온라인 순위에 올라가요')});unlock('ch');st.chR=null}
   saveCR();const nx=RANKS[r1+1],xpPct=nx?Math.round((CR.xp-RANKS[r1][1])/(nx[1]-RANKS[r1][1])*100):100;
   const ms=missions(),nA=st.newAch||[],wn=wrongNote();
   const html=`${chF?'<p class="rqn bad">🗓 데일리 챌린지는 <b>3건 이상</b> 처리해야 기록돼요. 다시 도전해 보세요!</p>':''}${r1>r0?`<div class="promo">🎉 승진! <b>${RANKS[r0][0]} → ${RANKS[r1][0]}</b></div>`:''}
@@ -4866,25 +4867,26 @@ function wrongNote(){const out=[];if(!st.queue.some(it=>it.done))return'';
 const SB_URL='https://ltysvyntudzifymiaasz.supabase.co',SB_KEY='sb_publishable_UYuei0PDwzdjNsa-DjwOxg_i9vmsJRD';
 const SBH={apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'};
 function pid(){if(!CR.pid){CR.pid=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-8xxx-xxxxxxxxxxxx'.replace(/x/g,()=>(Math.random()*16|0).toString(16)));saveCR()}return CR.pid}
-async function sbSubmit(d,c){if(!CR.nick||!c)return false;try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:SBH,body:JSON.stringify({p_player:pid(),p_nick:CR.nick,p_day:d,p_score:Math.round(c.score),p_gr:c.gr,p_acc:Math.round(c.acc)})});return r.ok}catch(e){return false}}
+const SB_BASE=10000000;/* 서버 점수 칸에 (기준값 − 오판정 금액)으로 저장: 높을수록 좋음 */
+async function sbSubmit(d,c){if(!CR.nick||!c)return false;try{const r=await fetch(SB_URL+'/rest/v1/rpc/submit_score',{method:'POST',headers:SBH,body:JSON.stringify({p_player:pid(),p_nick:CR.nick,p_day:d,p_score:Math.max(0,SB_BASE-Math.round(c.err||0)),p_gr:c.gr,p_acc:Math.round(c.acc)})});return r.ok}catch(e){return false}}
 let SBC=null;
 async function sbLoad(){try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),8000);const r=await fetch(SB_URL+'/rest/v1/scores?select=player,nick,day,score,gr&order=day.desc&limit=5000',{headers:SBH,signal:ctl.signal});clearTimeout(t);if(!r.ok)return null;SBC=await r.json();return SBC}catch(e){return null}}
 function sbRows(tab){if(!SBC)return[];const td=today(),W=weekDays(),M={};
-  SBC.forEach(x=>{if(tab===0&&x.day!==td)return;if(tab===1&&!W.includes(x.day))return;const m=M[x.player]=M[x.player]||{nick:x.nick,s:0,gr:'',n:0,last:0};m.s+=x.score;m.n++;if(x.day>=m.last){m.last=x.day;m.nick=x.nick}if(tab===0)m.gr=x.gr});
-  return Object.entries(M).map(([p,m])=>({p,...m,me:p===CR.pid})).sort((a,b)=>b.s-a.s)}
+  SBC.forEach(x=>{if(x.score<SB_BASE/2)return;if(tab===0&&x.day!==td)return;if(tab===1&&!W.includes(x.day))return;const m=M[x.player]=M[x.player]||{nick:x.nick,e:0,gr:'',n:0,last:0};m.e+=SB_BASE-x.score;m.n++;if(x.day>=m.last){m.last=x.day;m.nick=x.nick}if(tab===0)m.gr=x.gr});
+  return Object.entries(M).map(([p,m])=>({p,...m,avg:Math.round(m.e/m.n),me:p===CR.pid})).sort((a,b)=>a.avg-b.avg)}
 function sbFill(tab){const box=document.getElementById('sbBox');if(!box)return;document.querySelectorAll('[data-sbt]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sbt===tab));
   if(SBC===null){box.innerHTML='<p class="gmd">온라인 순위를 불러오는 중…</p>';return}
   if(SBC===false){box.innerHTML='<p class="gmd">🌐 순위 서버에 연결되지 않았어요. 순위 기록과 공유는 <b>웹사이트 버전</b>(ctprox-netizen.github.io/claim-game)에서 할 수 있어요.</p>';return}
   const P=sbRows(tab);if(!P.length){box.innerHTML='<p class="gmd">아직 기록이 없어요. 첫 번째 주인공이 되어 보세요!</p>';return}
-  box.innerHTML=`<ol class="lbl">${P.slice(0,30).map((p,i)=>`<li class="${p.me?'me':''}"><span class="lbr">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="lbn"></span><b>${f(p.s)}점</b>${p.gr?`<small>${p.gr}</small>`:tab?`<small>${p.n}일</small>`:''}</li>`).join('')}</ol>`;
+  box.innerHTML=`<ol class="lbl">${P.slice(0,30).map((p,i)=>`<li class="${p.me?'me':''}"><span class="lbr">${i<3?['🥇','🥈','🥉'][i]:i+1}</span><span class="lbn"></span><b>${f(p.avg)}원</b>${p.gr?`<small>${p.gr}</small>`:tab?`<small>${p.n}일 평균</small>`:''}</li>`).join('')}</ol>`;
   box.querySelectorAll('.lbn').forEach((e,i)=>{e.textContent=P[i].nick+(P[i].me?' (나)':'')})}
 async function sbOpen(){SBC=null;sbFill(st.sbTab||0);const r=await sbLoad();if(!r)SBC=false;sbFill(st.sbTab||0);ONLINE=!!r}
 let ONLINE=false;
 const ymd=d=>d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
 function weekDays(){const d=new Date(),w=(d.getDay()+6)%7,L=[];for(let k=0;k<=w;k++){const x=new Date(d);x.setDate(d.getDate()-w+k);L.push(ymd(x))}return L}
-function chText(){const c=st.lastCh;if(!c)return'';const d=new Date();return`📋 간편심사 · 데일리 챌린지 ${d.getMonth()+1}/${d.getDate()}\n${CR.nick?CR.nick+' · ':''}등급 ${c.gr} · ${f(c.score)}점 · 정확도 ${c.acc}%\n처리 ${c.dn}/${c.n} · 최고 콤보 🔥${c.maxC}\n${c.row}\n👉 https://ctprox-netizen.github.io/claim-game/`}
+function chText(){const c=st.lastCh;if(!c)return'';const d=new Date();return`📋 간편심사 · 데일리 챌린지 ${d.getMonth()+1}/${d.getDate()}\n${CR.nick?CR.nick+' · ':''}등급 ${c.gr} · 오판정 ${f(c.err||0)}원 · 정확도 ${c.acc}%\n처리 ${c.dn}/${c.n} · 최고 콤보 🔥${c.maxC}\n${c.row}\n👉 https://ctprox-netizen.github.io/claim-game/`}
 function shareCh(){const c=st.lastCh;if(!c)return;const d=new Date();
-  const t=`📋 간편심사 · 데일리 챌린지 ${d.getMonth()+1}/${d.getDate()}\n${CR.nick?CR.nick+' · ':''}등급 ${c.gr} · ${f(c.score)}점 · 정확도 ${c.acc}%\n처리 ${c.dn}/${c.n} · 최고 콤보 🔥${c.maxC}\n${c.row}\n👉 https://ctprox-netizen.github.io/claim-game/`;
+  const t=`📋 간편심사 · 데일리 챌린지 ${d.getMonth()+1}/${d.getDate()}\n${CR.nick?CR.nick+' · ':''}등급 ${c.gr} · 오판정 ${f(c.err||0)}원 · 정확도 ${c.acc}%\n처리 ${c.dn}/${c.n} · 최고 콤보 🔥${c.maxC}\n${c.row}\n👉 https://ctprox-netizen.github.io/claim-game/`;
   const ok=()=>toast('📋 복사했어요! 카톡에 붙여 넣으세요');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,()=>fb());else fb();
   function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){prompt('아래 내용을 복사하세요',t)}a.remove()}}
@@ -4922,10 +4924,10 @@ function openMissions(){const ms=missions();gOpen('🎯 오늘의 미션',`<p cl
   <div class="msl big">${ms.map(m=>`<div class="${m.done?'dn':''}"><span>${m.done?'✅':'🎯'} ${m.t}</span><b>${m.p}/${m.n}</b><i style="width:${Math.round(m.p/m.n*100)}%"></i></div>`).join('')}</div>`)}
 function openAch(){gOpen(`🏅 업적 ${CR.ach.length}/${ACH.length}`,`<div class="acl">${ACH.map(a=>{const on=CR.ach.includes(a[0]);return`<div class="${on?'on':'off'}"><span class="ai">${on?a[1]:'🔒'}</span><b>${a[2]}</b><small>${a[3]}</small></div>`}).join('')}</div>
   <p class="gmd">직급: ${RANKS.map((r,i)=>`${i===rankOf(CR.xp)?`<b>${r[0]}</b>`:r[0]}`).join(' → ')} · 누적 ${f(CR.xp)} XP · 근무 ${CR.days}일</p>`)}
-function openCh(){const d=new Date(),chd=CR.ch[today()];gOpen(`🗓 데일리 챌린지 · ${d.getMonth()+1}월 ${d.getDate()}일`,`<p class="gmd">오늘 이 게임을 하는 <b>모든 사람이 똑같은 청구 건</b>을 같은 시각에 받아요. 친구랑 점수를 비교해 보세요!</p>
+function openCh(){const d=new Date(),chd=CR.ch[today()];gOpen(`🗓 데일리 챌린지 · ${d.getMonth()+1}월 ${d.getDate()}일`,`<p class="gmd">오늘 이 게임을 하는 <b>모든 사람이 똑같은 청구 건</b>을 같은 시각에 받아요. 친구랑 오판정 금액을 비교해 보세요! 낮을수록 잘한 거예요.</p>
   <div class="tmk2">난이도 <b>보통</b> · 실손 <b>제외</b> · 접수량 <b>보통</b>${st.newbie?' · 간편 서류':''}</div>
-  ${chd?`<div class="chr"><p>오늘 내 최고: <b>${chd.gr}등급 · ${f(chd.score)}점</b> · 정확도 ${chd.acc}%</p><div class="chrow">${chd.row}</div><button class="tutbtn" id="share2">📤 결과 복사하기</button></div>`:''}
-  <button class="begin" id="chgo">${chd?'다시 도전하기 (최고점만 기록)':'도전하기!'}</button>
+  ${chd?`<div class="chr"><p>오늘 내 최고: <b>${chd.gr}등급 · 오판정 ${f(chd.err||0)}원</b> · 정확도 ${chd.acc}%</p><div class="chrow">${chd.row}</div><button class="tutbtn" id="share2">📤 결과 복사하기</button></div>`:''}
+  <button class="begin" id="chgo">${chd?'다시 도전하기 (가장 낮은 오판정 금액만 기록)':'도전하기!'}</button>
   <div class="lbn2"><label>내 닉네임 <input id="nickIn" maxlength="10" placeholder="예: 심사왕" autocomplete="off"></label><button class="tutbtn" id="nickSave">저장</button></div>
   <h4 class="gmh4">🌐 전체 순위</h4>
   <div class="seg lbtab" role="group" aria-label="전체 순위 기간"><button data-sbt="0" aria-pressed="true">오늘</button><button data-sbt="1" aria-pressed="false">이번 주</button><button data-sbt="2" aria-pressed="false">누적</button></div>
