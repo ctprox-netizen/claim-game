@@ -4837,8 +4837,8 @@ function f2fNext(){f2fClear();const who=F2F.order[F2F.n],nm=f2fPick(F2FP[who].na
   <div class="f2d" id="f2d"><div class="f2docs" id="f2docs"></div>
    <button class="f2stamp f2sg" data-f2="stamp" data-v="2" aria-label="지급 도장"><b><span>지급</span></b></button><button class="f2stamp f2sr" data-f2="stamp" data-v="0" aria-label="부지급 도장"><b><span>부지급</span></b></button>
    <button class="f2ok" id="f2ok" data-f2="finish" disabled>심사 완료</button></div></section>`;
-  const w=document.getElementById('f2w');f2fT(()=>w.classList.add('open'),250);f2fT(()=>f2fWalk('in'),900);
-  f2fT(()=>f2fLoad(P.open[Math.floor(Math.random()*P.open.length)](claims[0].n)),900+P.gait.d*1000+150)}
+  const w=document.getElementById('f2w');f2fT(()=>f2fWalk('in'),900);f2fT(()=>w.classList.add('open'),900+P.gait.d*1000+300);
+  f2fT(()=>f2fLoad(P.open[Math.floor(Math.random()*P.open.length)](claims[0].n)),900+P.gait.d*1000+1100)}
 function f2fLoad(line){const cur=F2F.cur,cl=cur.claims[cur.ci];cur.ready=false;
   document.getElementById('f2hd').textContent=`창구 ${F2F.n+1} / ${F2F.total}`+(cur.claims.length>1?` · 청구 ${cur.ci+1}/${cur.claims.length}`:'');
   f2fSay(line);f2fIdleSchedule();
@@ -4865,7 +4865,8 @@ function f2fFinish(){const cur=F2F.cur;if(!cur||cur.done)return;const cl=cur.cla
   F2F.res.push({who:cur.who,name:cur.name,rows:cur.rows,tier,ptier,after:P.after[ptier]});
   const rl=R[Math.floor(Math.random()*R.length)];f2fSay(rl);const s=document.getElementById('f2say');
   const hold=Math.max(2200,rl.length*110+900);
-  f2fT(()=>{s.hidden=true;document.getElementById('f2c')?.classList.add('gone');document.querySelector('.f2cw')?.classList.add('gone');sfx('paper');document.getElementById('f2w')?.classList.remove('open')},hold);
+  f2fT(()=>{s.hidden=true;sfx('paper');document.getElementById('f2w')?.classList.remove('open')},hold);
+  f2fT(()=>{document.getElementById('f2c')?.classList.add('gone');document.querySelector('.f2cw')?.classList.add('gone')},hold+800);
   f2fT(()=>{F2F.n++;if(F2F.n>=F2F.total)f2fResult();else f2fNext()},hold+1400)}
 function f2fResult(){f2fClear();const all=F2F.res.reduce((a,r)=>a+r.rows.length,0),ok=F2F.res.reduce((a,r)=>a+r.rows.filter(x=>x.ok).length,0);
   app.innerHTML=`<section class="f2f f2res"><div class="f2h"><span></span><span>오늘의 심사 결과</span><span class="f2b">BETA</span></div><div class="f2rb">
@@ -5734,6 +5735,13 @@ body.f2fm #app{flex:1;min-height:0;display:flex;justify-content:center;padding:0
 .f2doc.big{filter:none!important;will-change:auto}
 .f2doc.big .f2in{font-weight:600;letter-spacing:0;text-rendering:geometricPrecision;-webkit-font-smoothing:antialiased}
 .f2doc.big .f2in em{font-weight:800}
+
+/* 얇은 천막: 다가올 때는 그림자만 비치고, 멈추면 천이 걷히며 모습이 드러남 */
+.f2s{background:repeating-linear-gradient(90deg,rgba(168,146,112,.9) 0 7px,rgba(140,120,90,.9) 7px 14px)!important;opacity:.82;border:0!important;box-shadow:inset 0 10px 8px -6px rgba(0,0,0,.4);transition:transform 1s cubic-bezier(.5,0,.3,1),opacity .6s!important;z-index:3}
+.f2s.l{transform-origin:0 50%}.f2s.r{transform-origin:100% 50%}
+.f2w.open .f2s.l{transform:scaleX(.16)!important}.f2w.open .f2s.r{transform:scaleX(.16)!important}
+.f2w:not(.open) .f2cb{filter:brightness(0) blur(1.2px)}
+.f2cb{transition:filter .9s ease}
 </style>
 </body>
 </html>
