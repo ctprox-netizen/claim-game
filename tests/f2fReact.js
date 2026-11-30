@@ -5,7 +5,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
 const ok=(c,m)=>console.log((c?'PASS ':'FAIL ')+m);
 (async()=>{await new Promise(r=>srv.listen(0,'127.0.0.1',r));const base=`http://127.0.0.1:${srv.address().port}/private/`;const b=await chromium.launch();
 const fin=async(p,v)=>{await p.waitForFunction(()=>window.__f2f.cur&&window.__f2f.cur.ready&&!window.__f2f.cur.done,null,{timeout:25000});await p.evaluate(v=>{const c=window.__f2f.cur;c.claims[c.ci].pick=v;const o=document.getElementById('f2ok');o.disabled=false;o.click()},v);await p.waitForTimeout(1500)};
-for(const [who,first,picks,tier] of [['p3',[2],null,'지급'],['p3',[0],null,'부지급'],['p7',[2],[2,0],'일부'],['p7',[0],[0,0],'미지급']]){
+for(const [who,first,picks,tier] of [['p3',[2],null,'지급'],['p3',[0],null,'부지급'],['p5',[2],[2,0],'일부'],['p5',[0],[0,0],'미지급']]){
  const p=await(await b.newContext({viewport:{width:390,height:780},hasTouch:true})).newPage();await p.goto(base);await p.waitForTimeout(400);
  await p.evaluate(w=>{window.__f2f.force=[w,w]},who);await p.locator('#f2fBeta').click();
  if(!picks){await fin(p,first[0]);await p.waitForTimeout(300)}
