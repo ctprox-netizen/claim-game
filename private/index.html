@@ -5673,10 +5673,10 @@ body.f2fm #app{flex:1;min-height:0;display:flex;justify-content:center;padding:0
 @keyframes f2breath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.2%) scale(1.006)}}
 .f2cw.walkin{animation:f2walkin var(--wd,2.6s) cubic-bezier(.3,.6,.4,1) forwards}
 .f2cw.walkout{animation:f2walkout var(--wd,2.6s) cubic-bezier(.6,0,.7,.4) forwards}
-.f2cw.walkin .f2cb,.f2cw.walkout .f2cb{animation:f2bob var(--bd,.52s) ease-in-out infinite}
+.f2cw.walkin .f2cb,.f2cw.walkout .f2cb{animation:f2bob calc(var(--bd,.52s) * 1.5) ease-in-out infinite}
 @keyframes f2walkin{0%{opacity:0;filter:brightness(.12) blur(1.5px);transform:translateX(-50%) scale(.74)}18%{opacity:1}100%{opacity:1;filter:brightness(1) blur(0);transform:translateX(-50%) scale(1)}}
 @keyframes f2walkout{0%{opacity:1;filter:brightness(1) blur(0);transform:translateX(-50%) scale(1)}82%{opacity:1}100%{opacity:0;filter:brightness(.12) blur(1.5px);transform:translateX(-50%) scale(.74)}}
-@keyframes f2bob{0%,100%{transform:translate(calc(var(--ba,1) * -.8%),0) rotate(calc(var(--ba,1) * -1.3deg))}50%{transform:translate(calc(var(--ba,1) * .8%),calc(var(--ba,1) * -1.8%)) rotate(calc(var(--ba,1) * 1.3deg))}}
+@keyframes f2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--ba,1) * -1.1%))}}
 /* 눈 깜빡임: 눈꺼풀 덮개가 내려왔다 올라감 */
 .f2eye{position:absolute;transform:scaleY(0);transform-origin:50% 0;border-bottom:2px solid #1d1210;pointer-events:none}
 .f2cw.blink .f2eye{animation:f2blink .2s ease-in-out}
