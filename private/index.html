@@ -4824,7 +4824,10 @@ const f2fT=(fn,ms)=>{const t=setTimeout(fn,ms);F2F.tm.push(t);return t};
 const f2fClear=()=>{F2F.tm.forEach(clearTimeout);F2F.tm=[]};
 const f2fRnd=(a,b)=>a+Math.random()*(b-a);
 const f2fHtml=d=>`<b>${d.t}</b>${d.l.map((x,i)=>{const [a,b]=String(x).split('|');if(b!==undefined)return`<p>${a} <em>${b}</em></p>`;return d.t==='청구서'&&i>=2?`<p>${a}<button class="f2lens" data-f2="rule" aria-label="${a} 지급 기준 보기">${uiIc('search')}</button></p>`:`<p>${a}</p>`}).join('')}`;
-function f2fStart(){f2fClear();F2F.n=0;F2F.res=[];F2F.exitArm=0;F2F.kinds=['flu','iHosp','stone'].sort(()=>Math.random()-.5);F2F.order=F2F.force?F2F.force.slice():Object.keys(F2FP).sort(()=>Math.random()-.5);st.scr='f2f';
+/* 손님 뽑기: 이미 나온 손님은 전원이 한 번씩 나올 때까지 다시 나오지 않음(판이 바뀌어도 유지) */
+function f2fDraw(){const all=Object.keys(F2FP),need=2;F2F.seen=F2F.seen||[];let pool=all.filter(k=>!F2F.seen.includes(k));if(pool.length<need){F2F.seen=[];pool=all.slice()}
+  const pick=pool.sort(()=>Math.random()-.5).slice(0,need);F2F.seen.push(...pick);return pick.concat(all.filter(k=>!pick.includes(k)).sort(()=>Math.random()-.5))}
+function f2fStart(){f2fClear();F2F.n=0;F2F.res=[];F2F.exitArm=0;F2F.kinds=['flu','iHosp','stone'].sort(()=>Math.random()-.5);F2F.order=F2F.force?F2F.force.slice():f2fDraw();st.scr='f2f';
   document.body.classList.remove('startm','ingame','scene','endm','subm');document.body.classList.add('app','f2fm');window.scrollTo({top:0});f2fNext()}
 function f2fExit(){f2fClear();document.getElementById('f2fm')&&document.getElementById('f2fm').remove();document.body.classList.remove('app','f2fm');start()}
 /* 고객 한 명: 첫 번째 고객은 담보 1개, 두 번째 고객은 담보 2개(첫 심사 뒤 "추가 청구") */
@@ -4847,11 +4850,14 @@ function f2fLoad(line){const cur=F2F.cur,cl=cur.claims[cur.ci];cur.ready=false;
   document.getElementById('f2docs').innerHTML=cl.docs.map((d,i)=>`<div class="f2doc ${V[(vi+i)%3]}" role="button" tabindex="0" data-f2="doc" data-i="${i}" data-t="${d.t}" aria-label="${d.t}"><div class="f2in">${f2fHtml(d)}</div></div>`).join('');
   document.querySelectorAll('.f2stamp').forEach(b=>{b.disabled=false;b.style.left='';b.style.top='';b.style.right='';b.style.bottom=''});f2fSync();
   f2fT(()=>f2fSpill(),700)}
-function f2fSpill(){const box=document.getElementById('f2docs');if(!box)return;sfx('paper');const W=box.clientWidth,H=box.clientHeight*.6,els=[...box.children],N=els.length,cols=N>=5?3:2,cw=(W-16)/cols;
-  els.forEach((e,i)=>{e.style.width=Math.min(150,cw*(e.classList.contains('v2')?.86:1.02))+'px'});
-  const rows=Math.ceil(N/cols),hs=els.map(e=>e.offsetHeight),rh=Array.from({length:rows},(_,r)=>Math.max(...hs.filter((_,i)=>Math.floor(i/cols)===r)));
-  els.forEach((e,i)=>{const c=i%cols,r=Math.floor(i/cols),left=Math.max(4,Math.min(W-e.offsetWidth-4,8+c*cw+f2fRnd(-8,8))),top=(rows===1?10:r===0?f2fRnd(8,16):Math.max(8,H-rh[r]-f2fRnd(0,6))),rot=f2fRnd(-12,12);
-    e.style.left=left+'px';e.style.top=top+'px';e.style.setProperty('--r',rot+'deg');e.style.setProperty('--dx',f2fRnd(-90,90)+'px');f2fT(()=>e.classList.add('spill'),i*220)});
+function f2fSpill(){const box=document.getElementById('f2docs');if(!box)return;sfx('paper');const W=box.clientWidth,BH=box.clientHeight,els=[...box.children],N=els.length;
+  /* 서류가 책상 중앙에 불규칙하게 겹쳐 쏟아짐: 중심 주위 링 위치 + 무작위 흔들림 + 무작위 쌓임 순서 */
+  els.forEach(e=>{e.style.width=Math.min(150,W*.4*(e.classList.contains('v2')?.9:1.02))+'px'});
+  const cx=W/2,cy=Math.min(BH*.36,200),a0=Math.random()*6.283,ord=els.map((_,i)=>i).sort(()=>Math.random()-.5);
+  els.forEach((e,i)=>{const w=e.offsetWidth,h=e.offsetHeight,ang=a0+i/N*6.283+f2fRnd(-30,30)/100,rx=N>1?f2fRnd(34,62):0,ry=N>1?f2fRnd(26,48):0,
+    left=Math.max(4,Math.min(W-w-4,cx-w/2+Math.cos(ang)*rx+f2fRnd(-10,10))),top=Math.max(4,Math.min(BH-h-110,cy-h/2+Math.sin(ang)*ry+f2fRnd(-8,8))),rot=f2fRnd(-16,16);
+    e.style.left=left+'px';e.style.top=top+'px';e.style.zIndex=10+ord[i];e.style.setProperty('--r',rot+'deg');e.style.setProperty('--dx',f2fRnd(-90,90)+'px');f2fT(()=>e.classList.add('spill'),i*220)});
+  F2F.z=10+N;
   f2fT(()=>{F2F.cur.ready=true;f2fSync()},N*220+800)}
 function f2fSync(){const cur=F2F.cur;if(!cur)return;const cl=cur.claims[cur.ci],m=document.getElementById('f2m0');if(m){m.textContent=cl.pick===2?'지급':cl.pick===0?'부지급':'미정';m.className='f2m'+(cl.pick===2?' g':cl.pick===0?' r':'')}
   const ok=document.getElementById('f2ok');if(ok)ok.disabled=!(cur.ready&&cl.pick>=0&&!cur.done)}
