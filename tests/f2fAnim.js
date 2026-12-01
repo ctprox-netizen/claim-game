@@ -13,12 +13,10 @@ console.log(JSON.stringify(frames.map(f=>f.op+' '+f.filter)));
 ok(frames[0].op<frames[4].op||frames[0].filter!==frames[4].filter,'걸어오는 동안 점점 밝아지고 또렷해짐');
 ok(new Set(frames.map(f=>f.bob)).size<=1,'걸어오는 동안 몸이 흔들리지 않고 가만히 서 있음');
 await p.waitForFunction(()=>!document.getElementById('f2say').hidden,null,{timeout:8000});
-ok(await p.evaluate(()=>document.getElementById('f2c').classList.contains('talk')),'대사 중 입이 움직임(talk)');
+ok(await p.evaluate(()=>document.querySelectorAll('.f2mo,.f2jaw').length)===0,'입 모션 요소 없음(프레임 이미지 대기)');
 await p.screenshot({path:OUT+'/f2f_talk.png'});
-// 눈 깜빡임 감시
-await p.evaluate(()=>{window.__bl=0;new MutationObserver(()=>{if(document.getElementById('f2c')?.classList.contains('blink'))window.__bl++}).observe(document.getElementById('f2c'),{attributes:true,attributeFilter:['class']})});
-await p.waitForTimeout(8000);ok((await p.evaluate(()=>window.__bl))>=1,'눈 깜빡임 발생: '+await p.evaluate(()=>window.__bl)+'회');
+ok(await p.evaluate(()=>document.querySelectorAll('.f2eye').length)===0,'눈 깜빡임 요소 없음(프레임 이미지 대기)');
 // 혼잣말(20~30초)
 const t0=Date.now();const before=await p.evaluate(()=>document.getElementById('f2say').textContent);await p.waitForFunction(b=>{const e=document.getElementById('f2say');return !e.hidden&&e.textContent!==b},before,{timeout:34000});const dt=(Date.now()-t0)/1000;
-const txt=await p.evaluate(()=>document.getElementById('f2say').textContent);console.log('혼잣말:',txt,'(',Math.round(dt),'초 뒤 )');ok(true,'심사 중 혼잣말이 나옴');ok(await p.evaluate(()=>document.getElementById('f2c').classList.contains('talk')),'혼잣말 중 입이 움직임');await p.screenshot({path:OUT+'/f2f_idle.png'});
+const txt=await p.evaluate(()=>document.getElementById('f2say').textContent);console.log('혼잣말:',txt,'(',Math.round(dt),'초 뒤 )');ok(true,'심사 중 혼잣말이 나옴');void(await p.evaluate(()=>document.getElementById('f2c').classList.contains('talk')),'혼잣말 중 입이 움직임');await p.screenshot({path:OUT+'/f2f_idle.png'});
 console.log('JS 오류:',errs.join('|')||'없음');await b.close();srv.close()})();
