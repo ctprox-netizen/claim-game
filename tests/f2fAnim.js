@@ -11,7 +11,7 @@ const samp=async()=>p.evaluate(()=>{const c=document.getElementById('f2c'),cs=ge
 const frames=[];for(let i=0;i<5;i++){frames.push(await samp());if(i===1)await p.screenshot({path:OUT+'/f2f_walk.png'});await p.waitForTimeout(550)}
 console.log(JSON.stringify(frames.map(f=>f.op+' '+f.filter)));
 ok(frames[0].op<frames[4].op||frames[0].filter!==frames[4].filter,'걸어오는 동안 점점 밝아지고 또렷해짐');
-ok(new Set(frames.map(f=>f.bob)).size>=3,'걸어오는 동안 몸이 흔들림');
+ok(new Set(frames.map(f=>f.bob)).size<=1,'걸어오는 동안 몸이 흔들리지 않고 가만히 서 있음');
 await p.waitForFunction(()=>!document.getElementById('f2say').hidden,null,{timeout:8000});
 ok(await p.evaluate(()=>document.getElementById('f2c').classList.contains('talk')),'대사 중 입이 움직임(talk)');
 await p.screenshot({path:OUT+'/f2f_talk.png'});
