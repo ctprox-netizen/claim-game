@@ -4943,7 +4943,7 @@ function f2fIdleSchedule(){clearTimeout(F2F.idleT);F2F.idleT=setTimeout(f2fIdle,
 function f2fSay(t){const b=document.getElementById('f2say');if(!b)return;clearTimeout(F2F.sayT);b.textContent=t;b.hidden=false;b.style.animation='none';void b.offsetWidth;b.style.animation='';f2fTalk(t.length*95)}
 function f2fIdle(){const cur=F2F.cur;if(!cur||cur.done||st.scr!=='f2f')return;if(document.getElementById('f2fm')){f2fIdleSchedule();return}
   const L=F2FP[cur.who].idle,t=L[Math.floor(Math.random()*L.length)],b=document.getElementById('f2say');if(!b)return;f2fSay(t);
-  F2F.sayT=setTimeout(()=>{if(!cur.done)b.hidden=true},Math.max(3600,t.length*160));F2F.tm.push(F2F.sayT);f2fIdleSchedule()}
+  f2fIdleSchedule()}
 /* ===== 엔딩 (직장 + 햄스터 후일담 + 콩벌레 후일담) ===== */
 const ENDC=[['broke','💸 파산','월세가 3일 밀려서 원룸에서 쫓겨났어요. 햄스터는 본가로, 콩벌레 사육통은 친구 집으로 갔어요.','월세 3일 연체'],
  ['king','🏅 올해의 심사왕','20일 동안 정확도 <b>{acc}%</b>! 본사에서 표창장과 함께 정규직 전환 제안이 왔어요.','40건 이상 처리 · 20일 평균 정확도 95% 이상'],
