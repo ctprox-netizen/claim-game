@@ -281,6 +281,11 @@ body:has(#float .fab) #app .petg{padding-bottom:64px}
 .tfgrid button img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.tfgrid button span{display:block;padding:2px 2px 3px;line-height:1.2;word-break:keep-all;overflow-wrap:anywhere}
 .tfgrid button.on{border-color:var(--ink);outline:2px solid var(--ink)}.tfgrid button.on span{background:var(--ink);color:#fff}
 .fab.dfab{bottom:calc(18px + env(safe-area-inset-bottom));z-index:55}
+.askov{position:fixed;inset:0;z-index:90;background:rgba(29,26,23,.6);display:flex;align-items:center;justify-content:center;padding:18px}
+.askb{background:var(--paper);border:2px solid var(--ink);border-radius:16px;max-width:380px;width:100%;padding:16px 16px 14px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.askb p{margin:0;font-size:15.5px;line-height:1.55;word-break:keep-all;white-space:normal}
+.askb .sbb{display:flex;gap:8px;margin-top:16px}.askb .sbb .btn{flex:1;padding:11px}
+.btn.dng{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:900}
 .kv input{width:64px;text-align:center;border:2px solid var(--ink);border-radius:8px;padding:4px}
 
 /* === Nature Journal: global visual foundation (phase 2) === */
@@ -712,7 +717,7 @@ function managerAnimalIds(){
 }
 function managerTitle(){return SEC==='iso'?'등각류 사육통 관리':(PETS[SEC]?.full||'동물')+' 관리'}
 async function setArchived(id,meta){if(!needEdit())return false;const map=archiveMap();if(meta)map[id]=meta;else delete map[id];const body=JSON.stringify(map),upd=await rpc('iso_memo_set',{t:ARCHIVE_KEY,b:body});D.memo[ARCHIVE_KEY]={body,who:D.ed,upd:upd||new Date().toISOString()};save();return true}
-function openMemorial(){if(!canEdit()){toast('🔒 추억의 공간은 로그인한 가족만 볼 수 있어요');return}const entries=Object.entries(archiveMap()).sort((a,b)=>String(b[1].deathDate||b[1].archivedAt||'').localeCompare(String(a[1].deathDate||a[1].archivedAt||'')));const rows=entries.map(([id,m])=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><button type="button" data-mem-id="${esc(id)}" style="flex:1;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;min-width:0"><img src="${cover(id)}" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:10px"><span><b>${esc(tubNm(id))}</b><small class="mut" style="display:block">${m.deathDate?'떠난 날 '+esc(m.deathDate):'날짜 미등록'}${m.note?' · '+esc(m.note):''}</small></span></button>${canEdit()?'<button class="btn sm" data-restore="${esc(id)}">복구</button>':''}</div>`).join('');sheet(`<h3 style="margin:0 0 6px">🕊️ 추억의 공간</h3><p class="mut" style="font-size:13px;margin:0 0 12px">함께한 시간과 기록을 조용히 보관하는 곳이에요.</p>${rows||'<p class="empty">아직 추억의 공간에 등록된 아이가 없어요.</p>'}<div class="sbb"><button class="btn" data-x style="width:100%">닫기</button></div>`,sh=>{sh.querySelectorAll('[data-mem-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.memId;closeSheet();openTub(id)});sh.querySelectorAll('[data-restore]').forEach(b=>b.onclick=async()=>{const id=b.dataset.restore;if(!confirm(tubNm(id)+'을(를) 다시 생물 목록으로 복구할까요?'))return;try{await setArchived(id,null);closeSheet();toast('생물 목록으로 복구했어요');openMemorial()}catch(e){toast('⚠ 복구하지 못했어요: '+String(e.message||e).slice(0,70))}})})}
+function openMemorial(){if(!canEdit()){toast('🔒 추억의 공간은 로그인한 가족만 볼 수 있어요');return}const entries=Object.entries(archiveMap()).sort((a,b)=>String(b[1].deathDate||b[1].archivedAt||'').localeCompare(String(a[1].deathDate||a[1].archivedAt||'')));const rows=entries.map(([id,m])=>`<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)"><button type="button" data-mem-id="${esc(id)}" style="flex:1;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:transparent;min-width:0"><img src="${cover(id)}" alt="" style="width:58px;height:58px;object-fit:cover;border-radius:10px"><span><b>${esc(tubNm(id))}</b><small class="mut" style="display:block">${m.deathDate?'떠난 날 '+esc(m.deathDate):'날짜 미등록'}${m.note?' · '+esc(m.note):''}</small></span></button>${canEdit()?'<button class="btn sm" data-restore="${esc(id)}">복구</button>':''}</div>`).join('');sheet(`<h3 style="margin:0 0 6px">🕊️ 추억의 공간</h3><p class="mut" style="font-size:13px;margin:0 0 12px">함께한 시간과 기록을 조용히 보관하는 곳이에요.</p>${rows||'<p class="empty">아직 추억의 공간에 등록된 아이가 없어요.</p>'}<div class="sbb"><button class="btn" data-x style="width:100%">닫기</button></div>`,sh=>{sh.querySelectorAll('[data-mem-id]').forEach(b=>b.onclick=()=>{const id=b.dataset.memId;closeSheet();openTub(id)});sh.querySelectorAll('[data-restore]').forEach(b=>b.onclick=async()=>{const id=b.dataset.restore;if(!await ask(tubNm(id)+'을(를) 다시 생물 목록으로 복구할까요?'))return;try{await setArchived(id,null);closeSheet();toast('생물 목록으로 복구했어요');openMemorial()}catch(e){toast('⚠ 복구하지 못했어요: '+String(e.message||e).slice(0,70))}})})}
 function archiveAnimal(id){if(!needEdit())return;const old=archiveMap()[id]||{};sheet(`<h3 style="margin:0 0 8px">🕊️ ${esc(tubNm(id))} 추억의 공간으로</h3><p class="mut" style="font-size:13px">기존 사진과 기록은 삭제되지 않아요. 생물 목록에서만 숨겨지고 언제든 다시 복구할 수 있어요.</p><label>떠난 날짜</label><input id="memDate" class="input" type="date" value="${esc(old.deathDate||'')}"><label>남기는 말 (선택)</label><textarea id="memNote" class="input" rows="3" maxlength="300" placeholder="함께한 추억을 짧게 남겨 보세요">${esc(old.note||'')}</textarea><div class="sbb"><button class="btn" data-x>취소</button><button class="btn pri" id="memSave">추억의 공간으로 이동</button></div>`,sh=>{sh.querySelector('#memSave').onclick=async()=>{const b=sh.querySelector('#memSave');b.disabled=true;b.textContent='저장 중…';try{await setArchived(id,{deathDate:sh.querySelector('#memDate').value,note:sh.querySelector('#memNote').value.trim(),archivedAt:old.archivedAt||new Date().toISOString()});closeSheet();if(CUR===id)closeTub();else render();toast('추억의 공간에 보관했어요')}catch(e){b.disabled=false;b.textContent='추억의 공간으로 이동';toast('⚠ 보관하지 못했어요: '+String(e.message||e).slice(0,70))}}})}
 function openAnimalManager(){
  if(!needEdit())return;
@@ -773,8 +778,8 @@ function editManagedAnimal(id){
 }
 async function deleteManagedAnimal(id){
  if(!needEdit())return;const name=tubNm(id);
- if(!confirm(`정말 ${name}을(를) 완전히 삭제할까요?\n\n기록, 사진, 앨범, 소개, 매입·개체 정보가 모두 삭제됩니다.`))return;
- if(!confirm(`마지막 확인입니다. ${name}의 모든 데이터를 복구할 수 없게 삭제합니다.\n\n정말 삭제하시겠습니까?`))return;
+ if(!await ask(`정말 ${name}을(를) 완전히 삭제할까요?\n\n기록, 사진, 앨범, 소개, 매입·개체 정보가 모두 삭제됩니다.`))return;
+ if(!await ask(`마지막 확인입니다. ${name}의 모든 데이터를 복구할 수 없게 삭제합니다.\n\n정말 삭제하시겠습니까?`))return;
  const b=$('#managedDelete');if(b){b.disabled=true;b.textContent='삭제 중…'}
  try{
   await rpc('iso_animal_delete',{t:id});
@@ -795,7 +800,7 @@ async function deleteSelectedShelfTubs(){
  const ids=[...SEL].filter(id=>allAnimalIds().includes(id));
  if(!ids.length){toast('선택한 사육통이 없어요');return}
  const names=ids.map(tubNm),label=PETS[SEC]?.full||'사육통';
- if(!confirm(`선택한 항목 ${ids.length}개(${label})를 완전히 삭제할까요?\n\n${names.join(', ')}\n\n기록·사진·앨범·소개도 함께 삭제됩니다.`))return;
+ if(!await ask(`선택한 항목 ${ids.length}개(${label})를 완전히 삭제할까요?\n\n${names.join(', ')}\n\n기록·사진·앨범·소개도 함께 삭제됩니다.`))return;
  const go=$('#rmGo');if(go){go.disabled=true;go.textContent='삭제 중…'}
  let done=0;
  try{
@@ -1056,7 +1061,7 @@ function vShelf(){if(PETS[SEC])return vPet();if(!canEdit()){RM=false;SEL.clear()
   if($('#addTubBtn'))$('#addTubBtn').onclick=()=>showAddAnimalForm('iso');if($('#removeTubBtn'))$('#removeTubBtn').onclick=()=>{if(!needEdit())return;DEL_MODE=true;RM=false;SEL.clear();MV=false;MVP=null;vShelf()};
   document.querySelectorAll('[data-sv]').forEach(b=>b.onclick=()=>{D.sv=b.dataset.sv;MV=false;MVP=null;save();vShelf()});
   if($('#cuMv'))$('#cuMv').onclick=()=>{MV=!MV;MVP=null;if(MV){RM=false;SEL.clear()}vShelf()};
-  if($('#cuReset'))$('#cuReset').onclick=()=>{if(confirm('처음 순서(선반 배열 순서)로 되돌릴까요?')){D.co=null;MVP=null;save();vShelf()}};
+  if($('#cuReset'))$('#cuReset').onclick=async()=>{if(await ask('처음 순서(선반 배열 순서)로 되돌릴까요?')){D.co=null;MVP=null;save();vShelf()}};
   document.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const id=b.dataset.mv;if(!MVP){MVP=id;vShelf();return}if(MVP===id){MVP=null;vShelf();return}
     const o=cuOrder(),from=o.indexOf(MVP);o.splice(from,1);o.splice(o.indexOf(id)+(from<=o.indexOf(id)?1:0),0,MVP);D.co=o;MVP=null;save();vShelf()});
   document.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{D.dm=b.dataset.dm;save();vShelf()});
@@ -1112,9 +1117,9 @@ function vDiary(){const L=diaries(SEC);let html='',cur='';
   $('#app').innerHTML=`${logSeg()}<h2 class="sec">일지 <small>${L.length}개 · 최신순</small></h2>${canEdit()?'<button class="btn pri big" id="dNew" style="width:100%">✏️ 일지 쓰기</button>':''}${html||'<div class="card empty">아직 쓴 일지가 없어요.</div>'}`;
   bindLogSeg();if($('#dNew'))$('#dNew').onclick=()=>diarySheet();
   document.querySelectorAll('form.cin').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;if(!needEdit())return;const y=window.scrollY;addLog('C:'+f.dataset.cfor,'dcmt',null,t.slice(0,300));vDiary();window.scrollTo({top:y})});
-  document.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=()=>{if(confirm('이 댓글을 지울까요?')){const y=window.scrollY;delItem(b.dataset.cdel);vDiary();window.scrollTo({top:y})}});
+  document.querySelectorAll('[data-cdel]').forEach(b=>b.onclick=async()=>{if(await ask('이 댓글을 지울까요?')){const y=window.scrollY;delItem(b.dataset.cdel);vDiary();window.scrollTo({top:y})}});
   document.querySelectorAll('[data-dedit]').forEach(b=>b.onclick=()=>{const l=D.logs[b.dataset.dedit];if(!canEdit()||!l||l.who!==D.who){toast('🔒 본인이 작성한 일지만 고칠 수 있어요');return}diarySheet(l)});
-  document.querySelectorAll('[data-ddel]').forEach(b=>b.onclick=()=>{const l=D.logs[b.dataset.ddel];if(!canEdit()||!l||l.who!==D.who){toast('🔒 본인이 작성한 일지만 지울 수 있어요');return}if(confirm('이 일지를 지울까요? 댓글도 함께 지워지고, 가족 화면에서도 지워져요.')){cmtsOf(thOf(l)).forEach(c=>delItem(c.cid));delItem(b.dataset.ddel);toast('🗑 일지를 지웠어요');vDiary()}})}
+  document.querySelectorAll('[data-ddel]').forEach(b=>b.onclick=async()=>{const l=D.logs[b.dataset.ddel];if(!canEdit()||!l||l.who!==D.who){toast('🔒 본인이 작성한 일지만 지울 수 있어요');return}if(await ask('이 일지를 지울까요? 댓글도 함께 지워지고, 가족 화면에서도 지워져요.')){cmtsOf(thOf(l)).forEach(c=>delItem(c.cid));delItem(b.dataset.ddel);toast('🗑 일지를 지웠어요');vDiary()}})}
 function diarySheet(old){if(!needEdit())return;if(old&&old.who!==D.who){toast('🔒 본인이 작성한 일지만 고칠 수 있어요');return}const loc=x=>{const d=new Date(x);d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)},today=loc(new Date()),d0=old?loc(old.at):today;
   sheet(`<h3>📔 ${PETS[SEC]?PETS[SEC].full:'등각류'} 일지${old?' 고치기':''}</h3><label>날짜</label><input id="dd" type="date" value="${d0}"><label>내용</label><textarea id="dt" style="min-height:200px" maxlength="2000" placeholder="오늘 있었던 일을 자유롭게 적어 보세요">${old?esc(old.note||''):''}</textarea><p class="mut" style="font-size:12.5px;margin:4px 0 0">최대 2000자까지 쓸 수 있어요.</p>
    <div class="sbb"><button class="btn" data-x>취소</button><button class="btn pri" id="dok">저장</button></div>`,sh=>{
@@ -1201,7 +1206,7 @@ function vSet(){const n=D.pend.length+D.pendP.length;
   };
   $('#imp').onchange=async e=>{
     const f=e.target.files[0];if(!f||!needEdit())return;e.target.value='';
-    if(!confirm('백업을 불러올까요? 현재 데이터는 덮어쓰지 않고, 비어 있는 기록·메모·사진 칸에만 추가합니다.'))return;
+    if(!await ask('백업을 불러올까요? 현재 데이터는 덮어쓰지 않고, 비어 있는 기록·메모·사진 칸에만 추가합니다.'))return;
     try{
       const j=JSON.parse(await f.text()),d=j.data||j;
       if(!d||typeof d!=='object'||(!d.logs&&!Array.isArray(d.gallery)&&!Array.isArray(d.photos)&&!d.memo))throw new Error('백업 형식이 맞지 않아요');
@@ -1237,11 +1242,11 @@ function vSet(){const n=D.pend.length+D.pendP.length;
   if(canEdit()){  const mem=document.createElement('div');mem.className='card';mem.innerHTML='<b>🕊️ 추억의 공간</b><p class="mut" style="margin:6px 0;font-size:13px">평소에는 보이지 않아요. 함께했던 아이들을 보고 싶을 때만 열어보세요.</p><button class="btn" id="openMemorial" style="width:100%">추억의 공간 열기</button>';$('#app').appendChild(mem);$('#openMemorial').onclick=openMemorial;}
   bindCommon()}
 function copy(t,msg){const ok=()=>toast(msg);if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,fb);else fb();function fb(){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){prompt('복사해 주세요',t)}a.remove()}}
-function bindCommon(){document.querySelectorAll('#app [data-cmt-row]').forEach(b=>{const toggle=e=>{if(e.target.closest('[data-open],[data-ph],[data-gv],[data-godia],input,form,a,button:not(.wcm-toggle)'))return;const k=b.dataset.cmtRow;if(OPEN_CMTS.has(k))OPEN_CMTS.delete(k);else OPEN_CMTS.add(k);const y=window.scrollY;vToday();window.scrollTo({top:y})};b.onclick=toggle;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(e)}}});document.querySelectorAll('#app form.cin').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;if(!needEdit())return;const y=window.scrollY;addLog('C:'+f.dataset.cfor,'dcmt',null,t.slice(0,300));if(CUR)refreshDetail();else if(D.tab==='today')vToday();else if(D.tab==='log')vLog();else render();window.scrollTo({top:y})});document.querySelectorAll('#app [data-cdel]').forEach(b=>b.onclick=()=>{if(confirm('이 댓글을 지울까요?')){const y=window.scrollY;delItem(b.dataset.cdel);if(CUR)refreshDetail();else if(D.tab==='today')vToday();else if(D.tab==='log')vLog();else render();window.scrollTo({top:y})}});document.querySelectorAll('#app [data-open]:not(#shv .tb2[data-open])').forEach(b=>b.onclick=()=>openTub(b.dataset.open));
+function bindCommon(){document.querySelectorAll('#app [data-cmt-row]').forEach(b=>{const toggle=e=>{if(e.target.closest('[data-open],[data-ph],[data-gv],[data-godia],input,form,a,button:not(.wcm-toggle)'))return;const k=b.dataset.cmtRow;if(OPEN_CMTS.has(k))OPEN_CMTS.delete(k);else OPEN_CMTS.add(k);const y=window.scrollY;vToday();window.scrollTo({top:y})};b.onclick=toggle;b.onkeydown=e=>{if(e.target===b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(e)}}});document.querySelectorAll('#app form.cin').forEach(f=>f.onsubmit=e=>{e.preventDefault();const i=f.querySelector('input'),t=i.value.trim();if(!t)return;if(!needEdit())return;const y=window.scrollY;addLog('C:'+f.dataset.cfor,'dcmt',null,t.slice(0,300));if(CUR)refreshDetail();else if(D.tab==='today')vToday();else if(D.tab==='log')vLog();else render();window.scrollTo({top:y})});document.querySelectorAll('#app [data-cdel]').forEach(b=>b.onclick=async()=>{if(await ask('이 댓글을 지울까요?')){const y=window.scrollY;delItem(b.dataset.cdel);if(CUR)refreshDetail();else if(D.tab==='today')vToday();else if(D.tab==='log')vLog();else render();window.scrollTo({top:y})}});document.querySelectorAll('#app [data-open]:not(#shv .tb2[data-open])').forEach(b=>b.onclick=()=>openTub(b.dataset.open));
   document.querySelectorAll('#app [data-q]').forEach(b=>b.onclick=()=>{if(!needEdit())return;const id=b.dataset.id,k=b.dataset.q,l=addLog(id,k);toast(`${KIND[k][0]} ${tubNm(id)} ${KIND[k][1]} 기록했어요`,()=>{delItem(l.cid);render()});render()});
   document.querySelectorAll('#app [data-bulk]').forEach(b=>b.onclick=()=>{if(!needEdit())return;const s=SHELF.find(x=>x.id===b.dataset.bulk),t=s.tubs.filter(dueMist),L=t.map(id=>addLog(id,'mist',null,'',null,true));sync();toast(`💧 ${s.n} ${t.length}통 분무 기록했어요`,()=>{L.forEach(l=>delItem(l.cid));render()});render()});
   document.querySelectorAll('#app [data-start]').forEach(b=>b.onclick=()=>{if(!needEdit())return;const k=b.dataset.start,s=SHELF.find(x=>x.id===b.dataset.s),t=s.tubs.filter(id=>!lastOf(id,k)),L=t.map(id=>addLog(id,k,null,'',null,true));sync();toast(`${KIND[k][0]} ${s.n} ${t.length}통 ${KIND[k][1]} 기록했어요`,()=>{L.forEach(l=>delItem(l.cid));render()});render()});
-  document.querySelectorAll('#app [data-del]').forEach(b=>b.onclick=()=>{if(confirm('이 기록을 지울까요? 가족 화면에서도 지워져요.')){delItem(b.dataset.del);render()}});
+  document.querySelectorAll('#app [data-del]').forEach(b=>b.onclick=async()=>{if(await ask('이 기록을 지울까요? 가족 화면에서도 지워져요.')){delItem(b.dataset.del);render()}});
   document.querySelectorAll('#app [data-ph]').forEach(b=>b.onclick=()=>viewPhoto(b.dataset.ph))}
 document.querySelectorAll('#tabs [data-tab]').forEach(b=>b.onclick=()=>{PGN.today=40;PGN.log=60;if(typeof RM!=='undefined'){RM=false;SEL.clear()}D.tab=b.dataset.tab;save();window.scrollTo({top:0});render()});
 function openSet(){if(SEC==='set')return;SEC='set';RM=false;SEL.clear();history.pushState({sec:'set'},'');window.scrollTo({top:0});render()}
@@ -1305,7 +1310,7 @@ function refreshDetail(first){const id=CUR;if(!id)return;const sp=spOf(id),E=env
   d.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{VM=b.dataset.vm;refreshDetail(true)});
   d.querySelectorAll('[data-ph]').forEach(b=>b.onclick=()=>viewPhoto(b.dataset.ph));
   d.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>galTap(id,+b.dataset.gs));
-  d.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('이 기록을 지울까요? 가족 화면에서도 지워져요.')){delItem(b.dataset.del);refreshDetail()}});
+  d.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(await ask('이 기록을 지울까요? 가족 화면에서도 지워져요.')){delItem(b.dataset.del);refreshDetail()}});
   {const h=d.querySelector('.hcov>img');if(covOf(id)&&h)galFull(id,0).then(x=>{if(x&&h.isConnected)h.src=x})}
   if($('#covBtn'))$('#covBtn').onclick=()=>covMenu(id);
   if($('#pfBtn'))$('#pfBtn').onclick=()=>profSheet(id);
@@ -1358,6 +1363,10 @@ function fitSheet(){const s=document.querySelector('.sheet');if(!s||!window.visu
   s.style.top=v.offsetTop+'px';s.style.height=v.height+'px';s.style.bottom='auto';sb.style.maxHeight=Math.max(220,v.height-24)+'px'}
 if(window.visualViewport){visualViewport.addEventListener('resize',fitSheet);visualViewport.addEventListener('scroll',fitSheet)}
 document.addEventListener('focusin',e=>{const sb=e.target.closest&&e.target.closest('.sheet .sb');if(sb&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))setTimeout(()=>e.target.scrollIntoView({block:'nearest',behavior:'smooth'}),250)});
+/* 아이폰 등에서 기본 확인창(confirm)이 막히거나 안 뜨는 경우가 있어서, 사이트 안에서 직접 그리는 확인창을 써요 */
+function ask(msg){return new Promise(res=>{const ok=/삭제/.test(msg)?'삭제':/지울|지우/.test(msg)?'지우기':'확인',danger=ok!=='확인';
+  const o=document.createElement('div');o.className='askov';o.innerHTML=`<div class="askb" role="alertdialog" aria-modal="true"><p>${esc(msg).replace(/\n/g,'<br>')}</p><div class="sbb"><button class="btn" data-a="0">취소</button><button class="btn ${danger?'dng':'pri'}" data-a="1">${ok}</button></div></div>`;
+  document.body.appendChild(o);const done=v=>{o.remove();res(v)};o.addEventListener('click',e=>{if(e.target===o){done(false);return}const b=e.target.closest('[data-a]');if(b)done(b.dataset.a==='1')})})}
 function closeSheet(){document.querySelectorAll('.sheet').forEach(e=>e.remove())}
 /* --- 사진 --- */
 function pickPhoto(id){if(!needEdit())return;const i=pickerInput();i.onchange=()=>{const f=i.files[0];if(!f)return;
@@ -1416,12 +1425,12 @@ function galTap(t,n){const g=(D.gal[t]||{})[n];if(!canEdit()){if(g)galView(t,n);
     <div class="gact"><button class="btn" id="gv">🔍 크게 보기</button><button class="btn" id="gr">🔄 바꾸기</button><button class="btn" id="gc">⭐ 대표 사진으로 쓰기</button><button class="btn" id="gd">🗑 지우기</button></div><div class="sbb"><button class="btn" data-x>닫기</button></div>`,s=>{
     s.querySelector('#gv').onclick=()=>{closeSheet();galView(t,n)};s.querySelector('#gr').onclick=()=>{closeSheet();galPick(t,n)};
     s.querySelector('#gc').onclick=()=>{closeSheet();galRun(rpc('iso_gal_cover',{t,s:n}),'⭐ 대표 사진으로 정했어요')};
-    s.querySelector('#gd').onclick=()=>{if(confirm('이 사진을 지울까요? 서버에서도 지워져요.')){closeSheet();galRun(rpc('iso_gal_del',{t,s:n}),'🗑 사진을 지웠어요')}}})}
+    s.querySelector('#gd').onclick=async()=>{if(await ask('이 사진을 지울까요? 서버에서도 지워져요.')){closeSheet();galRun(rpc('iso_gal_del',{t,s:n}),'🗑 사진을 지웠어요')}}})}
 function covMenu(t){if(!needEdit())return;const c=covOf(t);if(!c){galPick(t,0);return}
   sheet(`<h3>📷 ${esc(tubNm(t))} · 대표 사진</h3><img src="${c.thumb}" alt="" style="width:100%;border-radius:10px;border:2px solid var(--ink)"><p class="mut" style="font-size:13px;margin:6px 0 0">선반·오늘 탭에 보이는 사진이에요. 앨범 사진을 대표로 쓰려면 앨범에서 사진을 눌러 "대표 사진으로 쓰기"를 고르세요.</p>
     <div class="gact"><button class="btn" id="cn">🔄 새 사진으로 바꾸기</button><button class="btn" id="cd">↩ 기본 사진으로</button></div><div class="sbb"><button class="btn" data-x>닫기</button></div>`,s=>{
     s.querySelector('#cn').onclick=()=>{closeSheet();galPick(t,0)};
-    s.querySelector('#cd').onclick=()=>{if(confirm('대표 사진을 지우고 기본 사진으로 되돌릴까요?')){closeSheet();galRun(rpc('iso_gal_del',{t,s:0}),'↩ 기본 사진으로 되돌렸어요')}}})}
+    s.querySelector('#cd').onclick=async()=>{if(await ask('대표 사진을 지우고 기본 사진으로 되돌릴까요?')){closeSheet();galRun(rpc('iso_gal_del',{t,s:0}),'↩ 기본 사진으로 되돌렸어요')}}})}
 function galPick(t,n){if(!needEdit())return;const i=pickerInput();i.onchange=()=>{const f=i.files[0];if(!f)return;
   if(n===0){const done=busy('📷 사진을 여는 중… 잠시만요');decodeImg(f).then(im=>{done();cropSheet(t,im)}).catch(e=>{done();toast(photoErr(f,e))});return}
   toast('📷 사진을 올리는 중…');
