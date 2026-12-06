@@ -1020,7 +1020,9 @@ async function moveShelfTub(id,loc){if(!needEdit()||!id||SWAP_BUSY)return;SWAP_B
  catch(e){SWAP_FROM=null;toast('위치 저장 실패: '+String(e.message||e).slice(0,90));vShelf()}finally{SWAP_BUSY=false}}
 function bindShelfSwap(){
  document.querySelectorAll('#shv [data-drop]').forEach(b=>b.onclick=e=>{e.stopPropagation();moveShelfTub(SWAP_FROM,b.dataset.drop)});
- const root=PETS[SEC]?$('.petg'):$('#shv');if(!root||!canEdit()||(!PETS[SEC]&&(D.sv==='tax'||D.sv==='cu')))return;
+ const root=PETS[SEC]?$('.petg'):$('#shv');if(!root)return;
+ /* 보는 사람·계통별·사용자 지정 보기에서도 통을 누르면 열리게 */
+ if(!canEdit()||(!PETS[SEC]&&(D.sv==='tax'||D.sv==='cu'))){root.querySelectorAll('.tb2[data-open]').forEach(t=>t.onclick=()=>openTub(t.dataset.open));return}
  root.querySelectorAll('.tb2[data-open]').forEach(tile=>{
   const id=tile.dataset.open;
   tile.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();return false};
